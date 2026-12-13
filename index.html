@@ -6,7 +6,7 @@
 <title>UNITY – Barber & Tattoo Pardubice</title>
 <meta name="claude:search" content="Demo webu pro barbershop a tetovací studio UNITY v Pardubicích. Na úvodní obrazovce je logo Unity před fotkou vchodu a dvě karty s fotkami práce, Barber a Tattoo. Uvnitř je tým, ceník s rezervací, ukázky práce a kontakt. Tmavý, klidný web s velkým bezpatkovým písmem a červenými tlačítky.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/fonts.css?v=5">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
 <style>
 :root{color-scheme:dark;--bg:#080808;--ink:#ede9e3;--mute:#8f8b86;--line:#242325;--red:#c4162b;--h:'Unbounded','Manrope',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -355,6 +355,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const G=window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const IMG=n=>`assets/img/${n}.jpg`;
+/* když se obrázek nenačte (třeba prázdná odpověď uložená v paměti prohlížeče při nasazování), zkus ho dvakrát znovu s novou adresou */
+document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;const n=+(t.dataset.r||0),u=(t.getAttribute('src')||'').split('?')[0];if(!u||n>=2)return;t.dataset.r=n+1;setTimeout(()=>{t.src=u+'?r='+Date.now()},n?1500:150)},true);
 let world=null,lenis=null,ctx=null;
 
 /* =====================================================================
