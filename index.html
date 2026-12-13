@@ -139,14 +139,14 @@ figcaption{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radiu
 .sh .num{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:12px}
 .sh h2{font-size:clamp(32px,5vw,74px)}
 .sh p{margin:0;max-width:38ch;color:#b9b4ad}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(10px,1.4vw,18px)}
-.cards.few{grid-template-columns:repeat(2,minmax(0,360px))}
+.cards{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.cards.few{grid-template-columns:repeat(2,minmax(0,250px))}
 .pc{perspective:1100px}
 .pc-in{position:relative;height:100%;border-radius:24px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;background:#121214;border:1px solid rgba(237,233,227,.14);overflow:hidden;--mx:50%;--my:0%;will-change:transform;transition:border-color .3s}
 .pc-in::before{content:'';position:absolute;inset:0;background:radial-gradient(55% 45% at var(--mx) var(--my),rgba(255,255,255,.14),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:3}
 @media(hover:hover){.pc:hover .pc-in::before{opacity:1}.pc:hover .pc-in{border-color:rgba(237,233,227,.4)}}
-.pc .win{aspect-ratio:1/1.18;border-radius:16px;position:relative;overflow:hidden;background:#1a1a1d}
-.pc .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pc .win{aspect-ratio:1/1;border-radius:16px;position:relative;overflow:hidden;background:#1a1a1d}
+.pc .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc .win small{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;background:rgba(8,8,8,.62);backdrop-filter:blur(8px);font-size:12px}
 .pc h3{font-size:clamp(18px,1.6vw,22px);line-height:1.1;letter-spacing:-.02em;padding:10px 6px 0}
 .pc .tg{font-size:14px;line-height:1.35;color:#d9d4cd;margin:0;padding:0 6px}
@@ -154,6 +154,7 @@ figcaption{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radiu
 .pc .ft{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding:10px 0 0;position:relative;z-index:4}
 .pc .ig{font-size:13px;font-weight:700;text-underline-offset:4px;min-height:36px;display:inline-flex;align-items:center;padding:0 6px}
 .pc .btn{justify-content:space-between}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.few{grid-template-columns:repeat(2,minmax(0,250px))}}
 @media(max-width:560px){.cards,.cards.few{grid-template-columns:1fr 1fr}.pc h3{font-size:16px}.pc .tx{display:none}.pc .btn{padding-left:14px}}
 </style>
 <section id="tym" class="sec pad"><div class="wrap">
@@ -264,15 +265,15 @@ let world=null,lenis=null,ctx=null;
 const ASK=[['Střih','cenu ti pošle ve zprávě','na dotaz'],['Střih a vousy','cenu ti pošle ve zprávě','na dotaz']];
 const INK=[['Konzultace a návrh','nápad, místo na těle, velikost','po domluvě'],['Tetování','cena podle velikosti a motivu','na dotaz']];
 const team=[
- {id:'zey',w:'barber',name:'Martin Zey',tag:'Barber a hudebník',txt:'Střihy, vousy, melíry. Rezervace online.',ig:'martinzey_',photo:'b04',book:'https://martin-zey2.reservio.com',via:'reservio',
+ {id:'zey',w:'barber',name:'Martin Zey',tag:'Barber a hudebník',txt:'Střihy, vousy, melíry. Rezervace online.',ig:'martinzey_',photo:'p_zey',book:'https://martin-zey2.reservio.com',via:'reservio',
   svc:[['Klasický střih','střih, kontura, obočí, mytí, styling',520],['Kompletní péče','střih + vousy, břitva, kontura',770],['Péče o vousy','břitva, tvar vousů, styling',390],['Melíry / odbarvování','odbarvení a tónování pramenů',700],['Střih s melíry / barvou','střih + melíry',1220]]},
- {id:'adin',w:'barber',name:'Adin',tag:'1. místo Matrix start Brno 2024',txt:'Ceník a práce na jeho Instagramu.',ig:'proste_ad1n',photo:'b27',via:'ig',svc:ASK},
- {id:'neky',w:'barber',name:'Neky',tag:'Barber a podcaster',txt:'BARBERLOVECAST, majitel Nevo Clubu.',ig:'neky_love',photo:'b28',via:'ig',svc:ASK},
- {id:'kris',w:'barber',name:'Kristian Pazdera',tag:'Barber a men’s hairstylist',txt:'Objednávky přes zprávy na Instagramu.',ig:'kristian_pazdera',photo:'b22',via:'ig',svc:ASK},
- {id:'mth',w:'barber',name:'Mtheew',tag:'Barber',txt:'Objednávky přes zprávy na Instagramu.',ig:'mtheew.c',photo:'m09',via:'ig',
+ {id:'adin',w:'barber',name:'Adin',tag:'1. místo Matrix start Brno 2024',txt:'Ceník a práce na jeho Instagramu.',ig:'proste_ad1n',photo:'p_adin',via:'ig',svc:ASK},
+ {id:'neky',w:'barber',name:'Neky',tag:'Barber a podcaster',txt:'BARBERLOVECAST, majitel Nevo Clubu.',ig:'neky_love',photo:'p_neky',via:'ig',svc:ASK},
+ {id:'kris',w:'barber',name:'Kristian Pazdera',tag:'Barber a men’s hairstylist',txt:'Objednávky přes zprávy na Instagramu.',ig:'kristian_pazdera',photo:'p_kris',via:'ig',svc:ASK},
+ {id:'mth',w:'barber',name:'Mtheew',tag:'Barber',txt:'Objednávky přes zprávy na Instagramu.',ig:'mtheew.c',photo:'p_mth',via:'ig',
   svc:[['Střih vlasů','',550],['Vlasy a vousy','',850],['Péče o vousy','',420]]},
- {id:'nero',w:'tattoo',name:'Jiří Viesner',tag:'Tatér · @nero.ink',txt:'Booking přes zprávy na Instagramu nebo e-mailem.',ig:'nero.ink',photo:'n05',via:'ig',svc:INK},
- {id:'luna',w:'tattoo',name:'Luuna',tag:'Tetuje od roku 2018',txt:'Booking přes zprávy na Instagramu.',ig:'luuna.ink',photo:'l10',via:'ig',svc:INK}
+ {id:'nero',w:'tattoo',name:'Jiří Viesner',tag:'Tatér · @nero.ink',txt:'Booking přes zprávy na Instagramu nebo e-mailem.',ig:'nero.ink',photo:'p_nero',via:'ig',svc:INK},
+ {id:'luna',w:'tattoo',name:'Luuna',tag:'Tetuje od roku 2018',txt:'Booking přes zprávy na Instagramu.',ig:'luuna.ink',photo:'p_luna',via:'ig',svc:INK}
 ];
 const OPEN={1:[480,1050],2:[600,1170],3:[480,1050],4:[600,1050],5:[480,1050]}; /* den (1 = pondělí) -> [od, do] v minutách */
 const W={
@@ -361,11 +362,11 @@ function render(w){
   $('#strip').innerHTML=[0,1,2].map(c=>`<div class="gcol">${[c,c+3].map(i=>`<figure class="tile ${i%2?'':'t'}"><img src="${IMG(d.tiles[i][0])}" alt="Ukázka práce" loading="lazy"><figcaption>@${d.tiles[i][1]}</figcaption></figure>`).join('')}</div>`).join('');
   $('#tymH').textContent=d.tymH;$('#tymN').textContent=d.tymN;
   const ppl=team.filter(m=>m.w===w);
-  $('#team').className='cards'+(ppl.length<3?' few':'');
+  $('#team').className='cards'+(ppl.length<3?' few':'');$('#team').style.setProperty('--n',ppl.length);
   $('#team').innerHTML=ppl.map(m=>`<article class="pc"><div class="pc-in">
-    <div class="win"><img src="${IMG(m.photo)}" alt="Práce: ${m.name}" loading="lazy"><small>ukázka práce</small></div>
+    <div class="win"><img src="${IMG(m.photo)}" alt="${m.name}" loading="lazy"></div>
     <h3>${m.name}</h3><p class="tg">${m.tag}</p><p class="tx">${m.txt}</p>
-    <div class="ft"><a class="ig" href="https://www.instagram.com/${m.ig}/" target="_blank" rel="noopener">@${m.ig}</a><button class="btn sm" data-pick="${m.id}">Ceny a objednání<i>→</i></button></div></div></article>`).join('');
+    <div class="ft"><a class="ig" href="https://www.instagram.com/${m.ig}/" target="_blank" rel="noopener">@${m.ig}</a><button class="btn sm" data-pick="${m.id}">Objednat<i>→</i></button></div></div></article>`).join('');
   $('#pick').innerHTML=ppl.map(m=>`<button data-id="${m.id}" aria-pressed="false">${m.name}<span>${m.via==='reservio'?'online kalendář':'přes Instagram'}</span></button>`).join('');
   $('#sNote').textContent=d.note;
   $('#igs').innerHTML=['unity.culture',...ppl.map(m=>m.ig)].map(x=>`<a href="https://www.instagram.com/${x}/" target="_blank" rel="noopener">@${x}<i>→</i></a>`).join('');
