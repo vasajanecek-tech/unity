@@ -80,7 +80,8 @@ nav{position:fixed;top:14px;left:0;right:0;z-index:60;display:flex;justify-conte
 nav.on{transform:none}nav.on.away{transform:translateY(-160%)}
 nav .barn{pointer-events:auto;display:flex;align-items:center;gap:clamp(8px,2vw,24px);height:62px;padding:0 8px 0 20px;border-radius:999px;background:rgba(20,20,22,.66);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(237,233,227,.16);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .logo{background:none;border:0;cursor:pointer;padding:0;min-height:44px;display:grid;place-items:center}
-.logo svg{width:96px;height:32px;color:#fff}
+.logo svg{height:48px;width:74px;color:#fff;display:block}
+@media(max-width:560px){.logo svg{height:40px;width:61px}}
 nav .links{display:flex;gap:4px}
 nav .links button{background:none;border:0;color:#cfcac3;font:500 15px Manrope,sans-serif;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;transition:background .25s,color .25s}
 nav .links button:hover{background:rgba(237,233,227,.1);color:#fff}
@@ -93,7 +94,7 @@ nav .btn{min-height:46px;padding:0 22px;font-size:14px}
 @media(max-width:470px){nav .btn{display:none}nav .barn{padding-right:10px}}
 </style>
 <nav id="nav"><div class="barn">
-  <button class="logo" id="home" aria-label="Zpět na úvod"><svg viewBox="150 262 610 190"><use href="#lgp"/></svg></button>
+  <button class="logo" id="home" aria-label="Zpět na úvod"><svg viewBox="-6 -6 968 632"><use href="#lgp"/></svg></button>
   <div class="links"><button data-go="tym">Tým</button><button data-go="sluzby">Ceník</button><button data-go="galerie">Práce</button><button data-go="kontakt">Kontakt</button></div>
   <div class="sw" role="group" aria-label="Přepnout Barber / Tattoo"><span class="pill" id="pill"></span><button data-w="barber" aria-pressed="false">Barber</button><button data-w="tattoo" aria-pressed="false">Tattoo</button></div>
   <button class="btn" data-go="sluzby">Rezervovat</button>
