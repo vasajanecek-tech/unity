@@ -366,8 +366,10 @@ const INK=[['Konzultace a návrh','nápad, místo na těle, velikost','po domluv
 const team=[
  {id:'zey',w:'barber',name:'Martin Zey',tag:'Barber a hudebník',txt:'Střihy, vousy, melíry. Rezervace online.',ig:'martinzey_',photo:'p3_zey',book:'https://martin-zey2.reservio.com',via:'reservio',
   svc:[['Klasický střih','střih, kontura, obočí, mytí, styling',520],['Kompletní péče','střih + vousy, břitva, kontura',770],['Péče o vousy','břitva, tvar vousů, styling',390],['Melíry / odbarvování','odbarvení a tónování pramenů',700],['Střih s melíry / barvou','střih + melíry',1220]]},
- {id:'adin',w:'barber',name:'Adin',tag:'1. místo Matrix start Brno 2024',txt:'Ceník a práce na jeho Instagramu.',ig:'proste_ad1n',photo:'p3_adin',via:'ig',svc:ASK},
- {id:'neky',w:'barber',name:'Neky',tag:'Barber a podcaster',txt:'BARBERLOVECAST, majitel Nevo Clubu.',ig:'neky_love',photo:'p3_neky',via:'ig',svc:ASK},
+ {id:'adin',w:'barber',name:'Adin',tag:'1. místo Matrix start Brno 2024',txt:'Objednávky přes zprávy na Instagramu.',ig:'proste_ad1n',photo:'p3_adin',via:'ig',
+  svc:[['Střih','',480],['Komplet','střih a vousy',680]]},
+ {id:'neky',w:'barber',name:'Neky',tag:'Barber a podcaster',txt:'BARBERLOVECAST, majitel Nevo Clubu.',ig:'neky_love',photo:'p3_neky',via:'ig',
+  svc:[['Klasický střih','',600],['Střih + vousy','',900],['Dětský střih','',500],['Vousy','',500]]},
  {id:'kris',w:'barber',name:'Kristian Pazdera',tag:'Barber a men’s hairstylist',txt:'Objednávky přes zprávy na Instagramu.',ig:'kristian_pazdera',photo:'p3_kris',via:'ig',svc:ASK},
  {id:'mth',w:'barber',name:'Mtheew',tag:'Barber',txt:'Objednávky přes zprávy na Instagramu.',ig:'mtheew.c',photo:'p3_mth',via:'ig',
   svc:[['Střih vlasů','',550],['Vlasy a vousy','',850],['Péče o vousy','',420]]},
@@ -380,11 +382,11 @@ const NAV='https://www.google.com/maps/dir/?api=1&destination=%C5%A0trossova+123
 const OPEN={1:[480,1050],2:[600,1170],3:[480,1050],4:[600,1050],5:[480,1050]}; /* den (1 = pondělí) -> [od, do] v minutách */
 const W={
  barber:{t:'Barber',k:'Barbershop Unity, Pardubice',p:'Střihy, fade, vousy a melíry od pěti barberů. Koukni na jejich práci a rovnou se objednej.',
-  info:[['Tým','5 barberů'],['Ceny','Střih od 520 Kč']],
+  info:[['Tým','5 barberů'],['Ceny','Střih od 480 Kč']],
   hero:[['m09','mtheew.c'],['z08','martinzey_'],['b22','kristian_pazdera'],['z12','martinzey_'],['b21','kristian_pazdera']],
   gal:'Z křesla',galN:'Skutečná práce barberů z Unity. Klikni na jméno a uvidíš jen jeho střihy.',gc:5,gm:3,
-  work:[['b22','kristian_pazdera'],['z08','martinzey_'],['m09','mtheew.c'],['z12','martinzey_'],['b21','kristian_pazdera'],['z13','martinzey_'],['m08','mtheew.c'],['z09','martinzey_'],['b25','kristian_pazdera'],['z06','martinzey_'],['m11','mtheew.c'],['z02','martinzey_'],['b07','martinzey_'],['z10','martinzey_'],['b18','martinzey_'],['z01','martinzey_'],['z03','martinzey_'],['z04','martinzey_'],['z05','martinzey_'],['z07','martinzey_'],['z11','martinzey_'],['z14','martinzey_'],['b12','martinzey_'],['b06'],['b28'],['b04'],['b13'],['b27'],['b09']],
-  tymH:'Barbeři',tymN:'Vyber si svého barbera. Tlačítko tě vezme rovnou k jeho cenám a objednání.',note:'Ceny Martina Zeyho jsou z jeho Reservia, ceny Mtheewa z jeho Instagramu.'},
+  work:[['b22','kristian_pazdera'],['z08','martinzey_'],['m21','mtheew.c'],['a03','proste_ad1n'],['y01','neky_love'],['z12','martinzey_'],['k02','kristian_pazdera'],['z13','martinzey_'],['m09','mtheew.c'],['a02','proste_ad1n'],['z06','martinzey_'],['b21','kristian_pazdera'],['y02','neky_love'],['m22','mtheew.c'],['z10','martinzey_'],['b25','kristian_pazdera'],['m08','mtheew.c'],['m11','mtheew.c'],['k01','kristian_pazdera'],['a01','proste_ad1n'],['z02','martinzey_'],['b07','martinzey_'],['b18','martinzey_'],['z01','martinzey_'],['z03','martinzey_'],['z04','martinzey_'],['z05','martinzey_'],['z07','martinzey_'],['z11','martinzey_'],['z14','martinzey_'],['b12','martinzey_'],['b06'],['b28'],['b04'],['b13'],['b27'],['b09']],
+  tymH:'Barbeři',tymN:'Vyber si svého barbera. Tlačítko tě vezme rovnou k jeho cenám a objednání.',note:'Ceny Martina Zeyho jsou z jeho Reservia, ceny Adina, Nekyho a Mtheewa z jejich Instagramu. Kristian ceny veřejně nemá.'},
  tattoo:{t:'Tattoo',k:'Tetovací studio Unity, Pardubice',p:'Vlastní návrhy od dvou tatérů. Koukni na hotová tetování a domluv si konzultaci.',
   info:[['Tým','2 tatéři'],['Ceny','Podle návrhu']],
   hero:[['n03','nero.ink'],['l04','luuna.ink'],['n06','nero.ink'],['l10','luuna.ink'],['n08','nero.ink']],
