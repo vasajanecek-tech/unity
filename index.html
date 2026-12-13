@@ -236,7 +236,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 <style>
 .gw{--gg:clamp(5px,.8vw,10px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gg)}
 .gt{flex:0 0 calc((100% - var(--gg)*(var(--gc) - 1))/var(--gc) - .3px);aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:clamp(10px,1.2vw,16px);background:#111;border:0;padding:0;cursor:zoom-in;display:block;color:#fff}
-.gt[hidden]{display:none}
+.gt[hidden],.btn[hidden]{display:none}
 .gt img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;filter:grayscale(1) contrast(1.08) brightness(.8);transition:filter .5s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .gt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .35s}
 .gt .n{position:absolute;left:10px;top:10px;font:800 11px/1 var(--h);text-shadow:0 1px 6px rgba(0,0,0,.8);z-index:1}
@@ -261,6 +261,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
   <div class="sh"><div><span class="num">03 — Práce</span><h2 id="galH"></h2></div><p id="galN"></p></div>
   <div class="chips" id="gbar"></div>
   <div class="gw" id="gw"></div>
+  <div style="text-align:center;margin-top:clamp(16px,2.4vw,26px)"><button class="btn line" id="gmore" hidden></button></div>
 </div></section>
 
 <style>
@@ -380,9 +381,9 @@ const OPEN={1:[480,1050],2:[600,1170],3:[480,1050],4:[600,1050],5:[480,1050]}; /
 const W={
  barber:{t:'Barber',k:'Barbershop Unity, Pardubice',p:'Střihy, fade, vousy a melíry od pěti barberů. Koukni na jejich práci a rovnou se objednej.',
   info:[['Tým','5 barberů'],['Ceny','Střih od 520 Kč']],
-  hero:[['m09','mtheew.c'],['b07','martinzey_'],['b22','kristian_pazdera'],['b21','kristian_pazdera'],['m08','mtheew.c']],
+  hero:[['m09','mtheew.c'],['z08','martinzey_'],['b22','kristian_pazdera'],['z12','martinzey_'],['b21','kristian_pazdera']],
   gal:'Z křesla',galN:'Skutečná práce barberů z Unity. Klikni na jméno a uvidíš jen jeho střihy.',gc:5,gm:3,
-  work:[['b22','kristian_pazdera'],['b07','martinzey_'],['m09','mtheew.c'],['b06'],['b21','kristian_pazdera'],['b18','martinzey_'],['m08','mtheew.c'],['b28'],['b25','kristian_pazdera'],['b12','martinzey_'],['m11','mtheew.c'],['b04'],['b13'],['b27'],['b09']],
+  work:[['b22','kristian_pazdera'],['z08','martinzey_'],['m09','mtheew.c'],['z12','martinzey_'],['b21','kristian_pazdera'],['z13','martinzey_'],['m08','mtheew.c'],['z09','martinzey_'],['b25','kristian_pazdera'],['z06','martinzey_'],['m11','mtheew.c'],['z02','martinzey_'],['b07','martinzey_'],['z10','martinzey_'],['b18','martinzey_'],['z01','martinzey_'],['z03','martinzey_'],['z04','martinzey_'],['z05','martinzey_'],['z07','martinzey_'],['z11','martinzey_'],['z14','martinzey_'],['b12','martinzey_'],['b06'],['b28'],['b04'],['b13'],['b27'],['b09']],
   tymH:'Barbeři',tymN:'Vyber si svého barbera. Tlačítko tě vezme rovnou k jeho cenám a objednání.',note:'Ceny Martina Zeyho jsou z jeho Reservia, ceny Mtheewa z jeho Instagramu.'},
  tattoo:{t:'Tattoo',k:'Tetovací studio Unity, Pardubice',p:'Vlastní návrhy od dvou tatérů. Koukni na hotová tetování a domluv si konzultaci.',
   info:[['Tým','2 tatéři'],['Ceny','Podle návrhu']],
@@ -471,6 +472,7 @@ function render(w){
   $('#gbar').innerHTML='<button class="chip txt" data-f="all" aria-pressed="true">Vše</button>'+hs.map(h=>{const m=team.find(t=>t.ig===h);return `<button class="chip" data-f="${h}" aria-pressed="false"><img src="${IMG(m.photo)}" alt="">${m.name.split(' ')[0]}</button>`}).join('');
   gw.style.setProperty('--gc',d.gc);gw.style.setProperty('--gm',d.gm);
   gw.innerHTML=d.work.map((x,i)=>`<button class="gt" data-h="${x[1]||''}" aria-label="Zvětšit fotku"><img src="${IMG(x[0])}" alt="Ukázka práce" loading="lazy"><span class="n">${String(i+1).padStart(2,'0')}</span>${x[1]?`<span class="h">@${x[1]}</span>`:''}</button>`).join('');
+  gF='all';gAll=false;gShow();
   if(litIO)litIO.disconnect();if(!HOV&&window.IntersectionObserver){litIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-32% 0px -32% 0px'});$$('.gt').forEach(t=>litIO.observe(t))}
   $('#tymH').textContent=d.tymH;$('#tymN').textContent=d.tymN;
   const ppl=team.filter(m=>m.w===w);
@@ -500,9 +502,13 @@ function select(id,quiet){const p=cur.p=team.find(m=>m.id===id),r=p.via==='reser
 $('#pick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)select(b.dataset.id)});
 /* galerie: filtr podle člověka + zvětšení fotky */
 $('#gbar').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f,all=$$('#gw .gt');
-  $$('#gbar .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));all.forEach(t=>t.hidden=!(f==='all'||t.dataset.h===f));
+  $$('#gbar .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));gF=f;gShow();
   if(G)gsap.fromTo(all.filter(t=>!t.hidden),{autoAlpha:0,y:24,scale:.95},{autoAlpha:1,y:0,scale:1,stagger:.04,duration:.5,ease:'power3.out',overwrite:true});
   if(window.ScrollTrigger)ScrollTrigger.refresh()});
+let gF='all',gAll=false;const GL=15;
+function gShow(){const all=$$('#gw .gt'),m=$('#gmore');all.forEach((t,i)=>t.hidden=gF==='all'?(!gAll&&i>=GL):t.dataset.h!==gF);
+  const more=all.length-GL;m.hidden=!(gF==='all'&&!gAll&&more>0);m.innerHTML=`Ukázat dalších ${more} fotek<i>↓</i>`}
+$('#gmore').addEventListener('click',()=>{gAll=true;gShow();const nw=$$('#gw .gt').slice(GL);if(G)gsap.fromTo(nw,{autoAlpha:0,y:24,scale:.95},{autoAlpha:1,y:0,scale:1,stagger:.03,duration:.5,ease:'power3.out',overwrite:true});if(window.ScrollTrigger)ScrollTrigger.refresh()});
 const lb=$('#lb');let lbL=[],lbI=0;
 function lbShow(i){lbL=$$('#gw .gt').filter(t=>!t.hidden);lbI=(i+lbL.length)%lbL.length;const t=lbL[lbI],h=t.dataset.h,m=team.find(x=>x.ig===h),im=$('#lbImg');
   im.src=t.querySelector('img').src;if(G)gsap.fromTo(im,{autoAlpha:0,scale:.96},{autoAlpha:1,scale:1,duration:.35,ease:'power2.out',overwrite:true});
