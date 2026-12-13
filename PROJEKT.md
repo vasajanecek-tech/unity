@@ -5,6 +5,7 @@ Demo webu pro Unity (Štrossova 123, Pardubice). Zatím neoficiální návrh.
 - Živě: https://vasajanecek-tech.github.io/unity/
 - Stack: čisté HTML + GSAP + ScrollTrigger + Lenis, WebGL kouřové pozadí, fonty a knihovny v `assets/` (nic se nenačítá z cizích serverů)
 - Flow: intro s nápisem UNITY → rozcestí Barber | Tattoo → svět (tým, rezervace, práce, kontakt)
+- Vizuál (v3, 13. 12. 2026): černá + kostová + červená, chromové gotické písmo (Manufacturing Consent), plovoucí menu, naklápěcí karty týmu, galerie s paralaxou, kontakt jako dlaždice se stavem „právě otevřeno“
 - Obsah (tým, služby, ceny, otevírací doba) je na jednom místě nahoře ve skriptu v `index.html`
 
 ## Chybí
