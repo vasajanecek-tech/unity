@@ -41,7 +41,7 @@ h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1;margin:0;text-transf
 <!-- ============ ÚVODNÍ OBRAZOVKA: logo před vchodem + dvě karty ============ -->
 <style>
 #start{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(12px,2.2vh,26px);padding:clamp(16px,3vh,34px) clamp(14px,4vw,56px) clamp(14px,2.4vh,24px);background:#080808;visibility:hidden;overflow:hidden}
-.sbg{position:absolute;inset:0;background:url(assets/img/shop.jpg) 50% 0/cover;filter:grayscale(1) contrast(1.12) brightness(.5)}
+.sbg{position:absolute;inset:0;background:url(assets/img/shop2.jpg) 50% 0/cover;filter:grayscale(1) contrast(1.12) brightness(.5)}
 #start::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,8,8,.25),rgba(8,8,8,.55) 38%,#080808 92%);pointer-events:none}
 .stop,.doors,.sfoot,#skip{position:relative;z-index:2}
 .stop{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
@@ -212,7 +212,7 @@ figcaption{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radiu
 .bento{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto;gap:clamp(10px,1.4vw,18px)}
 .bx{border-radius:28px;padding:clamp(20px,2.4vw,32px);position:relative;overflow:hidden;background:#121214;border:1px solid rgba(237,233,227,.12)}
 .bx h3{font:700 14px/1 Manrope,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute);margin-bottom:18px}
-.bx.addr{grid-row:1/3;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px;text-decoration:none;min-height:440px;background:linear-gradient(rgba(8,8,8,.15),rgba(8,8,8,.2) 40%,rgba(8,8,8,.94)),url(assets/img/shop.jpg) 50% 0%/cover}
+.bx.addr{grid-row:1/3;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px;text-decoration:none;min-height:440px;background:linear-gradient(rgba(8,8,8,.15),rgba(8,8,8,.2) 40%,rgba(8,8,8,.94)),url(assets/img/shop2.jpg) 50% 0%/cover}
 .bx.addr h3{color:#fff}
 .bx.addr .big{font:800 clamp(30px,3.8vw,56px)/1 var(--h);text-transform:uppercase;letter-spacing:-.03em;margin:0}
 .bx.addr p{margin:10px 0 0;max-width:32ch;color:rgba(255,255,255,.88)}
@@ -265,15 +265,15 @@ let world=null,lenis=null,ctx=null;
 const ASK=[['Střih','cenu ti pošle ve zprávě','na dotaz'],['Střih a vousy','cenu ti pošle ve zprávě','na dotaz']];
 const INK=[['Konzultace a návrh','nápad, místo na těle, velikost','po domluvě'],['Tetování','cena podle velikosti a motivu','na dotaz']];
 const team=[
- {id:'zey',w:'barber',name:'Martin Zey',tag:'Barber a hudebník',txt:'Střihy, vousy, melíry. Rezervace online.',ig:'martinzey_',photo:'p_zey',book:'https://martin-zey2.reservio.com',via:'reservio',
+ {id:'zey',w:'barber',name:'Martin Zey',tag:'Barber a hudebník',txt:'Střihy, vousy, melíry. Rezervace online.',ig:'martinzey_',photo:'p2_zey',book:'https://martin-zey2.reservio.com',via:'reservio',
   svc:[['Klasický střih','střih, kontura, obočí, mytí, styling',520],['Kompletní péče','střih + vousy, břitva, kontura',770],['Péče o vousy','břitva, tvar vousů, styling',390],['Melíry / odbarvování','odbarvení a tónování pramenů',700],['Střih s melíry / barvou','střih + melíry',1220]]},
- {id:'adin',w:'barber',name:'Adin',tag:'1. místo Matrix start Brno 2024',txt:'Ceník a práce na jeho Instagramu.',ig:'proste_ad1n',photo:'p_adin',via:'ig',svc:ASK},
- {id:'neky',w:'barber',name:'Neky',tag:'Barber a podcaster',txt:'BARBERLOVECAST, majitel Nevo Clubu.',ig:'neky_love',photo:'p_neky',via:'ig',svc:ASK},
- {id:'kris',w:'barber',name:'Kristian Pazdera',tag:'Barber a men’s hairstylist',txt:'Objednávky přes zprávy na Instagramu.',ig:'kristian_pazdera',photo:'p_kris',via:'ig',svc:ASK},
- {id:'mth',w:'barber',name:'Mtheew',tag:'Barber',txt:'Objednávky přes zprávy na Instagramu.',ig:'mtheew.c',photo:'p_mth',via:'ig',
+ {id:'adin',w:'barber',name:'Adin',tag:'1. místo Matrix start Brno 2024',txt:'Ceník a práce na jeho Instagramu.',ig:'proste_ad1n',photo:'p2_adin',via:'ig',svc:ASK},
+ {id:'neky',w:'barber',name:'Neky',tag:'Barber a podcaster',txt:'BARBERLOVECAST, majitel Nevo Clubu.',ig:'neky_love',photo:'p2_neky',via:'ig',svc:ASK},
+ {id:'kris',w:'barber',name:'Kristian Pazdera',tag:'Barber a men’s hairstylist',txt:'Objednávky přes zprávy na Instagramu.',ig:'kristian_pazdera',photo:'p2_kris',via:'ig',svc:ASK},
+ {id:'mth',w:'barber',name:'Mtheew',tag:'Barber',txt:'Objednávky přes zprávy na Instagramu.',ig:'mtheew.c',photo:'p2_mth',via:'ig',
   svc:[['Střih vlasů','',550],['Vlasy a vousy','',850],['Péče o vousy','',420]]},
- {id:'nero',w:'tattoo',name:'Jiří Viesner',tag:'Tatér · @nero.ink',txt:'Booking přes zprávy na Instagramu nebo e-mailem.',ig:'nero.ink',photo:'p_nero',via:'ig',svc:INK},
- {id:'luna',w:'tattoo',name:'Luuna',tag:'Tetuje od roku 2018',txt:'Booking přes zprávy na Instagramu.',ig:'luuna.ink',photo:'p_luna',via:'ig',svc:INK}
+ {id:'nero',w:'tattoo',name:'Jiří Viesner',tag:'Tatér · @nero.ink',txt:'Booking přes zprávy na Instagramu nebo e-mailem.',ig:'nero.ink',photo:'p2_nero',via:'ig',svc:INK},
+ {id:'luna',w:'tattoo',name:'Luuna',tag:'Tetuje od roku 2018',txt:'Booking přes zprávy na Instagramu.',ig:'luuna.ink',photo:'p2_luna',via:'ig',svc:INK}
 ];
 const OPEN={1:[480,1050],2:[600,1170],3:[480,1050],4:[600,1050],5:[480,1050]}; /* den (1 = pondělí) -> [od, do] v minutách */
 const W={
