@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unity – barbershop a tetovací studio, Pardubice</title>
+<meta name="claude:search" content="Návrh webu pro Unity, barbershop a tetovací studio v Pardubicích (verze 2, Fasáda). Úvod je bílá zeď s černou barvou, na kterou se dá klikat a stříkat další. Pod ním seznam barberů a tatérů s ukázkami práce, cenami a objednáním a kontakt s tlačítkem Navigovat.">
+<meta name="description" content="Unity Pardubice: pět barberů a dva tatéři pod jednou střechou. Vyber si svého člověka, koukni na jeho práci a objednej se.">
+<link rel="preload" href="assets/fonts/big-shoulders-stencil-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ==========================================================================
+   UNITY v2 „Fasáda“
+   Vychází ze skutečného vchodu Unity: bílá omítka, černá stékající barva,
+   cedule vyřezaná do plechu. Proto šablonové písmo, černá a bílá.
+   Barvy:  --wall omítka  |  --paint černá barva
+   Písmo:  Big Shoulders Stencil (nadpisy, jména, ceny) + Bricolage Grotesque (text)
+   ========================================================================== */
+@font-face{font-family:'Big Shoulders Stencil';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/big-shoulders-stencil-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Big Shoulders Stencil';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/big-shoulders-stencil-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --wall:#ECEBE8; --paint:#0E0E0E; --ok:#22B463;
+  --disp:'Big Shoulders Stencil','Arial Narrow',Impact,sans-serif;
+  --text:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(18px,4.2vw,60px); --max:1320px; --ease:cubic-bezier(.2,.7,.2,1);
+  --bg:var(--wall); --fg:var(--paint); --dim:#5E5D5A; --hair:rgba(14,14,14,.17);
+  /* omítka: jemné zrno */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 -.105'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark{--bg:var(--paint); --fg:var(--wall); --dim:#A09E9A; --hair:rgba(236,235,232,.2)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--fg);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;
+  background:var(--wall) var(--grain)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:var(--max);margin-inline:auto}
+.logo{display:block;aspect-ratio:956/620;fill:currentColor}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;border:2px solid var(--fg);background:var(--fg);color:var(--bg);font:600 16px/1 var(--text);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s}
+.btn.line{background:transparent;color:var(--fg)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn.line:hover{background:var(--fg);color:var(--bg)}}
+.btn:active{transform:scale(.97)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- horní lišta ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 var(--pad);color:var(--paint);background:rgba(236,235,232,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .35s,color .35s}
+.nav.dk{color:var(--wall);background:rgba(14,14,14,.82)}
+.nav .logo{width:66px}
+.nav ul{display:flex;gap:clamp(4px,2vw,26px);list-style:none;margin:0;padding:0}
+.nav li a{display:block;padding:10px 8px;font-weight:600;font-size:15px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 8px calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s var(--ease)}
+.nav li a.on,.nav li a:hover{background-size:calc(100% - 16px) 2px}
+
+/* ---------- 1. úvod: zeď ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--wall) var(--grain);min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto auto 1.15fr auto;justify-items:center;padding:60px var(--pad) 20px;--lw:min(620px,44vw)}
+#wall{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:crosshair;touch-action:pan-y}
+.posters{position:absolute;inset:0;z-index:0;pointer-events:none}
+.po{position:absolute;margin:0;width:clamp(140px,14.5vw,226px);aspect-ratio:3/4;mix-blend-mode:multiply;transform:translate3d(var(--mx,0px),var(--my,0px),0) rotate(var(--r,0deg));transition:transform .6s var(--ease)}
+.po img{width:100%;height:100%;object-fit:cover;border-radius:3px;filter:grayscale(1) contrast(1.22) brightness(1.1)}
+.po1{left:4vw;top:17%;--r:-5deg}
+.po2{left:15.5vw;top:55%;--r:4deg;width:clamp(120px,12vw,186px)}
+.po3{right:4.5vw;top:14%;--r:5deg}
+.po4{right:14.5vw;top:57%;--r:-4deg;width:clamp(120px,12vw,186px)}
+/* popředí se míchá „rozdílem“: na zdi je černé, na barvě bílé */
+.hlogo,.htext,.hbar{position:relative;z-index:2;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.hlogo{grid-row:2;width:var(--lw)}
+.hlogo .logo{width:100%}
+.htext{grid-row:3;text-align:center;display:grid;justify-items:center;margin-top:-10px}
+.htext h1{margin:0;max-width:21ch;font:900 clamp(30px,4.5vw,62px)/.92 var(--disp);text-transform:uppercase;text-wrap:balance}
+.htext p{margin:14px 0 0;max-width:38ch;font-size:clamp(16px,1.3vw,19px);text-wrap:balance}
+.hcta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.hcta .btn{pointer-events:auto;border-color:#fff;background:#fff;color:#000;min-width:190px}
+.hcta .btn.line{background:transparent;color:#fff}
+@media(hover:hover){.hcta .btn.line:hover{background:#fff;color:#000}}
+.hbar{grid-row:5;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
+.hbar a{pointer-events:auto;font-weight:600;text-underline-offset:4px}
+.stat{display:inline-flex;align-items:center;gap:9px}
+.stat i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.stat.on i{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 10px transparent}}
+.hint{opacity:.62;transition:opacity .4s}
+.hint.off{opacity:0}
+/* nájezd úvodu */
+.js .hlogo{clip-path:circle(0% at 47.6% 52.4%)}
+.js .htext,.js .hbar{opacity:0;transform:translateY(12px)}
+.js .po{opacity:0}
+.js .hero.in .hlogo{clip-path:circle(80% at 47.6% 52.4%);transition:clip-path .75s var(--ease) .08s}
+.js .hero.in .htext,.js .hero.in .hbar{opacity:1;transform:none;transition:opacity .7s .45s,transform .7s var(--ease) .45s}
+.js .hero.in .po{opacity:1;transition:opacity .9s .25s,transform .6s var(--ease)}
+
+@media(max-width:900px){
+  .hero{grid-template-rows:auto auto auto 1fr auto;--lw:min(94vw,500px);padding-top:66px}
+  .hlogo{grid-row:1}
+  .posters{position:relative;inset:auto;grid-row:2;display:flex;justify-content:center;gap:11px;margin-top:-14px}
+  .po{position:relative;inset:auto;width:min(29.5vw,170px)}
+  .po1{--r:-3deg}.po2{--r:2deg;width:min(29.5vw,170px);margin-top:10px}.po3{--r:-2deg}.po4{display:none}
+  .htext{grid-row:3;margin-top:24px}
+  .htext h1{font-size:clamp(32px,8.6vw,50px)}
+  .hcta{margin-top:20px;width:100%}
+  .hcta .btn{flex:1;min-width:0;padding:0 14px}
+  .hbar{grid-row:5;margin-top:18px;font-size:13px;flex-wrap:wrap;align-items:flex-end}
+  .hbar>span:not(.hint){flex:1}
+  .hbar>span:last-child{text-align:right}
+  .hint{order:-1;flex-basis:100%;text-align:center;margin-bottom:16px}
+}
+
+/* ---------- sekce ---------- */
+.sec{position:relative;padding:clamp(70px,9vw,130px) var(--pad);color:var(--fg)}
+.dark{background:var(--bg)}
+main>.dark{position:relative;z-index:6;margin-top:-15vh;margin-top:-15lvh}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px}
+@media(min-width:1000px){.shead{flex-wrap:nowrap}.shead p{flex:0 1 31ch;min-width:230px}}
+.shead h2{margin:0;font:900 clamp(104px,23vw,330px)/.76 var(--disp);text-transform:uppercase;letter-spacing:-.012em;margin-left:-.03em}
+.shead p{margin:0 0 .5em;max-width:33ch;font-size:clamp(17px,1.45vw,21px)}
+.note{margin:22px 0 0;max-width:70ch;font-size:14px;color:var(--dim)}
+
+/* ---------- 2. barbeři: seznam ---------- */
+.crew{list-style:none;margin:clamp(30px,4.5vw,64px) 0 0;padding:0;border-bottom:2px solid var(--fg)}
+.row{border-top:2px solid var(--fg);scroll-margin-top:60px}
+.row-h{all:unset;box-sizing:border-box;display:grid;grid-template-columns:86px minmax(0,1fr) auto 46px;grid-template-areas:"face main info pm";align-items:center;column-gap:clamp(14px,2.2vw,30px);width:100%;padding:17px 0;cursor:pointer;transition:opacity .3s}
+.row-h:focus-visible{outline:3px solid var(--fg);outline-offset:-3px}
+.face{grid-area:face;width:86px;height:86px;border-radius:16px;object-fit:cover;background:#cfcdc8}
+.main{grid-area:main;min-width:0;transition:transform .4s var(--ease)}
+.nm{display:block;font:900 clamp(54px,7.6vw,116px)/.84 var(--disp);text-transform:uppercase}
+.tg{display:block;margin-top:6px;color:var(--dim);font-size:15px}
+.info{grid-area:info;text-align:right;white-space:nowrap}
+.pr{display:block;font:900 clamp(26px,2.8vw,40px)/1 var(--disp);text-transform:uppercase}
+.how{display:block;margin-top:5px;color:var(--dim);font-size:14px}
+.pm{grid-area:pm;position:relative;width:46px;height:46px;border-radius:50%;border:2px solid var(--fg);transition:background .25s,transform .45s var(--ease)}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:var(--fg);transition:transform .45s var(--ease),background .25s}
+.pm::after{transform:rotate(90deg)}
+.row.open .pm{background:var(--fg);transform:rotate(180deg)}
+.row.open .pm::before,.row.open .pm::after{background:var(--bg)}
+.row.open .pm::after{transform:rotate(0deg)}
+@media(hover:hover){
+  .row-h:hover .main{transform:translateX(14px)}
+  .crew:has(.row-h:hover) .row-h:not(:hover){opacity:.28}
+}
+.row-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.row.open .row-b{grid-template-rows:1fr}
+.row-in{overflow:hidden;min-height:0}
+.row-g{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);gap:clamp(22px,3.4vw,56px);padding:8px 0 40px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start}
+.shot{all:unset;box-sizing:border-box;display:block;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#cfcdc8;opacity:0;transform:translateY(14px)}
+.row.open .shot{opacity:1;transform:none;transition:opacity .5s calc(.12s + var(--i)*45ms),transform .6s var(--ease) calc(.12s + var(--i)*45ms)}
+.shot:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media(hover:hover){.shot:hover img{transform:scale(1.05)}}
+.shots:not(.all) .shot:nth-child(n+9){display:none}
+.more{all:unset;grid-column:1/-1;justify-self:start;margin-top:6px;padding:8px 0;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair)}
+.svc b{font-weight:600}
+.svc small{grid-column:1;color:var(--dim);font-size:14px;line-height:1.35}
+.svc .p{grid-column:2;grid-row:1;font:900 27px/1 var(--disp);text-transform:uppercase;white-space:nowrap}
+.deal .btn{width:100%;margin-top:22px}
+.deal .ig{display:inline-block;margin-top:14px;font-size:15px;color:var(--dim);text-underline-offset:4px}
+.deal .via{margin:12px 0 0;font-size:14px;color:var(--dim)}
+
+@media(max-width:760px){
+  .row-h{grid-template-columns:58px minmax(0,1fr) 38px;grid-template-areas:"face main pm" "face info pm";column-gap:13px;padding:15px 0}
+  .face{width:58px;height:58px;border-radius:12px;align-self:start;margin-top:2px}
+  .nm{font-size:clamp(40px,12.4vw,58px)}
+  .tg{font-size:14px;margin-top:5px}
+  .info{text-align:left;white-space:normal;margin-top:4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .pr{font-size:24px}
+  .how{margin:0;font-size:13px}
+  .pm{width:38px;height:38px}
+  .row-g{grid-template-columns:1fr;padding:4px 0 30px}
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .shots:not(.all) .shot:nth-child(n+7){display:none}
+  .shot{border-radius:9px}
+}
+
+/* fotka, která na počítači jede za kurzorem */
+.peek{position:fixed;left:0;top:0;z-index:40;width:236px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;background:#cfcdc8;box-shadow:0 24px 50px -18px rgba(0,0,0,.55);transition:opacity .25s;will-change:transform}
+.peek.on{opacity:1}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.peek img.on{opacity:1}
+.peek b{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:var(--paint);color:var(--wall);font:600 12px/1 var(--text)}
+
+/* ---------- přelití barvou ---------- */
+.pour{position:relative;z-index:5;height:255vh;height:255lvh;margin-top:-55vh;margin-top:-55lvh;pointer-events:none}
+.pour-st{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.pour canvas{position:absolute;inset:0;width:100%;height:100%}
+#tattoo{position:absolute;left:0;bottom:100vh;bottom:100lvh}
+
+/* ---------- 3. tatéři ---------- */
+.ink-sec{padding-top:clamp(20px,3vw,40px)}
+.inks{display:grid;grid-template-columns:3fr 2fr;gap:clamp(28px,4.5vw,72px)}
+.ink{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:12px;align-content:start}
+.ink-i{display:flex;flex-direction:column;align-items:flex-start;padding:4px 10px 4px 0}
+.ink-i .face{width:74px;height:74px;border-radius:50%}
+.ink-i h3{margin:16px 0 0;font:900 clamp(40px,4.2vw,62px)/.86 var(--disp);text-transform:uppercase}
+.ink-i p{margin:8px 0 0;color:var(--dim);font-size:15px;line-height:1.4}
+.ink-i .btn{margin-top:auto;min-height:48px;padding:0 20px;font-size:15px}
+.ink .shot{opacity:1;transform:none}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);margin:clamp(56px,7vw,100px) 0 0;padding:26px 0 0;border-top:2px solid var(--fg)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+.steps li::before{content:counter(s);grid-row:1/3;font:900 78px/.8 var(--disp)}
+.steps b{font-weight:600;font-size:18px}
+.steps span{color:var(--dim);font-size:15px;line-height:1.45}
+@media(max-width:1000px){
+  .inks{grid-template-columns:1fr;gap:54px}
+  .ink{--c:3!important}
+  .ink-i{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:0 0 8px}
+  .ink-i h3{margin:0;flex:1}
+  .ink-i p{flex-basis:100%;margin:0}
+  .ink-i .btn{margin-top:10px}
+  .ink .shot{aspect-ratio:3/4}
+}
+@media(max-width:620px){
+  .ink{--c:2!important;gap:8px}
+  .ink.odd .shot:first-of-type{grid-column:1/-1;aspect-ratio:4/3}
+  .ink-i .btn{width:100%}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps li::before{font-size:60px;min-width:34px}
+}
+
+/* ---------- 4. kontakt ---------- */
+.find{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:start;border-top:2px solid var(--fg);padding-top:clamp(36px,5vw,70px)}
+.find h2{margin:0;font:400 18px/1.4 var(--text);color:var(--dim)}
+.addr{margin:.2em 0 0 -.02em;font:900 clamp(56px,8.3vw,116px)/.84 var(--disp);text-transform:uppercase;font-style:normal}
+.addr span{display:block;white-space:nowrap}
+.find .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hrs{list-style:none;margin:40px 0 0;padding:0;max-width:440px}
+.hrs li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--hair);color:var(--dim)}
+.hrs li.td{color:var(--fg);font-weight:600}
+.find .stat{margin-top:40px;font-weight:600}
+.find .stat i{background:#77756f}
+.find .stat.on i{background:var(--ok);color:var(--ok)}
+.find .stat+.hrs{margin-top:12px}
+.door{margin:0}
+.door img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:16px;filter:grayscale(1) contrast(1.08)}
+.door figcaption{margin-top:12px;font-size:14px;color:var(--dim)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;margin-top:clamp(60px,8vw,110px);padding-top:22px;border-top:1px solid var(--hair);font-size:14px;color:var(--dim)}
+.foot .logo{width:92px;color:var(--fg)}
+@media(max-width:820px){.find{grid-template-columns:1fr}.find .acts .btn{flex:1;min-width:150px}.door img{aspect-ratio:1/1}}
+
+/* ---------- velká fotka ---------- */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,10,10,.94);color:var(--wall)}
+.lb::backdrop{background:rgba(10,10,10,.6)}
+.lb[open]{display:grid;place-items:center;animation:lbin .25s}
+@keyframes lbin{from{opacity:0}}
+.lb img{max-width:min(92vw,560px);max-height:82vh;border-radius:14px;cursor:zoom-out}
+.lb p{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;font-size:15px}
+.lb button{all:unset;position:absolute;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--wall);cursor:pointer;font:400 26px/1 var(--text)}
+.lb button:focus-visible{outline:3px solid var(--wall);outline-offset:3px}
+.lb .x{top:16px;right:16px}
+.lb .pv{left:16px;top:50%;margin-top:-26px}
+.lb .nx{right:16px;top:50%;margin-top:-26px}
+@media(max-width:620px){.lb .pv,.lb .nx{top:auto;bottom:60px;margin:0}.lb p{bottom:22px}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#top" aria-label="Unity, nahoru"><svg class="logo" viewBox="0 0 956 620" aria-hidden="true"><use href="#lg"/></svg></a>
+  <nav aria-label="Hlavní"><ul>
+    <li><a href="#barber" data-s="barber">Barber</a></li>
+    <li><a href="#tattoo" data-s="tattoo">Tattoo</a></li>
+    <li><a href="#kontakt" data-s="kontakt">Kontakt</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<!-- ===================== 1. ÚVOD ===================== -->
+<section class="hero" id="top">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="posters" aria-hidden="true">
+    <figure class="po po1"><img src="assets/img/b22.jpg" alt=""></figure>
+    <figure class="po po2"><img src="assets/img/n06.jpg" alt=""></figure>
+    <figure class="po po3"><img src="assets/img/z08.jpg" alt=""></figure>
+    <figure class="po po4"><img src="assets/img/l10.jpg" alt=""></figure>
+  </div>
+  <div class="hlogo"><svg class="logo" viewBox="0 0 956 620" role="img" aria-label="Unity"><use href="#lg"/></svg></div>
+  <div class="htext">
+    <h1>Barbershop a tetovací studio v Pardubicích</h1>
+    <p>Pět barberů a dva tatéři pod jednou střechou. Vyber si svého, koukni na jeho práci a objednej se.</p>
+    <div class="hcta">
+      <a class="btn" href="#barber">Chci ostříhat</a>
+      <a class="btn line" href="#tattoo">Chci tetování</a>
+    </div>
+  </div>
+  <div class="hbar">
+    <span class="stat" id="st1"><i></i><span></span></span>
+    <span class="hint" id="hint">Zkus kliknout na zeď</span>
+    <span>Štrossova 123, Pardubice&ensp;<a class="navlink" target="_blank" rel="noopener">Navigovat</a></span>
+  </div>
+</section>
+
+<!-- ===================== 2. BARBER ===================== -->
+<section class="sec" id="barber">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Barber</h2>
+      <p>Střihy, fade, vousy a melíry. Klikni na jméno a uvidíš jeho práci, ceny a jak se objednat.</p>
+    </div>
+    <ul class="crew" id="crew"></ul>
+    <p class="note" id="bnote"></p>
+  </div>
+</section>
+
+<!-- přelití černou barvou; nápis Tattoo se kreslí do plátna -->
+<div class="pour" id="pour" aria-hidden="true">
+  <div class="pour-st"><canvas id="pourc"></canvas></div>
+  <span id="tattoo"></span>
+</div>
+
+<!-- ===================== 3. TATTOO ===================== -->
+<div class="dark">
+<section class="sec ink-sec" aria-labelledby="th">
+  <div class="wrap">
+    <h2 class="vh" id="th">Tattoo</h2>
+    <div class="inks" id="inks"></div>
+    <ol class="steps">
+      <li><b>Napiš tatérovi</b><span>Pošli mu na Instagram nápad, místo na těle a přibližnou velikost.</span></li>
+      <li><b>Konzultace a návrh</b><span>Domluvíte se na motivu a termínu. Návrh ti připraví na míru.</span></li>
+      <li><b>Tetování</b><span>Cena se řekne předem podle velikosti a motivu.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 4. KONTAKT ===================== -->
+<section class="sec" id="kontakt" style="padding-top:0">
+  <div class="wrap">
+    <div class="find">
+      <div>
+        <h2>Kde nás najdeš</h2>
+        <address class="addr"><span>Štrossova 123</span><span>Pardubice</span></address>
+        <div class="acts">
+          <a class="btn navlink" target="_blank" rel="noopener">Navigovat</a>
+          <a class="btn line" href="https://www.instagram.com/unity.culture/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="stat" id="st2"><i></i><span></span></div>
+        <ul class="hrs" id="hrs"></ul>
+        <p class="note">Časy jsou zatím podle Martina Zeyho z Reservia, zbytek doplníme.</p>
+      </div>
+      <figure class="door">
+        <img src="assets/img/shop3.jpg" alt="Vchod do Unity: bílá zeď s černou barvou a plechová cedule s logem nad dveřmi" loading="lazy">
+        <figcaption>Vchod poznáš podle plechové cedule nad dveřmi.</figcaption>
+      </figure>
+    </div>
+    <footer class="foot">
+      <svg class="logo" viewBox="0 0 956 620" aria-hidden="true"><use href="#lg"/></svg>
+      <span>Unity, barbershop a tetovací studio, Pardubice</span>
+      <span>Návrh webu, verze 2. Zatím neoficiální.</span>
+    </footer>
+  </div>
+</section>
+</div>
+</main>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt=""><img alt=""><b></b></div>
+
+<dialog class="lb" id="lb" aria-label="Fotka práce">
+  <img alt="">
+  <p></p>
+  <button class="x" aria-label="Zavřít">&times;</button>
+  <button class="pv" aria-label="Předchozí fotka">&#8249;</button>
+  <button class="nx" aria-label="Další fotka">&#8250;</button>
+</dialog>
+
+<!-- logo Unity (původní křivky, beze změny) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 956 620"><path fill-rule="evenodd" d="M551.0,414.0 544.2,415.2 543.0,415.8 542.2,416.8 542.5,443.0 542.8,443.2 543.2,465.8 543.5,466.0 543.5,472.0 543.8,472.2 543.8,486.5 544.0,486.8 544.2,506.5 544.5,506.8 544.5,514.5 544.8,514.8 544.8,526.5 545.2,528.8 545.5,541.2 546.0,543.8 547.5,511.8 547.8,511.5 547.8,505.0 548.2,500.2 549.0,476.5 549.2,476.2 549.2,472.2 549.8,468.5 549.8,463.0 550.0,462.8 550.2,454.0 550.5,453.8 551.0,440.8 551.2,440.5 551.2,434.8 551.5,434.5 551.8,427.0 552.0,426.8 552.2,414.8ZM114.5,348.8 115.0,351.5 118.2,360.2 120.0,362.8 122.0,367.2 125.2,372.0 128.8,376.2 136.5,383.8 145.2,390.0 149.5,392.0 152.2,393.8 160.2,397.0 163.0,397.5 170.5,399.8 181.8,401.0 194.5,400.8 203.0,399.2 212.0,396.8 221.2,392.8 231.0,387.0 239.0,380.2 243.2,375.8 244.2,374.2 244.2,373.5 241.5,371.2 239.5,370.2 228.5,362.8 226.0,361.5 220.0,357.5 218.0,357.8 214.8,360.8 209.5,364.2 203.2,367.2 196.5,369.2 188.2,370.2 183.2,370.2 175.0,369.2 169.5,367.8 161.0,363.8 157.8,361.5 153.8,358.0 150.2,354.2 149.5,352.8 148.5,351.8 145.5,345.8 144.8,343.5 143.8,338.8 143.8,333.8 143.2,333.0 142.0,333.0 133.2,337.5 131.2,339.0 117.8,345.8 115.2,347.2ZM258.2,273.0 256.8,273.2 244.8,279.2 243.0,280.5 240.0,281.8 234.2,285.0 232.0,285.8 229.0,287.5 228.0,288.8 228.0,338.2 227.8,340.2 230.2,342.2 236.0,345.0 239.5,347.2 242.5,348.5 246.8,351.2 254.2,355.0 255.5,354.2 256.5,351.8 258.0,345.5 258.8,338.8 258.8,278.8 258.5,278.5 258.8,273.8ZM745.2,246.0 744.8,245.8 716.0,245.8 715.8,245.5 714.8,245.8 712.5,245.5 710.5,246.0 708.0,249.0 705.8,253.2 700.0,261.8 698.0,265.5 696.2,267.8 695.5,269.5 689.8,278.2 688.0,281.5 685.2,285.2 684.5,287.0 681.2,291.8 677.8,298.0 675.0,301.8 667.0,315.0 665.8,316.2 664.8,316.0 663.8,315.0 661.8,312.0 659.8,308.2 657.5,305.2 656.2,302.8 652.8,297.8 649.2,291.8 642.5,281.8 641.0,278.8 638.8,275.8 630.0,261.5 627.5,258.5 626.8,259.0 624.2,268.5 622.5,278.8 621.8,280.5 620.2,287.8 618.0,294.2 617.2,298.5 620.8,304.8 627.2,314.5 631.5,321.8 633.2,324.0 635.2,327.8 637.5,330.8 643.0,340.0 644.5,341.8 645.2,343.5 647.8,347.0 650.2,351.5 650.2,376.8 651.2,378.2 678.5,383.8 680.2,383.8 681.0,383.0 681.0,352.5 681.2,350.5 682.2,348.2 687.5,340.2 693.2,330.5 695.5,327.5 700.8,318.5 704.0,314.0 708.0,307.0 710.0,304.2 710.8,302.5 714.2,297.5 718.5,290.2 720.8,287.2 721.8,285.0 724.5,281.2 726.2,277.8 728.5,274.8 729.8,272.2 732.0,269.2 732.8,267.5 740.2,256.0 741.0,254.2 744.5,249.0 745.5,247.0ZM506.8,245.8 481.5,245.8 479.0,245.5 477.5,246.0 477.0,246.8 477.0,257.2 476.8,257.5 476.8,263.5 477.0,263.8 477.0,271.5 476.8,271.8 476.8,368.0 477.0,368.2 476.8,401.8 477.2,405.8 478.2,405.8 479.5,405.0 487.5,398.2 489.0,397.8 494.2,394.8 497.2,393.8 500.0,392.2 506.2,390.2 507.5,389.2 507.8,388.2 507.8,247.0ZM442.2,246.5 441.2,245.8 415.2,245.5 413.0,245.8 411.8,247.0 411.8,346.0 411.5,348.2 410.8,349.0 410.0,348.8 406.8,345.2 401.0,337.5 398.2,334.5 389.8,323.5 387.0,320.5 384.8,317.2 382.0,314.2 380.8,312.2 369.8,299.0 365.8,293.5 362.8,290.2 362.5,289.5 360.0,286.8 354.8,279.8 349.5,273.8 340.8,262.2 338.8,260.2 329.2,248.0 326.8,245.8 310.8,245.8 306.0,247.8 304.5,249.0 297.5,252.2 296.5,253.2 296.2,254.0 296.2,366.5 296.5,366.8 296.2,377.2 296.8,378.8 298.2,380.0 314.8,389.0 316.8,390.5 319.2,391.5 323.5,394.2 326.2,395.2 327.0,394.8 327.2,393.2 327.2,298.5 327.5,297.5 328.0,297.0 328.8,297.0 341.0,312.0 345.2,317.8 347.0,319.5 355.2,330.2 363.2,339.8 364.2,341.5 370.0,348.2 392.2,376.5 395.8,380.2 396.8,382.0 411.5,400.0 412.8,400.5 440.2,400.5 442.0,400.0 442.5,399.0 442.5,247.0ZM0.0,398.0 4.8,396.2 6.8,394.8 9.2,394.0 29.2,383.8 31.0,383.2 33.8,381.5 63.5,366.8 66.2,365.0 75.0,361.0 77.5,359.2 97.0,349.5 104.0,345.5 111.5,342.0 113.0,340.2 114.8,340.2 131.5,331.5 134.5,329.5 137.5,328.2 139.5,326.8 142.5,325.5 167.2,312.0 179.0,306.2 180.2,305.2 184.8,303.2 191.8,299.2 198.2,296.2 210.2,289.8 218.2,286.0 223.2,283.0 243.0,273.2 255.0,266.8 264.5,262.2 269.8,259.2 275.2,256.8 277.0,255.5 299.0,244.5 321.2,232.8 326.2,230.5 327.5,229.5 335.2,225.5 337.5,224.8 340.2,223.0 348.0,219.5 351.5,217.5 354.5,216.5 358.8,214.2 361.8,213.2 369.0,210.0 371.2,209.5 380.8,206.0 381.8,206.0 386.5,204.5 394.0,203.0 400.2,202.8 403.0,202.2 414.5,202.0 424.8,203.5 433.0,206.2 436.0,207.8 443.2,210.5 447.8,212.8 452.0,214.2 455.8,216.2 458.2,217.0 460.5,218.5 463.8,220.0 466.5,222.0 475.2,227.2 481.8,230.2 483.5,230.5 496.2,235.0 500.8,236.2 502.8,237.2 510.8,239.8 513.0,241.0 523.0,244.8 523.5,245.2 525.5,245.5 525.8,245.0 525.5,244.0 524.0,241.0 522.0,238.2 522.0,237.8 522.8,237.5 524.5,238.5 528.2,242.0 532.5,247.5 534.8,253.2 536.0,261.2 536.2,267.0 537.2,273.0 537.2,276.2 537.8,280.0 538.5,295.0 539.0,298.2 539.8,315.8 540.2,319.5 540.2,324.2 540.5,324.5 541.0,349.8 541.2,350.0 541.2,357.5 541.5,357.8 541.5,368.0 541.8,368.2 541.8,385.0 541.5,385.5 539.8,386.8 538.2,387.0 534.0,388.8 530.8,389.5 528.2,390.5 526.2,390.8 523.8,391.8 521.8,392.0 517.8,393.2 510.8,394.5 506.8,396.0 506.0,396.0 504.8,396.8 498.0,399.0 491.2,402.5 489.5,403.0 485.5,405.8 474.5,415.2 472.2,416.8 470.0,419.0 469.0,419.5 467.2,421.2 459.2,427.2 454.2,431.5 447.8,436.2 443.5,438.8 442.8,439.8 443.2,440.2 444.5,440.2 448.5,439.2 449.8,439.5 448.5,440.8 443.2,443.5 437.0,445.8 430.2,447.2 424.5,447.5 424.2,447.2 421.8,447.2 417.8,446.2 417.0,445.8 413.2,444.8 412.0,444.0 408.2,442.8 406.2,441.5 402.5,440.2 389.5,433.8 387.8,433.2 382.8,430.5 380.0,429.5 378.2,428.2 372.0,425.5 370.8,424.5 357.5,418.0 355.8,416.8 352.0,415.2 340.2,408.8 338.0,408.0 336.0,406.5 332.0,404.8 324.8,400.5 322.8,399.8 321.2,398.5 317.0,396.5 315.8,395.5 301.0,387.5 299.8,386.5 295.5,384.5 290.0,381.0 278.2,374.8 276.2,373.2 273.8,372.2 269.5,369.5 265.2,367.5 257.0,362.5 252.2,360.2 247.0,357.0 239.2,353.0 238.0,352.0 233.2,349.8 231.5,348.5 226.8,346.2 218.0,341.2 212.8,339.0 193.5,329.2 190.8,328.2 189.0,327.0 184.8,325.2 171.0,318.2 169.0,317.5 168.0,317.5 166.5,318.0 165.8,319.0 167.5,320.5 172.0,322.8 175.8,325.2 182.5,328.8 188.8,332.5 190.2,333.8 196.0,336.8 199.0,339.0 203.0,341.0 208.0,344.5 209.8,345.2 221.8,353.0 223.5,353.8 224.5,354.8 231.5,359.0 234.0,361.0 237.0,362.5 239.5,364.5 241.2,365.2 243.8,367.2 248.8,370.2 249.8,371.2 253.0,373.0 273.5,387.0 281.0,391.5 284.2,394.0 286.0,394.8 289.5,397.2 299.8,402.8 302.5,404.8 305.5,406.2 310.2,409.5 318.8,414.5 320.2,415.8 330.8,422.0 333.0,423.8 339.2,427.2 343.8,430.5 355.5,437.8 358.8,440.2 360.8,441.2 370.2,447.8 370.8,447.8 375.8,451.5 379.0,453.2 383.5,456.8 384.8,457.2 391.8,462.5 394.2,464.0 400.8,469.2 403.5,471.0 406.5,473.8 407.2,473.8 406.2,470.2 404.0,467.0 404.2,466.0 406.5,467.8 409.5,472.0 411.8,478.5 412.0,485.8 409.8,495.0 407.8,499.2 406.5,503.5 398.5,519.5 396.8,522.0 394.0,527.5 389.2,535.5 387.5,539.2 386.5,540.5 385.0,544.0 383.5,546.2 377.8,557.8 377.5,559.0 375.0,563.8 373.5,567.8 369.2,576.8 369.0,578.0 366.8,582.5 365.8,585.5 364.8,587.0 362.8,592.8 361.5,594.5 357.8,603.8 356.2,606.2 355.5,608.8 353.2,612.8 351.8,617.0 350.5,618.8 350.2,619.5 350.5,620.2 352.8,616.2 355.8,612.0 361.2,602.2 362.0,601.5 363.5,598.2 366.2,594.0 372.0,583.5 373.8,581.0 375.0,578.2 376.5,576.2 377.5,574.0 381.0,568.5 383.0,564.5 384.2,563.0 385.2,560.8 387.5,557.5 388.5,555.2 394.8,545.2 397.2,540.5 398.5,539.0 398.8,538.0 400.0,536.5 401.5,533.5 403.8,530.5 407.5,524.0 409.5,521.8 411.2,518.8 423.8,501.5 437.0,484.8 444.5,473.8 452.2,464.5 462.0,455.8 468.8,451.2 471.2,449.0 477.2,444.8 480.8,441.8 482.5,440.8 494.8,430.5 502.0,425.2 505.8,423.0 521.0,416.5 524.5,415.8 530.2,413.8 531.2,413.8 535.5,412.5 540.8,411.8 542.0,411.2 545.0,411.0 547.2,410.2 552.0,409.8 554.5,409.0 558.5,408.5 559.0,408.0 556.2,405.8 556.5,405.2 560.2,405.5 564.0,407.0 567.0,408.8 571.8,413.0 576.0,419.8 577.8,423.5 580.0,427.0 584.0,435.0 585.5,439.2 587.8,443.8 590.5,450.8 596.8,471.2 598.0,474.2 598.8,477.8 601.2,485.0 602.2,489.8 605.2,498.2 606.8,504.2 609.5,512.2 610.0,515.0 611.2,517.8 613.8,526.5 614.8,528.8 614.8,529.8 616.0,532.8 616.5,535.5 621.0,549.8 621.0,550.8 623.5,557.8 624.5,562.2 625.2,563.8 629.2,577.5 631.0,582.0 631.2,583.8 632.8,587.2 633.0,587.0 632.8,584.8 631.0,578.0 630.2,572.5 628.5,567.0 627.5,560.5 625.8,554.5 624.8,548.5 624.2,547.5 622.0,536.5 621.5,535.5 619.5,524.5 618.0,519.2 618.0,517.8 616.0,507.0 615.0,504.0 614.8,501.2 613.2,495.8 613.0,493.2 612.0,490.2 611.5,486.0 609.8,479.8 608.2,471.0 607.2,468.2 606.8,464.8 606.2,463.8 606.0,461.0 601.8,441.2 601.2,436.8 600.5,433.8 600.2,430.0 599.5,427.2 599.0,423.2 599.0,418.8 598.8,418.5 598.8,414.5 599.2,411.8 601.5,406.0 604.0,403.5 605.2,402.8 609.2,401.8 626.0,401.8 626.2,402.0 632.8,402.2 645.8,403.8 649.5,404.5 651.8,404.5 664.0,406.0 671.8,407.5 680.2,408.2 681.8,408.8 687.8,409.2 694.2,410.5 709.2,412.2 711.2,412.8 715.8,413.0 718.2,413.5 721.5,413.5 725.2,414.2 749.0,416.8 751.5,416.8 753.0,416.2 755.0,417.2 757.0,417.2 767.5,418.8 771.2,418.8 778.2,419.8 784.8,420.0 787.0,420.5 803.5,422.0 808.5,422.8 827.8,424.2 832.0,425.0 835.2,425.0 847.2,426.5 864.8,427.8 866.5,428.2 869.0,428.2 871.2,428.8 893.2,430.5 900.2,431.5 906.8,431.8 911.0,432.5 917.2,432.8 920.0,433.2 922.8,433.2 923.0,433.5 928.8,433.8 934.0,434.5 940.8,434.8 944.0,435.2 948.0,435.2 950.8,435.8 956.0,435.8 945.2,433.5 943.2,433.5 940.0,432.8 930.2,431.8 929.2,431.2 926.0,431.0 924.2,430.5 914.2,429.5 907.8,428.2 906.0,428.2 903.2,427.5 896.2,427.0 881.2,424.5 875.0,424.0 868.5,422.8 866.5,422.8 859.8,421.5 850.8,420.5 848.2,419.8 838.2,418.8 826.0,416.5 818.0,415.8 816.8,415.2 815.2,415.2 809.2,414.0 790.2,411.2 779.2,409.0 771.0,408.0 768.8,407.2 755.5,404.8 752.8,405.0 751.2,404.0 745.5,402.8 738.5,401.8 736.2,401.0 730.0,400.0 720.2,397.8 718.5,397.8 715.8,397.0 713.0,396.8 707.8,395.2 698.2,393.8 691.5,392.0 690.2,392.0 689.0,391.5 685.0,391.0 681.5,390.0 674.0,388.8 673.0,388.2 670.2,388.0 665.2,386.8 663.5,386.8 660.0,385.8 658.5,385.8 652.0,384.0 646.0,383.2 635.5,380.8 630.2,380.0 628.2,379.2 622.8,378.2 619.2,377.0 614.5,376.0 609.8,374.5 604.2,372.2 599.2,369.2 598.2,369.8 598.5,377.0 597.8,377.2 595.8,374.0 594.2,368.5 594.0,363.2 594.5,360.0 596.2,352.5 597.0,351.0 599.2,342.0 600.5,338.8 600.8,336.8 601.5,335.2 601.5,334.5 603.0,330.5 603.5,327.8 605.0,324.0 605.2,322.0 606.2,319.5 606.5,317.2 608.2,312.8 610.2,305.8 610.2,304.8 611.5,301.8 612.2,298.2 613.5,294.8 613.5,293.8 614.5,291.2 615.0,288.5 615.8,287.2 615.8,286.2 617.8,279.0 617.8,277.8 619.2,273.2 621.0,264.8 621.8,263.0 621.8,262.0 623.2,257.0 623.8,253.5 625.0,250.0 625.2,248.0 629.0,234.0 629.0,232.8 629.5,231.8 629.5,231.0 629.0,230.5 627.2,230.8 622.8,232.2 620.8,233.5 619.0,237.2 618.8,238.5 617.8,240.0 616.8,243.0 609.5,256.8 603.8,272.8 603.8,273.8 602.0,278.2 601.2,281.8 598.5,289.2 597.2,294.0 596.2,296.0 593.5,305.8 591.0,312.5 590.2,316.2 588.2,321.0 587.5,324.5 585.5,329.8 584.0,335.0 582.2,339.0 581.5,342.0 580.5,343.8 579.0,348.8 577.2,352.2 576.5,355.0 574.8,358.2 573.8,361.0 570.8,367.0 567.5,371.8 565.2,374.0 560.2,377.5 556.5,379.5 555.2,379.2 554.8,378.5 554.8,373.8 555.0,373.5 555.2,365.0 556.2,354.8 556.2,350.5 556.8,346.8 556.8,342.5 557.2,338.8 557.2,334.2 557.8,330.5 558.2,319.0 559.2,308.8 559.2,304.8 559.8,301.5 560.5,288.5 562.8,272.2 566.0,262.2 569.5,256.2 571.0,254.2 576.0,249.2 582.2,244.5 590.0,240.0 596.5,236.8 620.2,227.8 624.8,226.5 628.0,225.0 629.8,224.8 632.0,223.8 635.0,223.0 642.0,220.2 646.5,219.0 654.5,216.0 657.0,215.5 658.2,214.8 662.8,213.5 673.8,209.5 680.8,207.5 683.5,206.2 685.2,206.0 702.5,200.0 704.5,199.8 708.5,198.0 712.5,197.0 716.2,195.5 723.2,193.5 726.8,192.0 731.5,190.8 735.0,189.2 737.8,188.8 740.0,187.8 751.2,184.2 752.8,183.2 754.8,183.2 760.0,181.2 763.2,180.5 767.5,178.8 771.0,178.0 775.5,176.2 779.5,175.2 783.8,173.5 786.2,173.0 793.8,170.2 796.2,169.8 800.8,168.2 802.0,167.5 803.8,167.2 809.2,165.2 811.0,165.0 814.8,163.5 819.5,162.2 837.8,156.0 840.5,155.5 842.5,154.5 843.2,154.5 850.0,152.0 852.8,151.5 861.0,148.5 870.5,145.8 874.0,144.2 875.8,144.0 881.8,141.8 882.5,141.8 888.0,139.8 889.8,139.5 892.2,138.2 897.8,136.8 899.2,135.8 894.8,136.2 891.8,137.2 885.2,138.5 883.5,139.2 876.8,141.0 871.5,142.0 869.0,143.0 862.8,144.2 857.2,146.0 853.0,146.8 848.8,148.2 845.2,148.8 838.2,151.0 832.8,152.0 826.5,154.0 822.2,154.8 817.0,156.5 809.8,158.0 808.2,158.8 798.0,161.0 793.5,162.5 790.0,163.0 788.2,163.8 786.2,164.0 784.0,165.0 780.8,165.5 771.8,168.0 770.5,168.0 763.0,170.2 757.5,171.2 754.8,172.0 753.0,173.2 752.0,173.0 748.8,173.2 739.8,175.8 734.2,176.5 725.5,178.8 722.2,179.2 720.2,180.0 719.0,180.0 715.5,181.2 711.8,181.8 704.8,184.0 701.2,184.5 694.0,186.8 687.2,188.2 683.8,189.5 678.8,190.5 675.5,191.8 673.5,192.0 664.5,194.8 659.5,195.8 653.8,197.8 647.8,199.0 643.8,200.5 641.8,200.8 640.0,201.5 638.8,201.5 637.8,200.5 638.2,197.5 640.2,189.5 641.2,187.2 642.2,181.8 644.2,175.5 646.0,167.5 649.8,155.2 650.2,152.0 651.8,148.0 654.2,135.8 654.2,134.5 655.0,132.5 655.0,131.2 653.5,134.8 652.8,138.0 652.0,139.5 648.2,151.2 647.8,153.8 646.8,155.8 646.0,159.0 645.2,160.5 644.8,163.2 642.5,168.8 641.8,172.2 639.2,179.0 638.8,181.5 635.5,191.2 634.8,192.8 633.8,196.8 632.0,200.5 632.0,201.5 631.0,203.2 629.8,204.0 626.0,205.2 617.8,207.0 612.5,208.8 606.8,209.8 603.5,211.0 599.0,211.8 588.0,214.5 583.0,215.2 579.8,216.2 563.5,218.0 554.2,217.5 550.0,215.8 548.0,213.2 547.2,210.8 548.0,204.5 549.0,200.8 551.0,196.2 552.5,191.0 554.0,188.0 558.0,177.0 559.0,175.2 560.2,171.2 562.2,167.2 563.5,163.0 564.5,161.2 566.2,156.0 567.0,154.8 567.8,151.5 568.5,150.2 569.0,148.0 570.0,145.8 571.2,140.5 571.2,139.2 570.5,140.0 569.0,143.5 568.2,144.2 566.8,147.0 565.2,150.8 560.2,159.8 557.8,165.2 556.0,167.8 553.8,172.2 552.5,174.0 551.8,176.0 548.8,180.5 548.8,181.0 547.2,182.8 545.5,186.0 542.0,190.8 540.0,194.2 532.5,203.5 527.0,208.0 523.8,209.2 522.2,209.2 520.8,209.8 513.8,209.8 509.8,209.2 497.8,206.2 487.8,202.8 486.0,201.8 480.2,199.8 478.8,198.8 474.2,197.2 463.8,192.2 460.2,191.0 455.8,188.5 450.2,183.5 448.5,180.5 446.8,176.0 445.8,170.2 445.8,160.2 446.8,152.0 448.8,141.8 450.0,137.5 450.8,132.2 453.2,123.2 453.5,120.8 458.0,102.2 458.5,101.2 459.0,98.0 461.2,90.5 461.8,86.8 464.0,79.2 464.2,76.8 466.0,71.0 468.2,61.0 469.2,58.2 470.0,53.8 472.0,47.5 472.2,45.2 474.8,36.5 476.0,30.2 477.2,26.8 478.0,22.2 479.5,17.8 481.0,10.8 482.2,7.2 482.2,5.8 483.5,1.5 483.5,0.0 476.0,0.0 475.8,1.8 470.0,21.0 469.8,23.0 468.2,26.5 467.8,29.0 464.5,38.2 463.8,41.5 462.2,44.5 461.8,47.0 459.0,54.2 458.5,57.0 457.0,61.2 456.8,63.5 454.5,69.8 453.5,74.2 451.0,80.8 449.2,87.5 448.0,90.2 447.8,91.8 446.0,96.2 445.8,98.0 443.2,104.5 442.2,108.8 440.5,112.8 438.0,121.2 435.0,129.5 434.5,132.0 432.0,138.5 431.5,141.0 429.8,145.2 427.2,153.8 426.0,156.8 425.5,159.2 424.8,160.5 423.0,165.5 420.2,171.0 417.5,175.0 415.2,177.2 413.0,178.8 412.0,179.0 411.5,178.2 414.2,175.0 414.5,174.0 414.0,173.5 411.0,174.2 406.5,176.0 400.5,177.2 398.2,177.2 396.0,177.8 390.0,177.8 383.2,176.2 382.0,175.5 379.8,173.2 375.5,167.0 369.5,156.0 360.2,137.2 357.0,129.5 352.8,121.0 352.2,119.2 349.8,114.8 348.0,110.2 344.8,104.2 344.5,104.2 344.5,105.8 345.2,109.2 350.0,122.8 350.2,124.8 352.2,129.5 354.0,135.8 355.2,138.2 355.5,140.0 362.8,162.8 363.2,165.2 363.2,170.0 362.8,172.0 361.2,174.2 361.0,175.2 362.2,175.8 366.8,176.2 367.5,176.8 366.8,177.5 362.8,178.0 357.0,178.0 347.5,177.0 341.2,176.8 327.8,175.0 323.8,174.0 312.0,172.8 305.0,171.2 301.5,171.0 296.5,170.0 294.5,170.0 291.8,169.2 278.2,167.5 275.8,166.8 274.0,166.8 264.8,165.0 262.8,165.0 251.0,162.8 246.8,162.5 243.8,161.8 242.2,161.8 235.8,160.2 226.5,159.0 224.2,158.2 222.8,158.2 219.0,157.2 215.0,156.8 207.5,155.0 201.5,154.2 194.2,152.5 182.8,151.0 179.0,149.8 174.2,149.2 169.5,148.2 167.8,148.2 164.0,147.2 159.5,146.8 156.8,146.0 147.8,145.0 148.8,145.8 152.2,146.5 154.2,147.5 155.5,147.5 159.5,148.8 161.8,149.0 168.2,151.0 177.0,152.8 178.8,153.5 184.8,154.8 186.5,155.5 195.5,157.2 198.0,158.2 202.0,159.2 204.5,159.5 213.2,162.0 218.0,162.8 223.8,164.5 233.2,166.5 242.5,169.0 243.8,169.0 248.0,170.2 250.8,170.5 253.5,171.5 256.5,172.0 258.0,172.8 259.5,172.8 262.8,173.8 267.0,174.5 270.8,175.8 275.8,176.5 279.0,177.8 282.5,178.2 290.5,180.8 293.8,181.2 299.5,182.8 301.0,183.5 305.2,184.2 312.2,186.5 315.2,187.0 330.5,191.5 336.8,192.8 345.0,195.2 348.0,196.5 350.0,198.0 351.0,199.2 350.5,199.5 349.0,198.8 346.5,198.2 344.5,198.5 342.5,201.0 336.8,206.5 329.0,212.0 317.2,219.2 315.2,220.0 314.0,221.0 305.5,225.5 303.8,226.8 299.2,228.8 297.2,230.2 288.2,234.8 283.0,238.0 279.5,239.5 277.0,241.2 273.5,242.8 269.5,245.2 264.0,248.0 262.8,249.0 253.2,253.8 251.8,255.0 247.5,257.0 243.5,259.5 233.8,264.5 233.0,265.2 225.5,269.0 223.0,270.8 213.2,275.8 209.5,278.2 207.8,278.8 199.2,283.5 197.2,285.0 184.5,291.8 177.5,296.0 176.0,296.5 173.5,298.2 169.0,300.5 164.0,303.8 160.8,305.2 158.8,306.8 156.0,308.0 154.2,309.2 153.0,309.5 151.2,309.0 145.8,306.0 140.2,303.8 127.0,297.0 124.0,296.0 114.8,291.5 113.8,291.5 114.0,292.5 120.2,295.8 123.0,296.8 124.8,298.0 145.2,308.2 148.5,310.2 149.5,311.2 149.5,311.8 148.2,313.0 138.2,319.5 125.8,326.5 124.2,327.8 120.0,330.0 118.8,331.0 114.8,333.0 113.0,335.0 111.0,335.0 109.2,336.2 106.0,337.8 104.0,339.2 95.0,344.0 80.2,352.8 77.0,354.2 74.0,356.2 68.5,359.0 66.0,360.8 61.8,362.8 54.8,367.0 49.2,369.8 47.2,371.2 38.0,376.0 31.2,380.2 23.0,384.5 21.0,386.0 13.5,389.8 12.5,390.8 4.0,395.2ZM414.0,499.2 414.2,499.5 414.0,501.0 413.0,502.2 412.0,505.0 410.2,507.2 409.0,510.2 407.5,512.2 406.2,515.0 405.0,516.5 403.5,519.8 402.5,521.0 400.2,525.2 399.2,526.2 399.0,527.5 396.0,532.0 395.5,533.8 394.2,535.5 393.2,536.2 393.0,536.0 394.0,533.5 395.8,531.2 397.5,527.0 398.8,525.8 399.0,524.2 402.5,518.2 404.2,514.2 406.5,511.2 407.8,508.5 409.0,507.0 410.5,504.0 412.5,501.8 413.0,500.2ZM593.0,441.0 594.0,442.5 594.8,444.8 595.8,450.2 597.5,454.5 599.5,463.5 600.2,465.0 601.5,470.8 603.2,476.0 603.8,479.2 604.5,481.8 605.2,483.0 605.8,486.0 605.5,487.5 604.0,484.8 603.2,481.0 601.2,475.5 599.8,469.8 598.8,467.5 597.5,461.8 596.2,458.8 596.0,456.5 595.2,454.5 595.0,451.5 594.2,450.0 592.8,443.5ZM525.0,410.8 521.5,413.0 519.5,413.5 515.2,415.8 512.8,416.5 503.0,421.5 498.0,424.8 493.0,428.8 489.2,431.0 485.0,434.5 483.0,435.5 479.0,438.8 478.2,439.0 476.8,440.5 475.2,441.0 474.0,442.5 472.2,443.2 471.8,443.0 475.5,439.2 477.0,438.5 483.5,432.8 487.2,430.2 494.2,424.5 495.8,423.8 504.2,417.5 507.5,416.0 509.8,415.5 514.5,413.2 521.0,411.2 522.8,411.2 524.5,410.5ZM673.5,394.2 674.8,394.0 675.0,394.2 678.8,394.2 689.0,395.8 694.0,397.2 698.0,397.2 702.2,398.2 704.0,398.2 706.2,399.0 709.8,399.5 711.5,400.2 716.2,400.8 719.2,402.0 722.2,402.2 727.0,403.2 728.8,403.2 734.2,404.8 744.0,406.0 746.8,406.8 748.0,406.8 750.5,407.8 753.2,407.2 754.0,408.0 755.0,408.2 757.0,408.2 759.5,409.0 763.8,409.5 766.0,410.2 768.5,410.5 769.8,411.2 769.5,411.5 766.8,411.5 764.5,411.0 762.0,411.0 756.2,409.8 752.8,410.0 750.8,408.8 743.0,408.0 733.0,405.5 725.8,404.5 723.5,403.5 714.0,401.8 712.0,401.0 710.2,401.0 706.0,400.0 702.2,399.8 700.0,399.0 694.8,398.2 693.8,397.8 688.2,397.5 682.5,396.8 680.2,396.0 677.0,395.5 675.2,394.8 674.2,394.8ZM660.8,392.0 662.8,391.8 668.8,392.5 670.8,393.0 672.2,394.0 672.0,394.2 669.0,394.2 664.5,393.5ZM267.5,373.0 268.2,372.5 271.0,373.8 272.5,375.2 274.8,376.0 275.8,377.0 289.2,384.2 291.0,385.8 295.2,387.8 296.8,389.0 303.0,392.2 305.2,394.0 307.0,394.5 310.2,396.8 316.5,400.0 318.0,401.2 322.2,403.2 323.8,404.8 325.0,405.0 329.0,407.2 329.8,408.2 329.0,408.5 326.5,407.5 323.0,405.0 321.2,404.5 318.8,402.8 313.2,400.2 310.8,398.5 306.2,396.2 304.8,395.0 301.8,393.8 290.2,386.8 288.2,386.0 284.5,383.2 281.8,382.0 279.8,380.2 273.8,377.2 272.5,376.0 269.8,375.0 268.2,374.0ZM216.2,277.8 215.5,278.5 213.5,279.2 211.8,280.8 210.2,281.2 209.8,281.0 211.2,279.5 213.0,279.0 214.0,278.0 215.0,277.5ZM608.2,274.2 608.8,274.8 608.5,276.8 607.8,277.8 606.5,281.5 606.0,284.0 603.8,290.5 603.5,292.2 602.5,294.2 600.8,300.8 599.0,304.8 598.5,307.5 595.8,314.8 595.5,316.8 594.8,318.0 594.5,319.5 593.0,323.2 592.8,325.0 591.2,328.0 589.2,334.8 588.2,336.2 588.0,334.0 590.0,328.8 591.2,323.0 592.2,321.0 593.0,317.5 594.5,314.0 595.8,308.8 598.0,303.5 598.8,299.8 600.0,297.2 600.8,294.2 601.5,293.0 602.0,290.8 603.5,287.2 603.8,285.8 605.5,281.8 605.5,281.0 607.0,277.2 607.2,275.5ZM585.8,219.8 585.2,220.5 584.0,220.8 582.5,221.8 578.0,222.8 576.2,223.5 574.8,223.5 571.0,224.5 564.0,225.5 558.5,225.5 556.2,225.0 551.8,224.8 547.2,223.8 545.0,222.8 545.8,222.2 547.0,222.5 568.8,222.2 576.8,221.2 579.0,220.5 583.5,220.0 585.0,219.5ZM679.2,195.8 678.0,196.8 676.0,197.0 674.5,197.8 672.8,197.5 673.8,196.8 675.2,196.5 676.5,195.8 677.5,195.5ZM455.5,192.2 455.8,192.0 457.8,192.2 462.0,195.0 463.5,195.2 468.0,197.5 470.2,198.0 474.5,200.2 475.2,201.8 474.2,202.2 470.5,201.0 462.2,197.2 460.8,196.0 457.2,194.2ZM548.2,186.2 548.5,187.0 547.5,188.5 547.2,190.0 545.0,193.5 543.5,196.8 540.0,201.0 539.5,201.0 539.0,200.2 540.8,196.8 543.2,193.8 545.0,190.5 547.8,186.5ZM759.0,174.0 757.5,175.0 754.2,176.0 753.0,177.0 750.8,176.5 747.5,178.0 744.5,178.5 737.0,181.0 732.8,181.8 724.8,184.2 721.2,184.8 715.8,186.8 711.2,187.5 707.2,189.0 703.5,189.8 696.2,192.0 692.0,192.8 691.2,193.2 683.8,195.2 681.2,195.0 682.2,194.2 687.0,192.5 691.5,191.8 694.0,190.5 699.0,189.5 704.8,187.5 707.8,187.0 714.5,184.8 721.0,183.5 724.5,182.0 731.8,180.5 735.8,179.0 742.5,177.5 744.0,176.8 751.2,175.5 753.0,174.0 754.5,174.5 758.0,173.5ZM281.0,170.5 281.2,170.2 285.2,170.2 287.2,170.8 289.0,170.8 297.5,172.8 306.0,173.5 310.0,174.5 313.0,174.8 314.2,175.2 324.0,176.5 326.5,177.2 340.0,179.2 344.0,180.2 344.8,180.8 344.0,181.2 339.8,181.2 326.0,179.5 324.2,179.0 318.2,178.5 315.5,177.8 314.2,177.8 312.2,177.0 306.0,176.2 299.8,174.8 298.2,174.8 296.5,174.0 290.2,173.2 283.8,171.5 282.8,171.5ZM467.5,39.0 467.8,40.2 467.0,42.8 467.0,44.0 465.2,49.0 465.0,51.5 463.8,55.5 463.8,56.8 462.5,59.2 461.0,65.8 457.0,77.8 456.2,81.8 454.2,86.8 453.8,89.8 451.5,96.0 450.8,100.2 449.8,102.2 447.2,111.0 446.5,112.2 444.8,118.8 443.2,121.2 442.8,124.0 442.0,125.5 441.5,127.8 440.2,130.0 439.8,132.5 438.5,135.0 438.2,133.0 439.5,130.2 440.0,126.8 442.5,120.2 442.8,117.8 444.2,114.0 444.2,113.0 445.2,110.8 446.0,107.2 447.0,105.2 448.8,98.2 450.2,94.8 451.0,90.8 452.5,87.2 454.2,80.2 455.8,77.0 456.8,72.2 458.2,68.2 460.8,59.5 461.5,58.0 462.0,54.8 464.5,48.2 465.5,43.2Z"/></symbol></svg>
+
+<script>
+'use strict';
+/* =====================================================================
+   OBSAH WEBU: všechno, co se bude měnit (tým, fotky, ceny, časy),
+   je tady na jednom místě.
+   ===================================================================== */
+const NAV='https://www.google.com/maps/dir/?api=1&destination=%C5%A0trossova+123%2C+Pardubice';
+const OPEN={1:[480,1050],2:[600,1170],3:[480,1050],4:[600,1050],5:[480,1050]}; /* den (1 = pondělí) -> [od, do] v minutách */
+const ASK=[['Střih','cenu ti pošle ve zprávě','na dotaz'],['Střih a vousy','cenu ti pošle ve zprávě','na dotaz']];
+const BARBERS=[
+ {name:'Martin Zey',gen:'Martina Zeyho',tag:'Barber a hudebník',ig:'martinzey_',photo:'p3_zey',book:'https://martin-zey2.reservio.com',
+  svc:[['Klasický střih','střih, kontura, obočí, mytí, styling',520],['Kompletní péče','střih + vousy, břitva, kontura',770],['Péče o vousy','břitva, tvar vousů, styling',390],['Melíry / odbarvování','odbarvení a tónování pramenů',700],['Střih s melíry / barvou','střih + melíry',1220]],
+  work:['z08','z12','z13','z06','z10','z02','b07','b18','z01','z03','z04','z05','z07','z11','z14','b12']},
+ {name:'Adin',gen:'Adina',tag:'1. místo Matrix start Brno 2024',ig:'proste_ad1n',photo:'p3_adin',
+  svc:[['Střih','',480],['Komplet','střih a vousy',680]],
+  work:['a03','a02','a01']},
+ {name:'Neky',gen:'Nekyho',tag:'Barber a podcaster, BARBERLOVECAST',ig:'neky_love',photo:'p3_neky',
+  svc:[['Klasický střih','',600],['Střih + vousy','',900],['Dětský střih','',500],['Vousy','',500]],
+  work:['y01','y02']},
+ {name:'Kristian Pazdera',gen:'Kristiana Pazdery',tag:'Barber a men’s hairstylist',ig:'kristian_pazdera',photo:'p3_kris',
+  svc:ASK,
+  work:['b22','k02','b21','b25','k01']},
+ {name:'Mtheew',gen:'Mtheewa',tag:'Barber',ig:'mtheew.c',photo:'p3_mth',
+  svc:[['Střih vlasů','',550],['Vlasy a vousy','',850],['Péče o vousy','',420]],
+  work:['m21','m09','m22','m08','m11']}
+];
+const BNOTE='Ceny Martina Zeyho jsou z jeho Reservia, ceny Adina, Nekyho a Mtheewa z jejich Instagramu. Kristian ceny veřejně nemá.';
+const TATTOO=[
+ {name:'Jiří Viesner',gen:'Jiřího Viesnera',tag:'Tatér, na Instagramu jako @nero.ink',ig:'nero.ink',photo:'p3_nero',work:['n06','n05','n03','n08','n10']},
+ {name:'Luuna',gen:'Luuny',tag:'Tetuje od roku 2018',ig:'luuna.ink',photo:'p3_luna',work:['l04','l10','l07']}
+];
+
+/* ===================================================================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const IMG=n=>`assets/img/${n}.jpg`;
+const IG=h=>`https://www.instagram.com/${h}/`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const WALL='#ECEBE8',PAINT='#0E0E0E';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const kc=v=>typeof v==='number'?v.toLocaleString('cs-CZ')+' Kč':v;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+$$('.navlink').forEach(a=>a.href=NAV);
+if(!HOV)$('#hint').textContent='Zkus ťuknout na zeď';
+
+/* ---------- otevírací doba ---------- */
+{
+  const DN=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'],DA=['v neděli','v pondělí','v úterý','ve středu','ve čtvrtek','v pátek','v sobotu'];
+  const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+  const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),o=OPEN[d];
+  const on=!!o&&m>=o[0]&&m<o[1];
+  let t;
+  if(on)t='Právě otevřeno, dnes do '+hm(o[1]);
+  else{t='Teď zavřeno';for(let i=0;i<8;i++){const dd=(d+i)%7,oo=OPEN[dd];if(oo&&(i>0||m<oo[0])){t+=', otevíráme '+(i===0?'dnes':i===1?'zítra':DA[dd])+' v '+hm(oo[0]);break}}}
+  for(const id of['st1','st2']){const e=$('#'+id);e.classList.toggle('on',on);e.lastElementChild.textContent=t}
+  $('#hrs').innerHTML=[1,2,3,4,5,6,0].map(k=>`<li${k===d?' class="td"':''}><span>${DN[k][0].toUpperCase()+DN[k].slice(1)}</span><span>${OPEN[k]?hm(OPEN[k][0])+' až '+hm(OPEN[k][1]):'zavřeno'}</span></li>`).join('');
+}
+
+/* ---------- barbeři ---------- */
+const crew=$('#crew');
+crew.innerHTML=BARBERS.map((p,i)=>{
+  const nums=p.svc.map(s=>s[2]).filter(v=>typeof v==='number');
+  const price=nums.length?'od '+kc(Math.min(...nums)):'Cena na dotaz';
+  const how=p.book?'Rezervace online':'Objednání přes Instagram';
+  return `<li class="row" data-i="${i}">
+  <button class="row-h" aria-expanded="false" aria-controls="rb${i}">
+    <img class="face" src="${IMG(p.photo)}" alt="" width="86" height="86">
+    <span class="main"><span class="nm">${p.name}</span><span class="tg">${p.tag}</span></span>
+    <span class="info"><span class="pr">${price}</span><span class="how">${how}</span></span>
+    <span class="pm" aria-hidden="true"></span>
+  </button>
+  <div class="row-b" id="rb${i}" inert><div class="row-in"><div class="row-g">
+    <div class="shots" data-g="b${i}">
+      ${p.work.map((w,k)=>`<button class="shot" style="--i:${Math.min(k,8)}" data-k="${k}" aria-label="Zvětšit fotku ${k+1}, práce ${p.gen}"><img src="${IMG(w)}" alt="" loading="lazy"></button>`).join('')}
+      ${p.work.length>6?`<button class="more" data-n="${p.work.length}">Ukázat všech ${p.work.length} fotek</button>`:''}
+    </div>
+    <div class="deal">
+      <ul class="svc">${p.svc.map(s=>`<li><b>${s[0]}</b>${s[1]?`<small>${s[1]}</small>`:''}<span class="p">${kc(s[2])}</span></li>`).join('')}</ul>
+      ${p.book
+        ?`<a class="btn" href="${p.book}" target="_blank" rel="noopener">Vybrat termín</a><p class="via">Službu a čas si vybereš sám v kalendáři Reservio.</p>`
+        :`<a class="btn" href="${IG(p.ig)}" target="_blank" rel="noopener">Napsat na Instagram</a><p class="via">Termín si domluvíš ve zprávách.</p>`}
+      <a class="ig" href="${IG(p.ig)}" target="_blank" rel="noopener">@${p.ig}</a>
+    </div>
+  </div></div></div>
+</li>`}).join('');
+$('#bnote').textContent=BNOTE;
+
+/* tlačítko „Ukázat všech“ dává smysl jen tam, kde se opravdu něco skrývá */
+const hideCount=()=>innerWidth<=760?6:8;
+function syncMore(){$$('.more').forEach(b=>b.hidden=b.parentElement.classList.contains('all')||+b.dataset.n<=hideCount())}
+syncMore();addEventListener('resize',syncMore);
+
+function toggleRow(row,open){
+  row.classList.toggle('open',open);
+  $('.row-h',row).setAttribute('aria-expanded',open);
+  $('.row-b',row).toggleAttribute('inert',!open);
+}
+crew.addEventListener('click',e=>{
+  const more=e.target.closest('.more');
+  if(more){more.parentElement.classList.add('all');more.hidden=true;return}
+  const h=e.target.closest('.row-h');if(!h)return;
+  const row=h.parentElement,open=!row.classList.contains('open');
+  $$('.row.open',crew).forEach(r=>r!==row&&toggleRow(r,false));
+  toggleRow(row,open);
+  peekOff();
+  if(open)setTimeout(()=>{const t=h.getBoundingClientRect().top;if(t<60||t>innerHeight*.55)scrollTo({top:scrollY+t-72,behavior:RM?'auto':'smooth'})},RM?0:620);
+});
+
+/* ---------- fotka za kurzorem (jen myš) ---------- */
+const peek=$('#peek'),pk=$$('img',peek),pkb=$('b',peek);
+let pOn=false,px=0,py=0,tx=0,ty=0,pList=[],pIdx=0,pTimer=0,pFront=0,pRaf=0;
+function peekShow(n){pFront^=1;pk[pFront].src=IMG(pList[n]);pk[pFront].classList.add('on');pk[pFront^1].classList.remove('on');pkb.textContent=(n+1)+' / '+pList.length}
+function peekOff(){pOn=false;peek.classList.remove('on');clearInterval(pTimer)}
+function peekLoop(){
+  px+=(tx-px)*.17;py+=(ty-py)*.17;
+  const rot=clamp((tx-px)*.045,-9,9);
+  peek.style.transform=`translate3d(${px}px,${py}px,0) rotate(${rot}deg)`;
+  pRaf=pOn||Math.abs(tx-px)>.5?requestAnimationFrame(peekLoop):0;
+}
+if(HOV){
+  const place=e=>{const w=236,h=315;tx=clamp(e.clientX+30,8,innerWidth-w-8);ty=clamp(e.clientY-h*.55,68,innerHeight-h-8)};
+  crew.addEventListener('pointerover',e=>{
+    const h=e.target.closest('.row-h');if(!h||h.contains(e.relatedTarget))return;
+    const row=h.parentElement;if(row.classList.contains('open'))return;
+    pList=BARBERS[row.dataset.i].work;pIdx=0;place(e);
+    if(!pOn){px=tx;py=ty}
+    pOn=true;peekShow(0);peek.classList.add('on');
+    clearInterval(pTimer);if(pList.length>1&&!RM)pTimer=setInterval(()=>{pIdx=(pIdx+1)%pList.length;peekShow(pIdx)},1150);
+    pList.slice(0,4).forEach(w=>{new Image().src=IMG(w)});
+    if(!pRaf)pRaf=requestAnimationFrame(peekLoop);
+  });
+  crew.addEventListener('pointermove',e=>{if(pOn)place(e)});
+  crew.addEventListener('pointerout',e=>{const h=e.target.closest('.row-h');if(h&&!h.contains(e.relatedTarget))peekOff()});
+  addEventListener('scroll',()=>pOn&&peekOff(),{passive:true});
+}
+
+/* ---------- tatéři ---------- */
+$('#inks').innerHTML=TATTOO.map((p,i)=>`<article class="ink${p.work.length%2?' odd':''}" style="--c:${i?2:3}">
+  <div class="ink-i">
+    <img class="face" src="${IMG(p.photo)}" alt="" width="74" height="74" loading="lazy">
+    <h3>${p.name}</h3>
+    <p>${p.tag}</p>
+    <a class="btn" href="${IG(p.ig)}" target="_blank" rel="noopener">Napsat na Instagram</a>
+  </div>
+  <div class="shots all" data-g="t${i}" style="display:contents">
+  ${p.work.map((w,k)=>`<button class="shot" data-k="${k}" aria-label="Zvětšit fotku ${k+1}, tetování ${p.gen}"><img src="${IMG(w)}" alt="" loading="lazy"></button>`).join('')}
+  </div>
+</article>`).join('');
+
+/* ---------- velká fotka ---------- */
+{
+  const lb=$('#lb'),im=$('img',lb),cap=$('p',lb);let list=[],who='',k=0;
+  const show=n=>{k=(n+list.length)%list.length;im.src=IMG(list[k]);cap.textContent=who+'  '+(k+1)+' / '+list.length};
+  document.addEventListener('click',e=>{
+    const s=e.target.closest('.shot');if(!s)return;
+    const g=s.closest('[data-g]').dataset.g,p=(g[0]==='b'?BARBERS:TATTOO)[+g.slice(1)];
+    list=p.work;who=p.name;show(+s.dataset.k);
+    $('.pv',lb).hidden=$('.nx',lb).hidden=list.length<2;
+    lb.showModal();
+  });
+  $('.x',lb).onclick=()=>lb.close();
+  $('.pv',lb).onclick=()=>show(k-1);
+  $('.nx',lb).onclick=()=>show(k+1);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target===im)lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+}
+
+/* =====================================================================
+   ZEĎ: černá barva hozená na omítku. Klik přidá další flek.
+   Kreslí se jen přidáváním (nic se nemaže), takže to nic nestojí.
+   ===================================================================== */
+{
+  const hero=$('#top'),cv=$('#wall'),x=cv.getContext('2d'),lg=$('.hlogo');
+  let W=0,H=0,D=1,splats=[],seed=11,raf=0,clicks=0;
+  function fit(){
+    const r=cv.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;
+    cv.width=Math.round(W*D);cv.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);x.fillStyle=x.strokeStyle=PAINT;x.lineCap='round';
+  }
+  /* flek = jádro + laloky + cákance do stran (jako trny v logu) + drobné tečky + stékající kapky */
+  function make(fx,fy,r,ky,big,maxY){
+    const R=rng(seed+=7);
+    const s={fx,fy,r,ky,maxY,t0:performance.now(),set:false,
+      h:[2,3,4,5,7,9,12,16,21].map((f,i)=>({f,a:(i<4?(big?.07:.11):.022)*(.35+R()),p:R()*6.283})),
+      lobes:[...Array(big?14:8)].map(()=>({a:R()*6.283,d:.86+R()*.14,s:.035+R()*.075})),
+      streaks:[...Array(big?44:22)].map(()=>({a:R()*6.283,l:.12+Math.pow(R(),2.8)*(big?1.2:1.9),w:.006+Math.pow(R(),1.6)*(big?.02:.034),drop:R()<.3,dd:1.08+R()*.4})),
+      specks:[...Array(big?260:90)].map(()=>({a:R()*6.283,d:1.02+Math.pow(R(),1.9)*(big?1.75:2.5),s:.4+Math.pow(R(),5)*(big?4.5:3.4)})),
+      drips:[]};
+    const n=big?12:3+Math.floor(R()*4);
+    for(let i=0;i<n;i++){
+      const dx=(R()*1.7-.85)*r,w=1.3+Math.pow(R(),2.4)*(big?6.5:4.5);
+      let len=(big?r*(w<2.6?.3+R()*1.9:.1+Math.pow(R(),2)*.55):r*(.14+Math.pow(R(),2.5)*3.4))+10;
+      if(maxY){const y0=fy*H+r*ky*Math.sqrt(Math.max(0,1-(dx/r)**2))*.93;len=Math.max(8,Math.min(len,maxY-y0-R()*46))}
+      s.drips.push({dx,w,len,dur:2600+R()*6500,del:260+R()*1100,y:0,done:false});
+    }
+    return s;
+  }
+  function body(s,e){
+    const cx=s.fx*W,cy=s.fy*H,r=s.r*e;
+    x.beginPath();
+    for(let i=0;i<=120;i++){const t=i/120*6.283;let k=1;for(const q of s.h)k+=q.a*Math.sin(q.f*t+q.p);x.lineTo(cx+Math.cos(t)*r*k,cy+Math.sin(t)*r*k*s.ky)}
+    x.fill();
+    for(const l of s.lobes){x.beginPath();x.ellipse(cx+Math.cos(l.a)*r*l.d,cy+Math.sin(l.a)*r*l.d*s.ky,r*l.s*1.5,r*l.s*.75,Math.atan2(Math.sin(l.a)*s.ky,Math.cos(l.a)),0,6.283);x.fill()}
+    const e2=e*e;
+    for(const k of s.streaks){
+      const c=Math.cos(k.a),sn=Math.sin(k.a),bx=cx+c*r*.8,by=cy+sn*r*.8*s.ky,L=r*.2+s.r*k.l*e2,hw=s.r*k.w+1;
+      x.beginPath();x.moveTo(bx-sn*hw,by+c*hw);x.quadraticCurveTo(bx+c*L*.35,by+sn*L*.35,bx+c*L,by+sn*L);x.quadraticCurveTo(bx+c*L*.35,by+sn*L*.35,bx+sn*hw,by-c*hw);x.fill();
+      if(k.drop&&e>=1){x.beginPath();x.arc(bx+c*L*k.dd,by+sn*L*k.dd,Math.max(.8,hw*.55),0,6.283);x.fill()}
+    }
+    for(const k of s.specks){if(e*2.9<k.d)continue;const sy=cy+Math.sin(k.a)*s.r*k.d*(s.ky*.6+.4);if(s.maxY&&sy>s.maxY-8)continue;x.beginPath();x.arc(cx+Math.cos(k.a)*s.r*k.d,sy,k.s,0,6.283);x.fill()}
+  }
+  function dripStep(s,d,q){
+    const cx=s.fx*W,cy=s.fy*H,X=cx+d.dx,y0=cy+s.r*s.ky*Math.sqrt(Math.max(0,1-(d.dx/s.r)**2))*.93;
+    const e=1-Math.pow(1-q,3),y1=y0+d.len*e,w=d.w*(1-.4*e);
+    x.lineWidth=w;x.beginPath();x.moveTo(X,y0+d.y);x.lineTo(X,y1);x.stroke();d.y=y1-y0;
+    if(q>=1&&!d.done){d.done=true;x.beginPath();x.ellipse(X,y1+w*.3,w*.82,w*1.15,0,0,6.283);x.fill()}
+  }
+  function still(s){body(s,1);for(const d of s.drips){d.y=0;d.done=false;dripStep(s,d,1)}s.set=true}
+  function frame(now){
+    let busy=false;
+    for(const s of splats){
+      if(s.set)continue;
+      const p=clamp((now-s.t0)/300,0,1);body(s,1-Math.pow(1-p,4));
+      let all=p>=1;
+      for(const d of s.drips){if(d.done)continue;const q=clamp((now-s.t0-d.del)/d.dur,0,1);if(q>0)dripStep(s,d,q);if(q<1)all=false}
+      if(all)s.set=true;else busy=true;
+    }
+    raf=busy?requestAnimationFrame(frame):0;
+  }
+  function add(fx,fy,r,ky,big,maxY){
+    const s=make(fx,fy,r,ky,big,maxY);splats.push(s);
+    if(RM)still(s);else if(!raf)raf=requestAnimationFrame(frame);
+    return s;
+  }
+  /* první flek sedí přesně za logem */
+  function logoSpot(){const a=cv.getBoundingClientRect(),b=lg.getBoundingClientRect();return{fx:(b.left-a.left+b.width*.476)/W,fy:(b.top-a.top+b.height*.524)/H,r:b.width*.385}}
+  function start(){
+    fit();const o=logoSpot();
+    add(o.fx,o.fy,o.r,.7,true,$('.hcta').getBoundingClientRect().top-cv.getBoundingClientRect().top-12);
+    hero.classList.add('in');
+  }
+  let rw=0,rh=0;
+  new ResizeObserver(()=>{
+    const r=cv.getBoundingClientRect();
+    if(!splats.length||(Math.abs(r.width-rw)<2&&Math.abs(r.height-rh)<2))return;
+    rw=r.width;rh=r.height;cancelAnimationFrame(raf);raf=0;fit();
+    const o=logoSpot();Object.assign(splats[0],o);
+    splats.forEach(still);
+  }).observe(cv);
+  cv.addEventListener('click',e=>{
+    const r=cv.getBoundingClientRect(),R=rng(seed*3+clicks);
+    if(splats.length>60)splats.splice(1,1);
+    add((e.clientX-r.left)/W,(e.clientY-r.top)/H,clamp(W*.045,30,70)*(.65+R()*.8),.82+R()*.2,false);
+    if(++clicks===1)$('#hint').classList.add('off');
+  });
+  /* plakáty se lehce hýbou za myší */
+  if(HOV&&!RM){const po=$$('.po');hero.addEventListener('pointermove',e=>{const ax=e.clientX/innerWidth-.5,ay=e.clientY/innerHeight-.5;po.forEach((p,i)=>{const k=(i%2?-1:1)*(10+i*5);p.style.setProperty('--mx',(ax*k).toFixed(1)+'px');p.style.setProperty('--my',(ay*k).toFixed(1)+'px')})})}
+  const go=()=>{const r=cv.getBoundingClientRect();rw=r.width;rh=r.height;setTimeout(start,RM?0:260)};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(go));
+}
+
+/* =====================================================================
+   PŘELITÍ: při scrollu steče shora černá barva a schová bílou zeď.
+   Nápis TATTOO je v barvě zdi a je vidět jen tam, kde už je černá.
+   ===================================================================== */
+const pour=(()=>{
+  const box=$('#pour'),st=$('.pour-st',box),cv=$('#pourc'),x=cv.getContext('2d');
+  let W=0,H=0,D=1,drips=[],last=-1,p=0;
+  function fit(){
+    D=Math.min(devicePixelRatio||1,1.5);W=st.clientWidth;H=st.clientHeight;
+    cv.width=Math.round(W*D);cv.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);
+    const R=rng(42),n=Math.max(9,Math.round(W/36));drips=[];
+    for(let i=0;i<n;i++){
+      const fat=R()<.3,a=fat?9+R()*(W<700?12:20):1.6+R()*3.6;
+      drips.push({x:(i+.15+R()*.7)/n*W,a,f:fat?10+R()*16:4+R()*6,lead:.07+Math.pow(R(),1.35)*.95,bulb:!fat&&R()<.7});
+    }
+    last=-1;
+  }
+  function draw(){
+    if(p===last)return;last=p;
+    x.clearRect(0,0,W,H);if(p<=0)return;
+    const g=Math.min(1,p/.5),ge=1-Math.pow(1-g,2.2),M=H*(1.52*p-.44),S=2;
+    x.fillStyle=PAINT;x.beginPath();x.moveTo(-4,-4);
+    for(let X=-4;X<=W+4;X+=S){
+      const base=M+15*Math.sin(X*.0057+1.3)+7*Math.sin(X*.019+4.1);let y=base;
+      for(const d of drips){
+        const dx=Math.abs(X-d.x);if(dx>d.a+d.f)continue;
+        const tip=base+d.lead*H*ge;let yy;
+        if(dx<d.a)yy=tip-(d.a-Math.sqrt(d.a*d.a-dx*dx));
+        else{const u=(d.a+d.f-dx)/d.f;yy=Math.min(tip-d.a,base+d.f*(1-Math.sqrt(1-u*u)))}
+        if(yy>y)y=yy;
+      }
+      x.lineTo(X,y);
+    }
+    x.lineTo(W+4,-4);x.closePath();x.fill();
+    for(const d of drips){if(!d.bulb)continue;const tip=M+15*Math.sin(d.x*.0057+1.3)+7*Math.sin(d.x*.019+4.1)+d.lead*H*ge;x.beginPath();x.ellipse(d.x,tip-d.a*.4,d.a*1.5,d.a*2.1,0,0,6.283);x.fill()}
+    /* nápis jen přes barvu */
+    x.globalCompositeOperation='source-atop';x.fillStyle=WALL;x.textAlign='center';x.textBaseline='alphabetic';
+    const fs=Math.min(W*.3,H*.46);x.font=`900 ${fs}px 'Big Shoulders Stencil',Impact,sans-serif`;x.fillText('TATTOO',W/2,H*.5+fs*.3);
+    const f2=clamp(W*.016,16,22);x.font=`400 ${f2}px 'Bricolage Grotesque',system-ui,sans-serif`;
+    x.fillText(W<560?'Vlastní návrhy od dvou tatérů.':'Vlastní návrhy od dvou tatérů. Koukni na hotová tetování a napiš si o konzultaci.',W/2,H*.5+fs*.3+f2*2.6);
+    x.globalCompositeOperation='source-over';
+  }
+  function upd(){const r=box.getBoundingClientRect();p=clamp(-r.top/(r.height-st.offsetHeight),0,1);if(r.top<innerHeight&&r.bottom>0)draw();return p}
+  fit();
+  new ResizeObserver(()=>{if(Math.abs(st.clientWidth-W)>1||Math.abs(st.clientHeight-H)>1){fit();upd()}}).observe(st);
+  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("900 100px 'Big Shoulders Stencil'",'TATTOO'),document.fonts.load("400 18px 'Bricolage Grotesque'",'ěščř')]).then(()=>{last=-1;upd()});
+  return{upd,box};
+})();
+
+/* ---------- lišta: barva podle podkladu + aktivní odkaz ---------- */
+{
+  const nav=$('#nav'),links=$$('a[data-s]',nav),bar=$('#barber'),kon=$('#kontakt');let tick=false;
+  function run(){
+    tick=false;
+    const p=pour.upd(),pr=pour.box.getBoundingClientRect();
+    nav.classList.toggle('dk',p>.3||pr.bottom<=60);
+    const k=kon.getBoundingClientRect().top<innerHeight*.5?'kontakt':(p>.3||pr.bottom<=60)?'tattoo':bar.getBoundingClientRect().top<innerHeight*.5?'barber':'';
+    links.forEach(a=>a.classList.toggle('on',a.dataset.s===k));
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+  addEventListener('resize',run);run();
+}
+</script>
+</body>
+</html>
