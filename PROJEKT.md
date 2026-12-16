@@ -41,6 +41,17 @@ Nové:
 
 Testy (Playwright, počítač 1440 px i telefon 390 px): všechna tlačítka a odkazy, filtry, galerie, rezervace, přepínání, Zpět/Vpřed – bez chyb v konzoli.
 
+## Tři nové verze na výběr (16. 12. 2026 večer)
+Martinova připomínka: úvod „nemíří“ a neříká, proč jít zrovna do Unity, web působí suše. Proto tři nově rozložené verze s textem o Unity. Hlavní web (`index.html`) a `v2/` zůstaly beze změny.
+
+- **A – Příběh** (`a/`): úvod s fotkou vchodu a heslem „Vlasy i kůže. Jedna adresa.“, čtyři důvody proč Unity, připnuté kapitoly BARBER a TATTOO, kde fotky letí kolem nadpisu, tým, ceník, postup objednání, galerie, kontakt.
+- **B – Dvě křídla** (`b/`): velký nápis „V Unity si nevybíráš termín. Vybíráš si člověka.“ s fotkami uvnitř, dvě křídla Barber | Tattoo, skládané karty s důvody, lidi jako rozbalovací řádky (práce + ceny + objednání u každého), galerie ve sloupcích.
+- **C – Mozaika** (`c/`): úvod z dlaždic (nadpisy, stav, adresa, fotky), manifest, který se rozsvěcuje při čtení, důvody jako dlaždice, Barber a Tattoo každý se svými lidmi a prací, ceník, kontakt.
+
+Společné věci (data týmu, ceny, fotky, logo, nadpisy v trnitém rámu, ceník, zvětšení fotek, spodní lišta) jsou v `assets/core.js` a `assets/core.css`. Změna ceny nebo člověka se dělá jen tam.
+
+Texty jsou složené jen z ověřených údajů (počet lidí, adresa, ceny, Adinovo 1. místo, Luuna tetuje od 2018, Reservio u Martina). Unity by je měla potvrdit a doplnit vlastní příběh (jak dlouho fungují, čím jsou jiní).
+
 ## Chybí
 - čistá ostrá fotka vchodu od Václava (teď upravený náhled z IG)
 - ověřit adresu Luuny (v biu má Na Staré poště 2880)
