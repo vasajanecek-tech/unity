@@ -82,6 +82,16 @@ Václavovi u rozevíracích pásů vadilo: velké rozmazané fotky, otravné př
 - vedle kola je panel s cenami, třemi ukázkami práce a objednáním; má pevnou výšku podle nejdelšího ceníku, takže se obsah vždy vejde a stránka neskáče (kdo má kratší ceník, má větší fotky práce)
 - opraveno: otočený čtverec kola na telefonu roztahoval stránku do šířky (teď je oříznutý)
 
+### Verze D, 3. úprava (16. 12. 2026, 22:10) – poukazy, Instagram v telefonu, jednotné sekce
+Václav chtěl: telefon, který se otáčí při scrollování a ukazuje jejich Instagram, nabídku vánočních poukazů, třetí fotku u Nekyho a rozložení, do kterého jde snadno přidat další věc.
+- každá sekce má teď stejnou hlavičku na střed (číslo + název, velký nadpis, jedna věta). Nová sekce = zkopírovat hlavičku, dát další číslo a přidat řádek do menu (`U.chrome`) a do boční linky (`#rail`)
+- nová sekce 04 Poukazy: dvě karty (Barber, Tattoo), při scrollu se naklání, klik je prohodí, tlačítko vede na Instagram Unity. TEXTY JSOU ZÁSTUPNÉ: hodnoty, platnost a způsob předání poukazů musí dodat Unity (zatím nevíme, jestli poukazy vůbec prodávají)
+- nová sekce 05 Instagram: telefon se při scrollu otáčí, vedle něj seznam účtů (Unity + 7 lidí); klik na účet telefon otočí a ukáže jeho profil a fotky. Fotky v telefonu jsou ty, co už na webu máme, není to živé napojení na Instagram
+- Kontakt je teď 06; místo seznamu Instagramů (přesunul se do sekce 05) je tam dlaždice „Chceš termín?“
+- pruh s čísly v úvodu má čtyři stejné buňky
+- Neky: třetí fotku nemáme (v podkladech jsou od něj jen dvě), takže jeho dvě fotky teď vyplní celý řádek. Až dodá třetí, stačí ji přidat do `WORK.barber` v `assets/core.js`
+- opraveno: výška panelu s ceníkem někdy o pár pixelů poskočila podle toho, jak rychle se načetly fotky
+
 Společné věci (data týmu, ceny, fotky, logo, nadpisy v trnitém rámu, ceník, zvětšení fotek, spodní lišta) jsou v `assets/core.js` a `assets/core.css`. Změna ceny nebo člověka se dělá jen tam.
 
 Texty jsou složené jen z ověřených údajů (počet lidí, adresa, ceny, Adinovo 1. místo, Luuna tetuje od 2018, Reservio u Martina). Unity by je měla potvrdit a doplnit vlastní příběh (jak dlouho fungují, čím jsou jiní).
