@@ -6,7 +6,7 @@
 <title>UNITY – Barber & Tattoo Pardubice (verze A: Příběh)</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#080808">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../assets/fonts.css?v=6"><link rel="stylesheet" href="../assets/core.css?v=1">
+<link rel="stylesheet" href="../assets/fonts.css?v=6"><link rel="stylesheet" href="../assets/core.css?v=2">
 <style>
 /* ===== VERZE A – PŘÍBĚH: jedna dlouhá stránka, kapitoly BARBER a TATTOO s fotkami, které letí kolem nadpisu ===== */
 .sec{position:relative;padding:clamp(70px,10vw,150px) 0;overflow:clip}
@@ -29,20 +29,6 @@
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @media(max-width:900px){.hbg{inset:-6% 0}.hero::before{background:linear-gradient(0deg,#080808 6%,rgba(8,8,8,.74) 50%,rgba(8,8,8,.5))}}
 @media(max-width:700px){.hero::before{background:linear-gradient(0deg,#080808 6%,rgba(8,8,8,.72) 48%,rgba(8,8,8,.45))}.hin{justify-content:flex-end}.cue{display:none}.acts .btn{flex:1 1 100%;justify-content:space-between}}
-/* proč Unity */
-.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);align-items:start}
-.pl{position:sticky;top:110px;display:grid;gap:20px}
-.pl h2{font-size:clamp(30px,4.3vw,62px)}.pl p{color:#b9b4ad;max-width:42ch;font-size:clamp(16px,1.3vw,18px)}
-.nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px clamp(18px,2.4vw,36px);margin-top:10px}
-.nums b{display:block;font:800 clamp(26px,3.2vw,46px)/1 var(--h);letter-spacing:-.03em}.nums small{color:var(--mute);font-size:13px}
-.why{list-style:none;margin:0;padding:0;counter-reset:w}
-.why li{position:relative;counter-increment:w;padding:clamp(22px,3vw,38px) 0 clamp(22px,3vw,38px) clamp(54px,6vw,90px);border-top:1px solid var(--line)}
-.why li:last-child{border-bottom:1px solid var(--line)}
-.why li::before{content:'0' counter(w);position:absolute;left:0;top:clamp(24px,3.2vw,42px);font:800 14px/1 var(--h);color:var(--red)}
-.why li::after{content:'';position:absolute;left:0;top:-1px;height:1px;width:var(--p,0%);background:var(--ink)}
-.why h3{font-size:clamp(19px,2.1vw,30px);line-height:1.1;letter-spacing:-.02em;margin-bottom:10px;text-transform:none}
-.why p{color:#b9b4ad;max-width:52ch}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}.pl{position:static}.nums{grid-template-columns:repeat(2,auto);gap:16px 40px}}
 /* kapitoly */
 .chap{position:relative;height:270vh}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;place-items:center;isolation:isolate}
@@ -57,35 +43,74 @@
 .cn{position:absolute;left:var(--pad);top:clamp(86px,12vh,120px);z-index:4}
 @media(max-width:700px){.ct{width:94vw;margin-top:-14vh}.fp figcaption{display:none}}
 @media(max-width:900px){.cx{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}}
-/* tým */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
-.pc{perspective:1100px}.pc[hidden]{display:none}
-.pc-in{position:relative;height:100%;border-radius:24px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid rgba(237,233,227,.14);overflow:hidden;--mx:50%;--my:0%;will-change:transform;transition:border-color .3s}
-.pc-in::before{content:'';position:absolute;inset:0;background:radial-gradient(55% 45% at var(--mx) var(--my),rgba(255,255,255,.14),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:3}
-@media(hover:hover){.pc:hover .pc-in::before{opacity:1}.pc:hover .pc-in{border-color:rgba(237,233,227,.4)}}
-.pc .win{aspect-ratio:1/1;border-radius:16px;position:relative;overflow:hidden;background:#1a1a1d}.pc .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pc .win small{position:absolute;left:8px;top:8px;padding:4px 10px;border-radius:999px;background:rgba(8,8,8,.62);backdrop-filter:blur(8px);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.pc h3{font-size:clamp(18px,1.6vw,22px);line-height:1.1;letter-spacing:-.02em;padding:10px 6px 0}
-.pc .tg{font-size:14px;line-height:1.35;color:#d9d4cd;padding:0 6px}.pc .tx{color:var(--mute);font-size:13px;line-height:1.4;padding:0 6px}
-.pc .ft{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding:10px 0 0;position:relative;z-index:4}
-.pc .ig{font-size:13px;font-weight:700;text-underline-offset:4px;min-height:40px;display:inline-flex;align-items:center;padding:0 6px}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.cards{grid-template-columns:1fr;gap:10px}
- .pc-in{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:3px;padding:8px 12px 8px 8px;border-radius:22px;align-content:start}
- .pc .win{grid-column:1;grid-row:1/-1;aspect-ratio:auto;height:100%;min-height:122px;border-radius:15px}.pc .win small{display:none}
- .pc h3{grid-column:2;font-size:17px;padding:8px 0 0}.pc .tg{grid-column:2;padding:0;font-size:13px}.pc .tx{display:none}
- .pc .ft{grid-column:2;gap:0;align-self:end;padding:0}.pc .ig{padding:0;min-height:36px}}
-/* jak se objednat */
-.steps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px);margin-top:clamp(26px,4vw,56px)}
-.stp{border-radius:24px;border:1px solid var(--line);padding:clamp(20px,2.6vw,34px);background:rgba(237,233,227,.025)}
+/* ===== pozadí: místo ploché černé jemný kouř přes celý web, světlo a trny v každé sekci ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:#080808}
+.sec>.thn{z-index:0}
+.glow::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(50% 55% at 86% 18%,rgba(196,22,43,.16),transparent 70%),radial-gradient(45% 50% at 6% 78%,rgba(237,233,227,.09),transparent 70%)}
+.glow.l::before{background:radial-gradient(50% 55% at 10% 16%,rgba(196,22,43,.15),transparent 70%),radial-gradient(45% 50% at 94% 84%,rgba(237,233,227,.09),transparent 70%)}
+/* pruh s čísly hned pod úvodem */
+.facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);background:rgba(8,8,8,.55);backdrop-filter:blur(10px)}
+.facts div{padding:clamp(16px,2.4vw,30px) clamp(14px,2.4vw,34px);border-left:1px solid var(--line);display:grid;gap:4px}.facts div:first-child{border-left:0}
+.facts b{font:800 clamp(26px,3.6vw,54px)/1 var(--h);letter-spacing:-.03em}.facts div>span{color:var(--soft);font-size:clamp(13px,1.1vw,15px)}
+@media(max-width:620px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* tým: výběr člověka jako výběr hráče */
+.ros{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(22px,5vw,80px);align-items:center}
+.rl{list-style:none;margin:0;padding:0}
+.rl .gh{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:14px 0 8px}
+.rl button{width:100%;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:10px;padding:clamp(9px,1.1vw,14px) 0;background:none;border:0;border-top:1px solid var(--line);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.rl .ri{font:800 12px/1 var(--h);color:var(--mute);transition:color .3s}
+.rl .rn{font:800 clamp(24px,3.5vw,54px)/1 var(--h);text-transform:uppercase;letter-spacing:-.03em;color:rgba(237,233,227,.34);transition:color .35s,translate .5s cubic-bezier(.2,.8,.2,1)}
+.rl .ra{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;scale:0;transition:scale .45s cubic-bezier(.2,.8,.2,1)}
+.rl img{display:none}
+.rl button[aria-current=true] .rn{color:var(--ink);translate:12px 0}.rl button[aria-current=true] .ri{color:var(--red)}.rl button[aria-current=true] .ra{scale:1}
+.stage{position:relative;border-radius:clamp(24px,2.8vw,38px);padding:clamp(14px,2vw,26px);background:linear-gradient(160deg,rgba(237,233,227,.1),rgba(237,233,227,.02) 60%);border:1px solid rgba(237,233,227,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:pan-y}
+.svis{position:relative;height:clamp(290px,31vw,430px);margin-bottom:clamp(14px,1.6vw,22px)}
+.sport{position:absolute;left:2%;top:3%;height:94%;aspect-ratio:4/5;margin:0;border-radius:clamp(18px,2vw,26px);overflow:hidden;rotate:-3deg;z-index:3;background:#151515;box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(237,233,227,.16)}
+.sport img{width:100%;height:100%;object-fit:cover}
+.sport figcaption{position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;background:var(--red);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.svis .ph{position:absolute;height:60%;aspect-ratio:3/4;z-index:1;box-shadow:0 22px 44px -16px rgba(0,0,0,.9),0 0 0 1px rgba(237,233,227,.14)}
+.svis .ph:nth-of-type(1){left:46%;top:0;rotate:5deg}.svis .ph:nth-of-type(2){left:64%;top:20%;rotate:-4deg;z-index:2}.svis .ph:nth-of-type(3){left:48%;top:40%;rotate:-8deg;z-index:1}
+.sinfo{display:grid;gap:8px}
+.sinfo h3{font-size:clamp(24px,2.7vw,42px)}.sinfo .tg{color:#e2ddd6;font-weight:700}.sinfo .tx{color:#b9b4ad}
+.smeta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.smeta b{font:800 clamp(20px,2.2vw,30px)/1 var(--h);letter-spacing:-.02em}.smeta a{font-weight:700;font-size:14px;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.shint{display:none}
+@media(max-width:900px){.ros{grid-template-columns:1fr;gap:14px}
+ .rl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.rl .gh{display:none}
+ .rl button{display:block;padding:0;border:0}.rl .ri,.rl .rn,.rl .ra{display:none}
+ .rl img{display:block;width:100%;aspect-ratio:1;border-radius:28%;object-fit:cover;filter:grayscale(1) brightness(.7);box-shadow:0 0 0 1px rgba(237,233,227,.18);transition:filter .3s,box-shadow .3s,scale .3s}
+ .rl button[aria-current=true] img{filter:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--red);scale:.92}
+ .svis{height:clamp(270px,74vw,420px)}.sport{height:84%}.svis .ph{height:52%}.svis .ph:nth-of-type(1){left:52%}.svis .ph:nth-of-type(2){left:63%;top:24%}.svis .ph:nth-of-type(3){left:50%;top:46%}
+ .shint{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:10px}}
+/* ceník: světlý list jako cedule */
+#cenik{margin:0 clamp(6px,1vw,14px);border-radius:clamp(28px,4vw,60px);background:var(--ink);color:#0b0b0c;overflow:clip;padding:clamp(60px,8vw,120px) 0}
+#cenik .thn{color:#0b0b0c;opacity:.06;width:max(900px,110%);right:-30%;top:-10%;rotate:-14deg}
+#cenik .lab{color:#6b665f}#cenik .sh p,#cenik .note{color:#55514c}
+#cenik .chip{border-color:rgba(11,11,12,.2);background:rgba(11,11,12,.04);color:#0b0b0c}#cenik .chip em{color:#7a756e}
+#cenik .chip[aria-pressed=true]{background:#0b0b0c;color:var(--ink);border-color:#0b0b0c}#cenik .chip[aria-pressed=true] em{color:#b9b4ad}
+@media(hover:hover){#cenik .chip:hover{border-color:#0b0b0c}}
+#cenik .rows{background:none;border:0;border-top:2px solid #0b0b0c;border-radius:0;padding:0}
+#cenik .row{border-bottom:1px solid rgba(11,11,12,.16);padding:clamp(16px,2vw,26px) 0;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+#cenik .row b{font:800 clamp(18px,2vw,30px)/1.1 var(--h);text-transform:uppercase;letter-spacing:-.02em}#cenik .row small{color:#6b665f;margin-top:5px}
+#cenik .row .ld{border-bottom-color:rgba(11,11,12,.3)}#cenik .row .pr{font-size:clamp(22px,2.8vw,40px);transition:color .3s}#cenik .row .pr.ask{color:#6b665f;font-size:clamp(12px,1.1vw,15px)}
+@media(hover:hover){#cenik .row:hover{padding-left:16px}#cenik .row:hover .pr{color:var(--red)}}
+#cenik .bk{background:#0b0b0c;color:var(--ink);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}#cenik .bk p{color:#b9b4ad}#cenik .bk .who a{color:#b9b4ad}
+@media(hover:hover){#cenik .bk .btn:hover{background:var(--ink);color:#070707}}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px);margin-top:clamp(30px,4.4vw,60px)}
+.stp{border-radius:24px;border:1px solid rgba(11,11,12,.18);padding:clamp(20px,2.6vw,34px)}
 .stp h3{font-size:clamp(16px,1.5vw,20px);margin-bottom:16px}.stp ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
-.stp li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;color:#b9b4ad}.stp li b{color:var(--ink);display:block}
-.stp li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(237,233,227,.3);font:800 13px/1 var(--h);color:var(--ink)}
+.stp li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;color:#55514c}.stp li b{color:#0b0b0c;display:block}
+.stp li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0b0b0c;font:800 13px/1 var(--h);color:var(--ink)}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
-/* galerie */
-.gw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,.8vw,10px)}
-.gw .ph[hidden]{display:none}
-@media(max-width:900px){.gw{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:620px){.gw{grid-template-columns:repeat(3,minmax(0,1fr))}.ph .h{display:none}}
+@media(max-width:620px){#cenik .row{gap:8px}#cenik .row b{font-size:14.5px}#cenik .row .pr{font-size:19px}#cenik .row .ld{min-width:10px}}
+/* galerie: živá stěna fotek, sloupce jedou proti sobě */
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,22px)}.gtop .chips{margin:0}
+.pw{position:relative;height:clamp(500px,84vh,840px);overflow:clip;border-radius:clamp(24px,3vw,44px);border:1px solid rgba(237,233,227,.14);background:#0c0c0d;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.pwi{position:absolute;inset:-12% -5%;display:grid;grid-template-columns:repeat(var(--nc,5),minmax(0,1fr));gap:clamp(6px,.9vw,12px);rotate:-4deg;align-items:start}
+.ptrk{will-change:transform}.ptrk .ph{width:100%;margin-bottom:clamp(6px,.9vw,12px)}
+.pw.static{height:auto;-webkit-mask-image:none;mask-image:none;border:0;background:none}.pw.static .pwi{position:static;rotate:none}
+.gcount{font-size:14px;color:var(--soft)}
+@media(max-width:620px){.ph .h{display:none}.pw{height:74vh}}
 /* kontakt */
 .bento{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(10px,1.4vw,18px)}
 .bx{border-radius:28px;padding:clamp(20px,2.4vw,32px);position:relative;overflow:hidden;background:var(--card);border:1px solid rgba(237,233,227,.12)}
@@ -102,6 +127,7 @@
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <header class="hero" id="top">
   <div class="hbg" id="hbg"></div>
   <div class="hin wrap" id="hin">
@@ -114,33 +140,25 @@
   <div class="hfoot wrap hx"><span id="hstat"></span><a id="hnav" target="_blank" rel="noopener">Štrossova 123, Pardubice · Navigovat →</a><span class="cue">Sjeď dolů<i></i></span></div>
 </header>
 
-<section class="sec" id="proc"><div class="wrap pgrid">
-  <div class="pl"><p class="lab">Proč Unity</p><h2 data-ln>Nejdeš do salonu.<br>Jdeš za člověkem.</h2>
-    <p data-rv>Ve většině podniků dostaneš toho, kdo má zrovna volno. U nás si vybíráš podle práce: každý barber i tatér tu má svoje fotky, svoje ceny a svůj způsob objednání.</p>
-    <div class="nums" data-rv><div><b data-cnt="5">5</b><small>barberů</small></div><div><b data-cnt="2">2</b><small>tatéři</small></div><div><b data-cnt="1">1</b><small>adresa</small></div><div><b><span data-cnt="480">480</span> Kč</b><small>střih od</small></div></div></div>
-  <ol class="why">
-    <li><h3>Vybíráš si člověka, ne volné křeslo.</h3><p>Každý z nás má tady svůj profil s vlastní prací, cenami a objednáním. Jdeš k tomu, čí styl ti sedí.</p></li>
-    <li><h3>Všechno, co tu vidíš, je naše práce.</h3><p>Žádné fotky z fotobanky. Střihy i tetování v galerii udělali lidi z Unity a u většiny fotek vidíš, kdo ji dělal.</p></li>
-    <li><h3>Cenu znáš dřív, než si sedneš.</h3><p>U většiny barberů najdeš ceny přímo tady, střih od 480 Kč. U tetování se cena domlouvá při konzultaci podle motivu a velikosti.</p></li>
-    <li><h3>Střih i tetování za jedněmi dveřmi.</h3><p>Barbeři a tatéři sdílí jednu adresu, Štrossovu 123 v Pardubicích. Dvě řemesla, jedna parta.</p></li>
-  </ol>
-</div></section>
+<div class="facts" id="facts"><div><b data-cnt="5">5</b><span>barberů, každý se svým rukopisem</span></div><div><b data-cnt="2">2</b><span>tatéři, návrhy na míru</span></div><div><b data-cnt="1">1</b><span>adresa: Štrossova 123</span></div><div><b><span data-cnt="480">480</span> Kč</b><span>střih od</span></div></div>
 
 <section class="chap b" id="barber"><div class="stick">
   <p class="lab cn">Kapitola 01 · Barber</p>
   <div class="ct" id="ctB"></div>
-  <div class="cx"><p>Střihy, fade, vousy a melíry od pěti barberů. Každý má svůj rukopis, tak si vyber podle práce.</p><button class="btn" data-go="tym">Vybrat barbera<i>→</i></button></div>
+  <div class="cx"><p>Střihy, fade, vousy a melíry od pěti barberů. Každý má svůj rukopis, tak si vyber podle práce.</p><button class="btn" data-go="tym" data-ros="zey">Vybrat barbera<i>→</i></button></div>
 </div></section>
 <section class="chap t" id="tattoo"><div class="stick">
   <p class="lab cn">Kapitola 02 · Tattoo</p>
   <div class="ct" id="ctT"></div>
-  <div class="cx"><p>Vlastní návrhy od dvou tatérů. Nejdřív konzultace a návrh na míru, potom jehla.</p><button class="btn" data-go="tym">Vybrat tatéra<i>→</i></button></div>
+  <div class="cx"><p>Vlastní návrhy od dvou tatérů. Nejdřív konzultace a návrh na míru, potom jehla.</p><button class="btn" data-go="tym" data-ros="nero">Vybrat tatéra<i>→</i></button></div>
 </div></section>
 
-<section class="sec" id="tym"><div class="wrap">
-  <div class="sh"><div><p class="lab">Tým</p><h2 data-ln>Sedm lidí,<br>sedm rukopisů</h2></div><p data-rv>Vyber si, ke komu chceš. Tlačítko tě vezme rovnou k jeho cenám a objednání.</p></div>
-  <div class="chips" id="tf" data-rv><button class="chip txt" data-f="all" aria-pressed="true">Všichni</button><button class="chip txt" data-f="barber" aria-pressed="false">Barbeři</button><button class="chip txt" data-f="tattoo" aria-pressed="false">Tatéři</button></div>
-  <div class="cards" id="team"></div>
+<section class="sec glow" id="tym"><div class="wrap">
+  <div class="sh"><div><p class="lab">Tým</p><h2 data-ln>Vyber si<br>svého člověka</h2></div><p data-rv>Sedm lidí, sedm rukopisů. Projeď jména a koukni, kdo co dělá. Tlačítko tě vezme rovnou k jeho cenám a objednání.</p></div>
+  <div class="ros" data-rv>
+    <ul class="rl" id="rl"></ul>
+    <div><div class="stage" id="stage"></div><p class="shint">Ťukni na fotku nahoře, nebo táhni kartu do strany.</p></div>
+  </div>
 </div></section>
 
 <section class="sec" id="cenik"><div class="wrap">
@@ -153,14 +171,14 @@
   </div>
 </div></section>
 
-<section class="sec" id="prace"><div class="wrap">
-  <div class="sh"><div><p class="lab">Práce</p><h2 data-ln>Z křesla<br>i z kůže</h2></div><p data-rv>Skutečná práce lidí z Unity. Ťukni na fotku a uvidíš, kdo ji dělal.</p></div>
-  <div class="chips" id="gf" data-rv><button class="chip txt" data-f="all" aria-pressed="true">Vše</button><button class="chip txt" data-f="barber" aria-pressed="false">Barber</button><button class="chip txt" data-f="tattoo" aria-pressed="false">Tattoo</button></div>
-  <div class="gw" id="gw"></div>
-  <div style="text-align:center;margin-top:clamp(16px,2.4vw,26px)"><button class="btn line" id="gmore"></button></div>
+<section class="sec glow l" id="prace"><div class="wrap">
+  <div class="sh"><div><p class="lab">Práce</p><h2 data-ln>Z křesla<br>i z kůže</h2></div><p data-rv>Skutečná práce lidí z Unity. Stěna jede sama, ťukni na kteroukoliv fotku a uvidíš, kdo ji dělal.</p></div>
+  <div class="gtop" data-rv><div class="chips" id="gf"><button class="chip txt" data-f="all" aria-pressed="true">Vše</button><button class="chip txt" data-f="barber" aria-pressed="false">Barber</button><button class="chip txt" data-f="tattoo" aria-pressed="false">Tattoo</button></div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="gcount" id="gcount"></span><button class="btn line sm" id="gmix">Zamíchat<i>↻</i></button></div></div>
+  <div class="pw" id="pw"><div class="pwi" id="pwi"></div></div>
 </div></section>
 
-<section class="sec" id="kontakt" style="padding-bottom:0"><div class="wrap">
+<section class="sec glow" id="kontakt" style="padding-bottom:0"><div class="wrap">
   <div class="sh"><div><p class="lab">Kontakt</p><h2 data-ln>Kde nás najdeš</h2></div></div>
   <div class="bento">
     <div class="bx addr" data-rv><h3>Adresa</h3><div><p class="big">Štrossova 123</p><p>Pardubice. Hledej tenhle vchod s logem Unity.</p><a class="btn" id="knav" target="_blank" rel="noopener">Navigovat<i>→</i></a></div></div>
@@ -168,68 +186,133 @@
     <div class="bx" data-rv><h3>Instagram</h3><div class="igl" id="igs"></div></div>
   </div>
   <div class="mega" id="mega"></div>
-  <div class="foot"><span>UNITY Barber & Tattoo, Pardubice</span><span>Demo, návrh webu (verze A). Zatím neoficiální. Fotky z Instagramu Unity a jejich lidí.</span></div>
+  <div class="foot"><span>UNITY Barber & Tattoo, Pardubice</span><span>Demo, návrh webu (verze A, 2. úprava). Zatím neoficiální. Fotky z Instagramu Unity a jejich lidí.</span></div>
 </div></section>
 
-<script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script><script src="../assets/lenis.min.js"></script><script src="../assets/core.js?v=1"></script>
+<script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script><script src="../assets/lenis.min.js"></script><script src="../assets/core.js?v=2"></script>
 <script>
-{const {$,$$,G,HOV,IMG,team,WORK,NAV}=U;
+{const {$,$$,G,HOV,IMG,team,WORK,NAV,fmt}=U;
 U.init();
 $('#hlogo').innerHTML=U.logo();$('#mega').innerHTML=U.logo();$('#hstat').innerHTML=$('#kstat').innerHTML=U.statHTML();$('#hnav').href=$('#knav').href=NAV;
 U.hours($('#hrs'));
 $('#igs').innerHTML=['unity.culture',...team.map(m=>m.ig)].map(x=>`<a href="${U.ig(x)}" target="_blank" rel="noopener">@${x}<i>→</i></a>`).join('');
-/* kapitoly: nadpis + fotky, které při scrollu letí kolem něj (některé před ním, některé za ním) */
+$$('.sec').forEach((s,i)=>{if(s.id==='kontakt')return;s.insertAdjacentHTML('afterbegin',U.thorn());const t=s.querySelector('.thn');if(s.id!=='cenik')Object.assign(t.style,{width:'max(900px,120%)',left:i%2?'-34%':'auto',right:i%2?'auto':'-34%',top:i%2?'30%':'-6%',rotate:(i%2?160:-12)+'deg',opacity:'.045'})});
+
+/* ---------- kouřové pozadí přes celý web (místo ploché černé) ---------- */
+const FX={tint:0,gain:.46,mx:.5,my:.5,tx:.5,ty:.5};
+{const cv=$('#fx');let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'})}catch(e){}
+ if(gl){const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const fs=`precision highp float;uniform vec2 r,ms;uniform float t,tint,gain;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/r;float as=r.x/r.y;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y)*1.6;
+vec2 dm=(uv-ms)*vec2(as,1.);float md=exp(-dot(dm,dm)*7.);p+=dm*md*.3;
+vec2 q=vec2(fbm(p+t*.05),fbm(p+vec2(5.2,1.3)-t*.04));
+vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*.03),fbm(p+3.*q+vec2(8.3,2.8)-t*.02));
+float f=fbm(p+3.2*w);
+vec3 a=mix(vec3(.46,.50,.57),vec3(.5,.14,.17),tint);
+float k=pow(f,2.4)*2.3+pow(length(w),4.)*.3;
+vec3 c=a*k*(1.+md*.7)+vec3(1.,.96,.93)*pow(f,8.)*1.2;
+c*=smoothstep(1.25,.15,length(uv-.5)*1.2);
+gl_FragColor=vec4(c*gain+vec3(.031),1.);}`;
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);
+   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+   const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+   const L={};['r','t','tint','gain','ms'].forEach(k=>L[k]=gl.getUniformLocation(pr,k));
+   let lw=0;const size=()=>{if(innerWidth===lw)return;lw=innerWidth;const s=Math.min(.5,520/Math.max(innerWidth,innerHeight));cv.width=Math.round(innerWidth*s);cv.height=Math.round(innerHeight*s);gl.viewport(0,0,cv.width,cv.height)};
+   const draw=()=>{FX.mx+=(FX.tx-FX.mx)*.06;FX.my+=(FX.ty-FX.my)*.06;gl.uniform2f(L.r,cv.width,cv.height);gl.uniform1f(L.t,performance.now()/1000);gl.uniform1f(L.tint,FX.tint);gl.uniform1f(L.gain,FX.gain);gl.uniform2f(L.ms,FX.mx,FX.my);gl.drawArrays(gl.TRIANGLES,0,3)};
+   size();draw();addEventListener('resize',()=>{size();draw()});
+   addEventListener('pointermove',e=>{FX.tx=e.clientX/innerWidth;FX.ty=1-e.clientY/innerHeight},{passive:true});
+   /* kreslí se každý druhý snímek a jen když je karta vidět a není otevřená fotka */
+   let k=0;const loop=()=>{if(!document.hidden&&(k++&1)&&!$('#lb').classList.contains('on'))draw();requestAnimationFrame(loop)};if(G)requestAnimationFrame(loop)}}}
+
+/* ---------- kapitoly: nadpis + fotky, které při scrollu letí kolem něj ---------- */
 /* [zleva %, šířka vw, před nadpisem?, natočení] */
 const POS=[[4,15,1,-4],[78,14,1,3],[27,11,0,3],[55,12,0,-2],[88,10,0,-5],[14,11,0,5],[66,13,1,2],[38,10,0,-3],[2,12,0,4],[82,12,0,-4],[48,11,0,2],[22,13,1,-2]];
 [['B','barber'],['T','tattoo']].forEach(([k,w])=>{const st=$('#ct'+k).parentElement;$('#ct'+k).innerHTML=U.title(w);
   const ph=WORK[w].filter(x=>x[1]).slice(0,12),n=ph.length,mob=innerWidth<700,d=mob?27:24,T=(140+(n-1)*d)/.77;st.dataset.t=T;
   st.insertAdjacentHTML('beforeend',ph.map((x,i)=>{const p=POS[i],sp=(1+(p[2]?.1:(i%3)*.04)).toFixed(2);return `<figure class="fp${p[2]?' f':''}" data-s="${sp}" style="--l:${mob?[2,62,30,6,66,36,4,60,28,64,8,40][i]:p[0]}%;--t:${Math.round(100+.2*T+i*d)}vh;--w:${mob?(p[2]?36:29):p[1]}vw;--rz:${p[3]}deg"><img src="${IMG(x[0])}" alt="Ukázka práce" loading="lazy"><figcaption>@${x[1]}</figcaption></figure>`}).join(''))});
-/* tým */
-$('#team').innerHTML=team.map(m=>`<article class="pc" data-w="${m.w}"><div class="pc-in"><div class="win"><img src="${IMG(m.photo)}" alt="${m.name}" loading="lazy"><small>${m.w==='barber'?'Barber':'Tattoo'}</small></div><h3>${m.name}</h3><p class="tg">${m.tag}</p><p class="tx">${m.txt}</p><div class="ft"><a class="ig" href="${U.ig(m.ig)}" target="_blank" rel="noopener">@${m.ig}</a><button class="btn sm full" data-pick="${m.id}">Ceny a objednání<i>→</i></button></div></div></article>`).join('');
-$('#tf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#tf .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f,c=$$('#team .pc');c.forEach(x=>x.hidden=f!=='all'&&x.dataset.w!==f);
-  if(G){gsap.fromTo(c.filter(x=>!x.hidden),{autoAlpha:0,y:26,scale:.96},{autoAlpha:1,y:0,scale:1,stagger:.05,duration:.5,ease:'power3.out',overwrite:true});ScrollTrigger.refresh()}});
-U.menu($('#menu'));
-/* galerie */
-const all=[];{const b=WORK.barber,t=WORK.tattoo;let j=0;b.forEach((x,i)=>{all.push([x,'barber']);if(i%4===3&&j<t.length)all.push([t[j++],'tattoo'])})}
-const GL=15;let gF='all',gAll=false;
-$('#gw').innerHTML=all.map(([x,w])=>U.tile(x,'g').replace('class="ph ','data-w="'+w+'" class="ph ')).join('');
-function gShow(){const t=$$('#gw .ph');let n=0,rest=0;t.forEach(x=>{const ok=gF==='all'||x.dataset.w===gF;if(!ok){x.hidden=true;return}n++;x.hidden=!gAll&&n>GL;if(x.hidden)rest++});const m=$('#gmore');m.hidden=!rest;m.innerHTML=`Ukázat dalších ${rest} fotek<i>↓</i>`}
-gShow();
-const gAnim=l=>{if(G){gsap.fromTo(l,{autoAlpha:0,y:24,scale:.95},{autoAlpha:1,y:0,scale:1,stagger:.03,duration:.5,ease:'power3.out',overwrite:true});ScrollTrigger.refresh()}};
-$('#gf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#gf .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));gF=b.dataset.f;gAll=false;gShow();gAnim($$('#gw .ph').filter(x=>!x.hidden))});
-$('#gmore').addEventListener('click',()=>{const was=new Set($$('#gw .ph').filter(x=>!x.hidden));gAll=true;gShow();gAnim($$('#gw .ph').filter(x=>!x.hidden&&!was.has(x)))});
-if(!HOV&&window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-32% 0px -32% 0px'});$$('#gw .ph').forEach(t=>io.observe(t))}
-U.chrome([['proc','Proč Unity','why'],['tym','Tým','team'],['cenik','Ceník','tag'],['prace','Práce','grid'],['kontakt','Kontakt','pin']],{dock:['tym','cenik','prace','kontakt']});
+
+/* ---------- tým: výběr člověka ---------- */
+const from=m=>{const n=m.svc.map(s=>s[2]).filter(v=>typeof v==='number');return n.length?'od '+fmt(Math.min(...n)):(m.w==='tattoo'?'cena podle návrhu':'cena na dotaz')};
+$('#rl').innerHTML=team.map((m,i)=>`${i===0?'<li class="gh">Barbeři</li>':m.w==='tattoo'&&team[i-1].w!=='tattoo'?'<li class="gh">Tatéři</li>':''}<li><button data-id="${m.id}" aria-current="false" aria-label="${m.name}, ${m.w==='barber'?'barber':'tatér'}"><span class="ri">${String(i+1).padStart(2,'0')}</span><span class="rn">${m.name}</span><span class="ra">→</span><img src="${IMG(m.photo)}" alt=""></button></li>`).join('');
+let cur=null,auto=true,tok=0;
+const stageHTML=m=>{const wk=WORK[m.w].filter(x=>x[1]===m.ig).slice(0,3);return `<div class="svis"><figure class="sport"><img src="${IMG(m.photo)}" alt="${m.name}"><figcaption>${m.w==='barber'?'Barber':'Tattoo'}</figcaption></figure>${wk.map(x=>U.tile(x,'p-'+m.id,'col')).join('')}</div>
+  <div class="sinfo"><h3>${m.name}</h3><p class="tg">${m.tag}</p><p class="tx">${m.txt}</p><div class="smeta"><b>${from(m)}</b><a href="${U.ig(m.ig)}" target="_blank" rel="noopener">@${m.ig}</a></div><button class="btn full" data-pick="${m.id}">Ceny a objednání<i>→</i></button></div>`};
+const stageIn=st=>{gsap.from(st.querySelector('.sport'),{y:50,rotation:-12,autoAlpha:0,duration:.7,ease:'back.out(1.4)'});
+  gsap.from(st.querySelectorAll('.svis .ph'),{x:-90,y:30,rotation:-10,autoAlpha:0,stagger:.08,duration:.7,ease:'back.out(1.3)',delay:.08});
+  gsap.from(st.querySelectorAll('.sinfo > *'),{y:18,autoAlpha:0,stagger:.05,duration:.5,ease:'power3.out',delay:.12})};
+function show(id,user){if(user)auto=false;if(id===cur)return;const m=team.find(x=>x.id===id);if(!m)return;const first=cur===null;cur=id;
+  $$('#rl button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id));
+  const st=$('#stage'),html=stageHTML(m),tk=++tok;
+  if(G&&!first)gsap.to(st.querySelectorAll('.sport,.svis .ph,.sinfo > *'),{y:-22,autoAlpha:0,stagger:.025,duration:.2,ease:'power2.in',overwrite:true,onComplete:()=>{if(tk!==tok)return;st.innerHTML=html;stageIn(st)}});
+  else st.innerHTML=html;
+  if(user)U.select(id,true)}
+const step=d=>{const i=team.findIndex(x=>x.id===cur);show(team[(i+d+team.length)%team.length].id,true)};
+$('#rl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)});
+if(HOV){let ht;$('#rl').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(ht);ht=setTimeout(()=>show(b.dataset.id,true),90)})}
+{const st=$('#stage');let sx=null,sy=0;st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ st.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)},{passive:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ros]');if(b)show(b.dataset.ros,true)});
+/* jakmile na tým člověk sáhne nebo najede myší, samo střídání skončí (aby mu karta neutekla pod rukou) */
+['pointerdown','touchstart','mouseenter'].forEach(ev=>$('.ros').addEventListener(ev,()=>{auto=false},{passive:true}));
+U.menu($('#menu'));show('zey');
+/* dokud na to člověk nesáhne, lidi se sami střídají */
+if(G&&window.IntersectionObserver){let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.35}).observe($('#stage'));
+  setInterval(()=>{if(auto&&vis&&!document.hidden){const i=team.findIndex(x=>x.id===cur);show(team[(i+1)%team.length].id)}},3400)}
+
+/* ---------- galerie: stěna fotek, která jede sama ---------- */
+let gF='all',tw=[],gHover=false;
+const mixAll=()=>{const b=WORK.barber,t=WORK.tattoo,o=[];let j=0;b.forEach((x,i)=>{o.push(x);if(i%4===3&&j<t.length)o.push(t[j++])});return o};
+function wall(shuffle){let l=gF==='all'?mixAll():WORK[gF].slice();const total=l.length;
+  if(shuffle)for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
+  const nc=innerWidth<=620?3:innerWidth<=1000?4:5,cols=Array.from({length:nc},()=>[]);l.forEach((x,i)=>cols[i%nc].push(x));
+  cols.forEach((c,k)=>{let g=0;while(c.length<6&&g++<12)c.push(l[(k*3+c.length*2+g)%l.length])});
+  const pwi=$('#pwi');pwi.style.setProperty('--nc',nc);tw.forEach(t=>t.kill());tw=[];
+  $('#gcount').textContent=total+' fotek';
+  if(!G){$('#pw').classList.add('static');const seen=new Set();pwi.innerHTML=cols.map(c=>`<div class="ptrk">${c.filter(x=>!seen.has(x[0])&&seen.add(x[0])).map(x=>U.tile(x,'g')).join('')}</div>`).join('');return}
+  pwi.innerHTML=cols.map(c=>`<div class="ptrk">${[...c,...c].map(x=>U.tile(x,'g')).join('')}</div>`).join('');
+  $$('#pwi .ptrk').forEach((t,i)=>{const d=i%2;tw.push(gsap.fromTo(t,{yPercent:d?-50:0},{yPercent:d?0:-50,duration:(c=>c*11)(t.children.length/2)+i*6,ease:'none',repeat:-1}))});
+  gsap.from('#pwi .ph',{autoAlpha:0,scale:.7,stagger:{amount:.7,from:'random'},duration:.6,ease:'power3.out'});
+  if(lit)$$('#pwi .ph').forEach(t=>lit.observe(t))}
+const lit=(!HOV&&window.IntersectionObserver)?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}):null;
+wall();
+$('#gf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#gf .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));gF=b.dataset.f;wall()});
+$('#gmix').addEventListener('click',()=>wall(true));
+if(HOV){const pw=$('#pw');pw.addEventListener('mouseenter',()=>{gHover=true;gsap.to(tw,{timeScale:.12,duration:.6,overwrite:true})});pw.addEventListener('mouseleave',()=>{gHover=false;gsap.to(tw,{timeScale:1,duration:.8,overwrite:true})})}
+
+U.chrome([['tym','Tým','team'],['cenik','Ceník','tag'],['prace','Práce','grid'],['kontakt','Kontakt','pin']]);
 
 /* ---------- animace ---------- */
 if(G){
-  /* úvod */
   gsap.timeline({defaults:{ease:'expo.out'}})
     .fromTo('#hbg',{scale:1.16},{scale:1,duration:2.6,ease:'power2.out'},0)
     .from('#hlogo',{autoAlpha:0,y:30,scale:1.25,transformOrigin:'0 100%',duration:1.2},.15)
     .from('.hero .lab',{autoAlpha:0,x:-20,duration:.8},.5)
     .from('#h1 .ln>span',{yPercent:125,stagger:.12,duration:1.1},.55)
-    .from('.hx',{autoAlpha:0,y:24,stagger:.1,duration:.9},.95);
+    .from('.hx',{autoAlpha:0,y:24,stagger:.1,duration:.9},.95)
+    .from('#facts div',{autoAlpha:0,y:30,stagger:.08,duration:.8},1.15);
   gsap.to('#hbg',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('#hin',{yPercent:-12,autoAlpha:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 25%',scrub:true}});
-  /* důvody: linka nad každým se dotáhne, jak k němu dojedeš */
-  $$('.why li').forEach(li=>{gsap.fromTo(li,{'--p':'0%'},{'--p':'100%',ease:'none',scrollTrigger:{trigger:li,start:'top 85%',end:'top 45%',scrub:true}});
-    gsap.from(li.children,{y:26,autoAlpha:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:li,start:'top 86%'}})});
-  /* kapitoly */
   $$('.chap').forEach(ch=>{const tt=ch.querySelector('.tt');U.titleIn(tt,{trigger:ch,start:'top 55%'});
     ch.querySelectorAll('.fp').forEach(f=>gsap.to(f,{y:()=>-innerHeight*(+f.parentElement.dataset.t)/100*(+f.dataset.s),ease:'none',scrollTrigger:{trigger:ch,start:'top 70%',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true}}));
     gsap.fromTo(tt,{scale:.86},{scale:1.06,ease:'none',scrollTrigger:{trigger:ch,start:'top top',end:'bottom bottom',scrub:true}});
     gsap.from(ch.querySelectorAll('.cx > *'),{y:30,autoAlpha:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:ch,start:'top 30%'}})});
-  /* tým a galerie: karty najíždějí po řadách */
-  gsap.set('.pc',{y:60,autoAlpha:0});ScrollTrigger.batch('.pc',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{y:0,autoAlpha:1,stagger:.08,duration:.9,ease:'expo.out',overwrite:true})});
-  gsap.set('#gw .ph',{y:40,autoAlpha:0,scale:.94});ScrollTrigger.batch('#gw .ph',{start:'top 94%',once:true,onEnter:b=>gsap.to(b,{y:0,autoAlpha:1,scale:1,stagger:.05,duration:.7,ease:'power3.out',overwrite:true})});
+  /* kouř zčervená v kapitole Tattoo a zesílí tam, kde je jinak prázdno */
+  ScrollTrigger.create({trigger:'#tattoo',start:'top 60%',end:'bottom 40%',onToggle:s=>gsap.to(FX,{tint:s.isActive?1:0,duration:1.2})});
+  /* trny v pozadí se při scrollu pomalu posouvají */
+  $$('.sec > .thn').forEach(b=>gsap.fromTo(b,{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:b.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  /* ceník: list vyjede a zakulatí se */
+  gsap.from('#cenik',{scale:.94,y:60,transformOrigin:'50% 0',ease:'none',scrollTrigger:{trigger:'#cenik',start:'top bottom',end:'top 35%',scrub:true}});
   ScrollTrigger.create({trigger:'#menu',start:'top 80%',once:true,onEnter:U.countUp});
+  /* stěna fotek zrychlí, když scrolluješ */
+  ScrollTrigger.create({trigger:'#pw',start:'top bottom',end:'bottom top',onUpdate:s=>{if(gHover||!tw.length)return;const v=Math.min(Math.abs(s.getVelocity())/260,7);gsap.killTweensOf(tw,'timeScale');tw.forEach(t=>t.timeScale(1+v));gsap.to(tw,{timeScale:1,duration:1,delay:.15,ease:'power2.out'})}});
   gsap.from('#hrs .hr',{x:-16,autoAlpha:0,stagger:.045,duration:.5,ease:'power2.out',scrollTrigger:{trigger:'#hrs',start:'top 92%'}});
   gsap.from('#igs a',{x:-18,autoAlpha:0,stagger:.05,duration:.5,ease:'power2.out',scrollTrigger:{trigger:'#igs',start:'top 94%'}});
   gsap.from('#mega',{y:50,autoAlpha:0,scale:.92,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#mega',start:'top 96%'}});
-  if(HOV)$$('.pc').forEach(c=>{const n=c.firstElementChild,rx=gsap.quickTo(n,'rotationX',{duration:.5,ease:'power3'}),ry=gsap.quickTo(n,'rotationY',{duration:.5,ease:'power3'});
-    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ry((x-.5)*10);rx((.5-y)*8);n.style.setProperty('--mx',x*100+'%');n.style.setProperty('--my',y*100+'%')});
-    c.addEventListener('mouseleave',()=>{rx(0);ry(0)})});
   U.reveals();
 }
 }

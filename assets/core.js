@@ -61,7 +61,7 @@ function go(id){const el=typeof id==='string'?document.getElementById(id):id;if(
   if(lenis){if(lenis.reset)lenis.reset();lenis.scrollTo(y,{force:true})}else{scrollTo(0,y);setTimeout(()=>{if(Math.abs(scrollY-y)>4)scrollTo(0,y)},160)}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
   const p=e.target.closest('[data-pick]');if(p){e.preventDefault();pick(p.dataset.pick);return}
-  const t=e.target.closest('[data-lb]');if(t){e.preventDefault();const all=$$(`[data-lb="${t.dataset.lb}"]`).filter(x=>!x.hidden&&x.offsetParent!==null);lbOpen(all,all.indexOf(t))}});
+  const t=e.target.closest('[data-lb]');if(t){e.preventDefault();const seen=new Set(),all=$$(`[data-lb="${t.dataset.lb}"]`).filter(x=>!x.hidden&&x.offsetParent!==null&&!seen.has(x.dataset.n)&&seen.add(x.dataset.n));lbOpen(all,all.findIndex(x=>x.dataset.n===t.dataset.n))}});
 try{history.scrollRestoration='manual'}catch(e){}
 
 /* ================= OBJEVOVÁNÍ PŘI SCROLLU ================= */

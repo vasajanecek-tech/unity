@@ -48,6 +48,15 @@ Martinova připomínka: úvod „nemíří“ a neříká, proč jít zrovna do 
 - **B – Dvě křídla** (`b/`): velký nápis „V Unity si nevybíráš termín. Vybíráš si člověka.“ s fotkami uvnitř, dvě křídla Barber | Tattoo, skládané karty s důvody, lidi jako rozbalovací řádky (práce + ceny + objednání u každého), galerie ve sloupcích.
 - **C – Mozaika** (`c/`): úvod z dlaždic (nadpisy, stav, adresa, fotky), manifest, který se rozsvěcuje při čtení, důvody jako dlaždice, Barber a Tattoo každý se svými lidmi a prací, ceník, kontakt.
 
+### Verze A, 2. úprava (16. 12. 2026 pozdě večer) – Václavův výběr
+Václav vybral A. B a C zůstávají jen pro srovnání. Co se v A změnilo podle jeho připomínek:
+- sekce „Proč Unity“ pryč, místo ní jen pruh s čísly pod úvodem (5 barberů, 2 tatéři, 1 adresa, střih od 480 Kč)
+- plochá černá pryč: přes celý web jemný kouř (v kapitole Tattoo zčervená), světlo a trny v sekcích, ceník na světlém listu
+- tým = výběr člověka: jména vlevo, vpravo karta s portrétem, jeho prací, cenou od a tlačítkem; na telefonu řada fotek + tah kartou
+- ceník jako světlá cedule s velkými cenami, tmavá karta s objednáním
+- galerie = stěna fotek, která jede sama (sloupce proti sobě), filtr Barber/Tattoo, tlačítko Zamíchat
+- konec (kontakt) beze změny
+
 Společné věci (data týmu, ceny, fotky, logo, nadpisy v trnitém rámu, ceník, zvětšení fotek, spodní lišta) jsou v `assets/core.js` a `assets/core.css`. Změna ceny nebo člověka se dělá jen tam.
 
 Texty jsou složené jen z ověřených údajů (počet lidí, adresa, ceny, Adinovo 1. místo, Luuna tetuje od 2018, Reservio u Martina). Unity by je měla potvrdit a doplnit vlastní příběh (jak dlouho fungují, čím jsou jiní).
