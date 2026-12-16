@@ -57,6 +57,14 @@ Václav vybral A. B a C zůstávají jen pro srovnání. Co se v A změnilo podl
 - galerie = stěna fotek, která jede sama (sloupce proti sobě), filtr Barber/Tattoo, tlačítko Zamíchat
 - konec (kontakt) beze změny
 
+### Verze A, 3. úprava (16. 12. 2026, 20:30) – zjednodušení
+Václavovi vadily letící fotky kolem nadpisů a samostatný světlý ceník, web působil chaoticky. Teď má A jeden styl:
+- pořadí: úvod → BARBER (nadpis v trnitém rámu, pod ním vějíř pěti fotek, pak karty) → TATTOO (totéž) → práce → kontakt
+- ceník a přehled lidí jsou jedna věc: každý má kartu s fotkou, třemi ukázkami práce, svými cenami a tlačítkem na objednání; nic se nepřepíná
+- pryč: připnuté kapitoly s letícími fotkami, výběr člověka se střídáním, světlý list s ceníkem
+- zůstává: kouřové pozadí, stěna fotek, kontakt
+- animace: všude stejný nájezd zdola
+
 Společné věci (data týmu, ceny, fotky, logo, nadpisy v trnitém rámu, ceník, zvětšení fotek, spodní lišta) jsou v `assets/core.js` a `assets/core.css`. Změna ceny nebo člověka se dělá jen tam.
 
 Texty jsou složené jen z ověřených údajů (počet lidí, adresa, ceny, Adinovo 1. místo, Luuna tetuje od 2018, Reservio u Martina). Unity by je měla potvrdit a doplnit vlastní příběh (jak dlouho fungují, čím jsou jiní).
