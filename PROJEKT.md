@@ -65,6 +65,16 @@ Václavovi vadily letící fotky kolem nadpisů a samostatný světlý ceník, w
 - zůstává: kouřové pozadí, stěna fotek, kontakt
 - animace: všude stejný nájezd zdola
 
+### Verze D – Plakát (16. 12. 2026, 21:00) – úplně jiné pojetí
+Václavovi vadilo, že předchozí verze působí lacině / jako šablona, fotky jsou malé a neostré a sekce na sebe nenavazují. Jako vzor poslal visionbarber.cz (líbí se mu propracovanost, ne web jako celek). Verze D je ve složce `d/`:
+- písmo: úzké vysoké plakátové (Big Shoulders Display), hranatější tlačítka, tenké linky místo bublin
+- jedno pozadí pod celým webem: černobílé fotky (vchod, pás střihů, pás tetování do červena), které se prolínají podle toho, kde zrovna jsi
+- úvod: nápis „V Unity si nevybíráš termín. Vybíráš si člověka.“ s fotkami uvnitř, pod ním pruh s čísly a navigací
+- lidi = rozevírací pásy: zavřený pás je fotka a jméno, otevřený ukáže ceny, tři ukázky práce a objednání (na počítači stačí najet myší, na telefonu ťuknout)
+- sekce jsou číslované 01–04 se stejnou hlavičkou; na velkých obrazovkách je po straně linka, která ukazuje, kde jsi
+- fotky: ostřejší dvojnásobné verze ve složce `assets/hd/` (jen zvětšení a doostření, nové detaily z nich nevzniknou). Zkoušel jsem i chytřejší zvětšení, rozdíl byl malý a trvalo by to 2 hodiny.
+- až Unity dodá vlastní fotky: vyměnit portréty v `assets/img/p3_*.jpg` (ideálně na výšku, aspoň 1000 px) a pozadí `bg_*.jpg`
+
 Společné věci (data týmu, ceny, fotky, logo, nadpisy v trnitém rámu, ceník, zvětšení fotek, spodní lišta) jsou v `assets/core.js` a `assets/core.css`. Změna ceny nebo člověka se dělá jen tam.
 
 Texty jsou složené jen z ověřených údajů (počet lidí, adresa, ceny, Adinovo 1. místo, Luuna tetuje od 2018, Reservio u Martina). Unity by je měla potvrdit a doplnit vlastní příběh (jak dlouho fungují, čím jsou jiní).
