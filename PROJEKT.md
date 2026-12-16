@@ -16,6 +16,31 @@ Demo webu pro Unity (Štrossova 123, Pardubice). Zatím neoficiální návrh.
 - Ceny: Martin Zey z Reservia, Mtheew z IG (550 / 850 / 420), ostatní „na dotaz“
 - Fotky v `assets/img/` jsou náhledy z Instagramu (360–544 px), do ostrého webu vyměnit za originály
 
+## Stav 16. 12. 2026 (kontrola, opravy, animace, telefon)
+Prošla se hlavní verze (tmavá, `index.html`). Verze 2 ve složce `v2/` zůstala beze změny.
+
+Opraveno:
+- tlačítko „Přeskočit“ v úvodu bylo schované pod hlavičkou a nešlo na něj kliknout
+- „Ceny a objednání“ u zvětšené fotky sjelo o pár set px vedle ceníku (když měl vybraný člověk jiný počet řádků ceníku)
+- po zavření zvětšené fotky ještě 0,3 s nešlo kliknout na stránku
+- na telefonu tlačítka po ťuknutí „zůstávala svítit“ (hover) – hover je teď jen pro myš
+- na telefonu a tabletu chybělo menu (Tým, Ceník, Práce, Kontakt) – je tam spodní lišta
+- trnitý rám nadpisu BARBER / TATTOO se na telefonu a tabletu ořezával o okraj – teď se vždy vejde celý
+- Tattoo: dvě malé karty tatérů v rohu → dvě široké karty přes celou šířku
+- telefon: tým jako seznam (fotka vlevo), žádná osamocená karta
+- karta „Chceš termín?“ byla napůl prázdná → rychlý výběr člověka (fotky)
+- chyběla ikona stránky (favicon) a barva lišty prohlížeče
+
+Nové:
+- opona s logem při přechodu úvod → Barber/Tattoo a mezi nimi
+- vějíř fotek v úvodu jde protáčet (klik na boční kartu, na telefonu tah prstem)
+- zvětšená fotka: počítadlo, tah prstem do stran / dolů, tlačítko Zpět v telefonu ji zavře
+- tlačítko Zpět v telefonu vrací ze světa na úvodní výběr
+- běžící pás mezi galerií a Instagramem, nadpisy vyjíždějí zpod linky, ceny naskakují od nuly, linka postupu nahoře, zvýrazněná sekce v menu
+- počítač: tlačítka se lehce táhnou za myší, kolečko „+“ nad fotkami v galerii
+
+Testy (Playwright, počítač 1440 px i telefon 390 px): všechna tlačítka a odkazy, filtry, galerie, rezervace, přepínání, Zpět/Vpřed – bez chyb v konzoli.
+
 ## Chybí
 - čistá ostrá fotka vchodu od Václava (teď upravený náhled z IG)
 - ověřit adresu Luuny (v biu má Na Staré poště 2880)

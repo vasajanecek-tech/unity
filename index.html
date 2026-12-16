@@ -2,7 +2,11 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:title" content="UNITY – Barber &amp; Tattoo Pardubice">
+<meta property="og:description" content="Barbershop a tetovací studio v Pardubicích. Tým, ceník, ukázky práce a rezervace.">
 <title>UNITY – Barber & Tattoo Pardubice</title>
 <meta name="claude:search" content="Demo webu pro barbershop a tetovací studio UNITY v Pardubicích. Na úvodní obrazovce je logo Unity před fotkou vchodu a dvě karty s fotkami práce, Barber a Tattoo. Uvnitř je tým, ceník s rezervací, ukázky práce a kontakt. Tmavý, klidný web s velkým bezpatkovým písmem a červenými tlačítky.">
 <meta name="robots" content="noindex">
@@ -17,10 +21,10 @@ h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1;margin:0;text-transf
 .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 8px 0 26px;border-radius:999px;background:var(--red);color:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .3s,color .3s}
 .btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#070707;font-style:normal;font-size:16px;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
-.btn:hover{background:var(--ink);color:#070707}.btn:hover i{transform:rotate(-45deg);background:var(--red);color:#fff}
+@media(hover:hover){.btn:hover{background:var(--ink);color:#070707}.btn:hover i{transform:rotate(-45deg);background:var(--red);color:#fff}}
 .btn.line{background:rgba(237,233,227,.06);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(237,233,227,.3)}
 .btn.line i{background:var(--ink)}
-.btn.line:hover{background:var(--ink);color:#070707}
+@media(hover:hover){.btn.line:hover{background:var(--ink);color:#070707}}
 .btn.sm{min-height:46px;padding:0 6px 0 18px;font-size:14px}.btn.sm i{width:34px;height:34px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .note{font-size:13px;color:var(--mute)}
@@ -84,7 +88,7 @@ nav .barn{pointer-events:auto;display:flex;align-items:center;gap:clamp(8px,2vw,
 @media(max-width:560px){.logo svg{height:40px;width:61px}}
 nav .links{display:flex;gap:4px}
 nav .links button{background:none;border:0;color:#cfcac3;font:500 15px Manrope,sans-serif;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;transition:background .25s,color .25s}
-nav .links button:hover{background:rgba(237,233,227,.1);color:#fff}
+@media(hover:hover){nav .links button:hover{background:rgba(237,233,227,.1);color:#fff}}
 .sw{display:flex;background:rgba(0,0,0,.35);border-radius:999px;padding:4px;position:relative}
 .sw button{position:relative;z-index:1;min-height:38px;padding:0 16px;border:0;background:none;color:#cfcac3;font:700 14px Manrope,sans-serif;cursor:pointer;border-radius:999px;transition:color .3s}
 .sw button[aria-pressed=true]{color:#070707}
@@ -202,7 +206,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 .chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:5px 16px 5px 5px;border-radius:14px;border:1px solid rgba(237,233,227,.16);background:rgba(237,233,227,.04);color:var(--ink);font:800 12px/1 var(--h);text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .chip img{width:38px;height:38px;border-radius:10px;object-fit:cover;display:block;filter:grayscale(1);transition:filter .25s}
 .chip.txt{padding:5px 18px}
-.chip:hover{border-color:rgba(237,233,227,.5)}
+@media(hover:hover){.chip:hover{border-color:rgba(237,233,227,.5)}}
 .chip[aria-pressed=true]{background:var(--ink);color:#070707;border-color:var(--ink)}
 .chip[aria-pressed=true] img{filter:none}
 /* ceník jako cedule: řádky s cenou + karta s objednáním */
@@ -222,7 +226,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 .bk .who a{color:#55514c;font-size:14px;font-weight:700;text-underline-offset:3px}
 .bk p{margin:0;color:#3b3833;font-size:16px;line-height:1.5}
 .bk .btn{width:100%;justify-content:space-between}
-.bk .btn:hover{background:#070707}
+@media(hover:hover){.bk .btn:hover{background:#070707}}
 @media(max-width:820px){.menu{grid-template-columns:1fr}.bk{position:static}}
 @media(max-width:560px){.chip{min-height:42px;padding:4px 12px 4px 4px;gap:8px;font-size:11px}.chip img{width:32px;height:32px;border-radius:8px}.chip.txt{padding:4px 14px}}
 </style>
@@ -253,7 +257,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 .lbf{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap}
 .lbf b{font:800 15px/1.1 var(--h);text-transform:uppercase}.lbf a{color:#b9b4ad;font-size:14px;font-weight:700;margin-left:8px}
 .lbn{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid rgba(237,233,227,.3);background:rgba(20,20,20,.7);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
-.lbn:hover{background:var(--ink);color:#070707}
+@media(hover:hover){.lbn:hover{background:var(--ink);color:#070707}}
 #lbX{top:16px;right:16px}#lbP{left:16px;top:50%;margin-top:-25px}#lbN{right:16px;top:50%;margin-top:-25px}
 @media(max-width:700px){#lbP,#lbN{top:auto;bottom:16px;margin:0}#lbP{left:16px}#lbN{right:16px}.lbc img{height:min(60vh,640px)}}
 </style>
@@ -290,6 +294,8 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 @keyframes pgs{to{transform:translateY(-50%)}}
 @media(max-width:820px){#insta .igw{grid-template-columns:1fr}}
 </style>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mq"></div></div>
+
 <section id="insta" class="sec pad"><svg class="bgt d" viewBox="0 0 956 620" aria-hidden="true"><use href="#thf"/></svg><div class="wrap igw">
   <div class="igt"><span class="num">04 — Instagram</span><h2>Sleduj Unity</h2><p>Nová práce jde nejdřív na Instagram. Mrkni, co lidi z Unity dělali naposled.</p>
     <a class="btn" href="https://www.instagram.com/unity.culture/" target="_blank" rel="noopener">Otevřít Instagram<i>→</i></a>
@@ -313,7 +319,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 .bx.addr p{margin:10px 0 0;max-width:32ch;color:rgba(255,255,255,.88)}
 .bx.addr .arr{position:absolute;right:clamp(16px,2.2vw,28px);top:clamp(16px,2.2vw,28px);width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .bx.addr .navb{margin-top:18px}
-.info a{color:inherit;text-decoration:none}.info a span{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;color:#b9b4ad;text-decoration:underline;text-underline-offset:3px}.info a:hover span{color:var(--ink)}
+.info a{color:inherit;text-decoration:none}.info a span{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;color:#b9b4ad;text-decoration:underline;text-underline-offset:3px}@media(hover:hover){.info a:hover span{color:var(--ink)}}
 .bx.hrs{grid-row:1/3}
 .stat{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .stat b{font:800 clamp(18px,1.9vw,26px)/1.1 var(--h);text-transform:uppercase;letter-spacing:-.02em}.stat small{display:block;color:#b9b4ad;font-size:14px}
@@ -321,7 +327,7 @@ body::after{content:'';position:fixed;inset:0;z-index:55;pointer-events:none;opa
 .hr.now{background:var(--ink);color:#070707;font-weight:700}
 .igl a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 6px 0 16px;margin-bottom:6px;border-radius:999px;background:rgba(237,233,227,.06);text-decoration:none;font-weight:700;font-size:14px;transition:background .25s,color .25s}
 .igl a i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(237,233,227,.12);font-style:normal;transition:transform .4s,background .25s,color .25s}
-.igl a:hover{background:var(--ink);color:#070707}.igl a:hover i{transform:rotate(-45deg);background:var(--red);color:#fff}
+@media(hover:hover){.igl a:hover{background:var(--ink);color:#070707}.igl a:hover i{transform:rotate(-45deg);background:var(--red);color:#fff}}
 .bx.cta{grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .bx.cta b{font:800 clamp(20px,2.2vw,30px)/1.05 var(--h);text-transform:uppercase;letter-spacing:-.03em}
 .mega{margin:clamp(50px,8vw,110px) auto 0;width:min(80%,760px);opacity:.92}
@@ -335,16 +341,110 @@ footer{margin-top:30px;display:flex;justify-content:space-between;gap:20px;flex-
     <a class="bx addr" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C5%A0trossova+123%2C+Pardubice" target="_blank" rel="noopener"><h3>Adresa</h3>
       <div><p class="big">Štrossova 123</p><p>Pardubice. Hledej tenhle vchod s logem Unity.</p><span class="btn navb">Navigovat<i>→</i></span></div></a>
     <div class="bx hrs"><h3>Otevírací doba</h3><div class="stat" id="stat"><i class="dot"></i><div><b id="statT"></b><small id="statS"></small></div></div><div id="hrs"></div><p class="note" style="margin:14px 0 0">Časy Martina Zeyho z Reservia, zbytek doplníme.</p></div>
-    <div class="bx cta"><b>Chceš termín?</b><p style="margin:0;color:#b9b4ad">Vyber si, ke komu chceš. Uvidíš jeho ceny a jak se objednat.</p><button class="btn" data-go="sluzby" style="align-self:flex-start">Rezervovat<i>→</i></button></div>
+    <div class="bx cta"><div><b>Chceš termín?</b><p style="margin:12px 0 0;color:#b9b4ad">Ťukni na toho, ke komu chceš. Uvidíš jeho ceny a jak se objednat.</p></div><div class="avs" id="ctaP"></div><button class="btn" data-go="sluzby" style="align-self:flex-start">Rezervovat<i>→</i></button></div>
   </div>
   <svg class="lg mega" id="mega" viewBox="0 0 956 620" aria-hidden="true"><use href="#lgp"/></svg>
   <footer><span>UNITY Barber & Tattoo, Pardubice</span><span>Demo — návrh webu, zatím neoficiální. Fotky z Instagramu Unity a jejich lidí.</span></footer>
 </div></section>
 </main>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Zvětšená fotka">
-  <button class="lbn" id="lbX" aria-label="Zavřít">✕</button><button class="lbn" id="lbP" aria-label="Předchozí">←</button><button class="lbn" id="lbN" aria-label="Další">→</button>
+  <span id="lbC" aria-hidden="true"></span><button class="lbn" id="lbX" aria-label="Zavřít">✕</button><button class="lbn" id="lbP" aria-label="Předchozí">←</button><button class="lbn" id="lbN" aria-label="Další">→</button>
   <div class="lbc"><img id="lbImg" alt="Ukázka práce"><div class="lbf"><span id="lbT"></span><button class="btn" id="lbB"></button></div></div>
 </div>
+
+<!-- ============ DOPLŇKY 16. 12. 2026: opravy, animace, verze na telefon ============ -->
+<style>
+/* tlačítko Přeskočit bylo schované pod hlavičkou a nešlo na něj kliknout */
+#skip{z-index:5}
+/* odezva na ťuknutí */
+.btn,.chip,.door,.gt,.lbn,.igl a,.av,.fc,.dk button{-webkit-tap-highlight-color:transparent}
+.btn{transition:background .3s,color .3s,scale .2s,translate .35s cubic-bezier(.2,.7,.2,1)}
+.btn:active{scale:.96}
+.chip{transition:background .25s,color .25s,border-color .25s,scale .2s}.chip:active{scale:.95}
+.door{transition:border-color .4s,scale .3s}.door:active{scale:.985}
+.gt{transition:scale .25s}.gt:active{scale:.97}
+.igl a:active,.lbn:active{scale:.96}
+.sfoot a{min-height:44px}
+.sw button{min-height:40px}
+nav .links button.act{background:rgba(237,233,227,.1);color:#fff}
+/* tenká linka nahoře: jak daleko na stránce jsi */
+#prog{position:fixed;left:0;right:0;top:0;height:2px;z-index:70;background:var(--red);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+/* opona při přechodu úvod -> Barber/Tattoo a mezi nimi */
+#cur{position:fixed;inset:-2px 0;z-index:150;background:#0c0c0d;display:grid;place-items:center;visibility:hidden;pointer-events:none;will-change:transform;box-shadow:0 0 80px rgba(0,0,0,.7)}
+#cur svg{width:min(52vw,320px);aspect-ratio:956/620;color:#fff}
+/* nadpisy sekcí vyjíždějí zpod linky */
+.ln{display:block;overflow:clip;padding:.24em 0 .1em;margin:-.24em 0 -.1em}.ln>span{display:block;will-change:transform}
+/* vějíř: karty jdou protáčet */
+.fan{touch-action:pan-y}
+.fc{-webkit-user-select:none;user-select:none}
+.fc:focus-visible{outline-offset:-3px}
+/* běžící pás mezi galerií a Instagramem */
+.mq{position:relative;z-index:1;background:var(--bg);overflow:clip;padding:clamp(16px,2.6vw,34px) 0;border-block:1px solid rgba(237,233,227,.08)}
+.mqt{display:flex;align-items:center;width:max-content;white-space:nowrap;will-change:transform}
+.mqt span{font:800 clamp(30px,5.6vw,78px)/1 var(--h);text-transform:uppercase;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(237,233,227,.4);margin-right:clamp(18px,2.6vw,40px)}
+.mqt span:nth-of-type(2n){color:var(--ink);-webkit-text-stroke:0}
+.mqt svg{flex:none;height:clamp(30px,5vw,68px);aspect-ratio:956/620;color:var(--ink);opacity:.5;margin-right:clamp(18px,2.6vw,40px)}
+/* tým: dva lidi (Tattoo) = dvě široké karty místo dvou malých v rohu */
+.cards.few{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.few .pc-in{display:grid;grid-template-columns:minmax(0,clamp(140px,19vw,240px)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(12px,1.6vw,24px);row-gap:6px;padding:10px 16px 10px 10px;align-content:start}
+.cards.few .win{grid-column:1;grid-row:1/-1;align-self:start}
+.cards.few .pc h3{grid-column:2;font-size:clamp(20px,2.2vw,30px);padding:14px 0 0}
+.cards.few .pc .tg,.cards.few .pc .tx{grid-column:2;padding:0}
+.cards.few .pc .tg{font-size:15px}
+.cards.few .pc .ft{grid-column:2;align-self:end;padding:10px 0 4px}
+.cards.few .pc .ig{padding:0}
+@media(max-width:900px){.cards.few{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* telefon: tým jako přehledný seznam (fotka vlevo), žádná osamocená karta */
+@media(max-width:560px){
+ .cards,.cards.few{grid-template-columns:1fr;gap:10px}
+ .pc-in,.cards.few .pc-in{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:3px;padding:8px 12px 8px 8px;border-radius:22px;align-content:start}
+ .pc .win,.cards.few .win{grid-column:1;grid-row:1/-1;aspect-ratio:auto;height:100%;min-height:122px;border-radius:15px;align-self:stretch}
+ .pc h3,.cards.few .pc h3{grid-column:2;font-size:17px;padding:8px 0 0}
+ .pc .tg,.cards.few .pc .tg{grid-column:2;padding:0;font-size:13px}
+ .pc .ft,.cards.few .pc .ft{grid-column:2;gap:0;align-self:end;padding:0}
+ .pc .ig{padding:0;min-height:36px;font-size:13px}
+ .pc .btn.sm{min-height:42px}
+}
+/* karta „Chceš termín?“: rychlý výběr člověka */
+.avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:340px}
+.av{display:grid;justify-items:center;gap:7px;padding:0;border:0;background:none;color:#b9b4ad;font:700 11px/1 Manrope,sans-serif;cursor:pointer;transition:color .25s,translate .3s cubic-bezier(.2,.7,.2,1),scale .2s}
+.av span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av img{width:100%;max-width:60px;height:auto;aspect-ratio:1;border-radius:26%;object-fit:cover;display:block;filter:grayscale(1);box-shadow:0 0 0 1px rgba(237,233,227,.18);transition:filter .3s,box-shadow .3s}
+@media(hover:hover){.av:hover{color:var(--ink);translate:0 -4px}.av:hover img{filter:none;box-shadow:0 0 0 2px var(--ink)}}
+.av:active{scale:.93}
+/* velké logo dole lehce dýchá */
+#mega{animation:flt 7s ease-in-out infinite}@keyframes flt{50%{translate:0 -10px}}
+/* zvětšená fotka: počítadlo, prsty */
+#lb{touch-action:none;overscroll-behavior:contain}
+/* při zavírání (0,3 s mizení) už fotka neblokuje klikání na stránku pod sebou */
+#lb:not(.on){pointer-events:none}
+#lbC{position:absolute;left:20px;top:30px;font:800 13px/1 var(--h);letter-spacing:.04em;color:#b9b4ad}
+#lbImg{will-change:transform;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+/* kurzor nad fotkami v galerii (jen počítač) */
+#cb{position:fixed;left:0;top:0;z-index:120;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--ink);color:#070707;display:grid;place-items:center;font:500 26px/1 Manrope,sans-serif;pointer-events:none;scale:0;transition:scale .3s cubic-bezier(.2,.7,.2,1)}
+#cb.on{scale:1}
+body.cb .gt{cursor:none}
+/* telefon a tablet: spodní lišta jako v aplikaci */
+#dock{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:none;justify-content:center;padding:0 10px;pointer-events:none;transform:translateY(calc(100% + 40px));transition:transform .6s cubic-bezier(.7,0,.2,1)}
+#dock.on{transform:none}
+.dk{pointer-events:auto;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,400px);padding:6px;border-radius:26px;background:rgba(20,20,22,.74);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(237,233,227,.16);box-shadow:0 10px 40px rgba(0,0,0,.55)}
+.dk button{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:4px;min-height:54px;padding:6px 2px;border:0;background:none;color:#b9b4ad;font:700 11px/1 Manrope,sans-serif;border-radius:20px;cursor:pointer;transition:color .3s,scale .2s}
+.dk button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+.dk button:active{scale:.9}
+.dk button.act{color:#070707}.dk button.act svg{translate:0 -1px}
+.dki{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:20px;background:var(--ink);opacity:0;transition:transform .5s cubic-bezier(.7,0,.2,1),width .5s,opacity .3s}
+@media(max-width:900px){#dock{display:flex}#kontakt{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:900px) and (max-height:480px){#dock{display:none}#kontakt{padding-bottom:30px}}
+</style>
+<i id="prog" aria-hidden="true"></i>
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 956 620"><use href="#lgp"/></svg></div>
+<div id="cb" aria-hidden="true">+</div>
+<div id="dock"><div class="dk" role="navigation" aria-label="Rychlé menu"><span class="dki" id="dki"></span>
+  <button data-go="tym"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17.2" cy="9" r="2.4"/><path d="M16.6 14.2c2.4.2 3.9 1.6 4.4 4.3"/></svg>Tým</button>
+  <button data-go="sluzby"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.4V5A1.5 1.5 0 0 1 5 3.5h7.4L21 12l-8.6 8.6z"/><circle cx="8" cy="8" r="1.3"/></svg>Ceník</button>
+  <button data-go="galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>Práce</button>
+  <button data-go="kontakt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kontakt</button>
+</div></div>
 
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
@@ -468,8 +568,8 @@ function render(w){
     <g mask="url(#tk)">${tt.L.map(p=>`<path class="ch" d="${p}"/>`).join('')}</g><path class="th tv" d="${tt.V}"/></svg>`;
   $('#hP').textContent=d.p;
   const fan=$('#hPh');fan.classList.remove('in','rdy');
-  fan.innerHTML=d.hero.map((h,n)=>`<figure class="fc${n>2?' r':''}" style="--i:${n-2};--a:${Math.abs(n-2)};--n:${n}"><img src="${IMG(h[0])}" alt="Ukázka práce"><figcaption>@${h[1]}</figcaption></figure>`).join('');
-  $$('.fc').forEach(f=>f.addEventListener('click',()=>go('galerie')));
+  fan.innerHTML=d.hero.map((h,n)=>`<figure class="fc${n>2?' r':''}" tabindex="0" role="button" aria-label="Ukázka práce @${h[1]}" style="--i:${n-2};--a:${Math.abs(n-2)};--n:${n}"><img src="${IMG(h[0])}" alt="Ukázka práce"><figcaption>@${h[1]}</figcaption></figure>`).join('');
+  fo=0;fanSet();
   $('#hInfo').innerHTML=[['Adresa',`<a href="${NAV}" target="_blank" rel="noopener">Štrossova 123, Pardubice <span>Navigovat →</span></a>`],['Dnes',STAT.t],...d.info].map(x=>`<li><small>${x[0]}</small><b>${x[1]}</b></li>`).join('');
   $('#galH').textContent=d.gal;$('#galN').textContent=d.galN;
   const hs=[...new Set(d.work.map(x=>x[1]).filter(Boolean))],gw=$('#gw');
@@ -487,6 +587,8 @@ function render(w){
     <div class="ft"><a class="ig" href="https://www.instagram.com/${m.ig}/" target="_blank" rel="noopener">@${m.ig}</a><button class="btn sm" data-pick="${m.id}">Objednat<i>→</i></button></div></div></article>`).join('');
   $('#pick').innerHTML=ppl.map(m=>`<button class="chip" data-id="${m.id}" aria-pressed="false"><img src="${IMG(m.photo)}" alt="">${m.name.split(' ')[0]}</button>`).join('');
   $('#sNote').textContent=d.note;
+  $('#ctaP').innerHTML=ppl.map(m=>`<button class="av" data-pick="${m.id}" aria-label="${m.name}: ceny a objednání"><img src="${IMG(m.photo)}" alt="" loading="lazy"><span>${m.name.split(' ')[0]}</span></button>`).join('');
+  {const ws=w==='barber'?['Střihy','Fade','Vousy','Melíry']:['Vlastní návrhy','Konzultace','Tetování'],one=ws.map(x=>`<span>${x}</span><svg viewBox="0 0 956 620"><use href="#lgp"/></svg>`).join(''),half=one.repeat(w==='barber'?3:4);$('#mq').innerHTML=half+half}
   $('#igs').innerHTML=['unity.culture',...ppl.map(m=>m.ig)].map(x=>`<a href="https://www.instagram.com/${x}/" target="_blank" rel="noopener">@${x}<i>→</i></a>`).join('');
   let ph=d.work.map(x=>x[0]);while(ph.length<12)ph=ph.concat(ph);ph=ph.slice(0,ph.length-ph.length%3);
   $('#pg').innerHTML=[...ph,...ph].map(n=>`<img src="${IMG(n)}" alt="" loading="lazy">`).join('');
@@ -514,40 +616,121 @@ function gShow(){const all=$$('#gw .gt'),m=$('#gmore');all.forEach((t,i)=>t.hidd
   const more=all.length-GL;m.hidden=!(gF==='all'&&!gAll&&more>0);m.innerHTML=`Ukázat dalších ${more} fotek<i>↓</i>`}
 $('#gmore').addEventListener('click',()=>{gAll=true;gShow();const nw=$$('#gw .gt').slice(GL);if(G)gsap.fromTo(nw,{autoAlpha:0,y:24,scale:.95},{autoAlpha:1,y:0,scale:1,stagger:.03,duration:.5,ease:'power3.out',overwrite:true});if(window.ScrollTrigger)ScrollTrigger.refresh()});
 const lb=$('#lb');let lbL=[],lbI=0;
-function lbShow(i){lbL=$$('#gw .gt').filter(t=>!t.hidden);lbI=(i+lbL.length)%lbL.length;const t=lbL[lbI],h=t.dataset.h,m=team.find(x=>x.ig===h),im=$('#lbImg');
-  im.src=t.querySelector('img').src;if(G)gsap.fromTo(im,{autoAlpha:0,scale:.96},{autoAlpha:1,scale:1,duration:.35,ease:'power2.out',overwrite:true});
+let lbFrom=null;
+function lbShow(i,dir){const was=lb.classList.contains('on');lbL=$$('#gw .gt').filter(t=>!t.hidden);if(!lbL.length)return;lbI=(i+lbL.length)%lbL.length;const t=lbL[lbI],h=t.dataset.h,m=team.find(x=>x.ig===h),im=$('#lbImg');
+  im.src=t.querySelector('img').src;lb.style.backgroundColor='';
+  if(window.gsap){if(G)gsap.fromTo(im,{autoAlpha:0,scale:dir?1:.96,x:dir?dir*80:0,y:0,rotation:0},{autoAlpha:1,scale:1,x:0,duration:.4,ease:'power3.out',overwrite:true});else gsap.set(im,{autoAlpha:1,x:0,y:0,scale:1,rotation:0})}
+  $('#lbC').textContent=String(lbI+1).padStart(2,'0')+' / '+String(lbL.length).padStart(2,'0');
   $('#lbT').innerHTML=m?`<b>${m.name}</b><a href="https://www.instagram.com/${h}/" target="_blank" rel="noopener">@${h}</a>`:'<b>Unity</b>';
   $('#lbB').innerHTML=(m?'Ceny a objednání':'Vybrat si z týmu')+'<i>→</i>';$('#lbB').onclick=()=>{lbHide();if(m){select(m.id);go('sluzby')}else go('tym')};
-  lb.classList.add('on');if(lenis)lenis.stop()}
-function lbHide(){lb.classList.remove('on');if(lenis)lenis.start()}
+  [-1,1].forEach(d=>{const n=lbL[(lbI+d+lbL.length)%lbL.length];if(n){const p=new Image();p.src=n.querySelector('img').src}});
+  lb.classList.add('on');if(lenis)lenis.stop();
+  if(!was){lbFrom=t;try{history.pushState({lb:1},'')}catch(e){}setTimeout(()=>{try{$('#lbX').focus({preventScroll:true})}catch(e){}},60)}}
+/* pop === true: zavření přišlo z tlačítka Zpět v prohlížeči / gesta zpět na telefonu */
+function lbHide(pop){if(!lb.classList.contains('on'))return;lb.classList.remove('on');lb.style.backgroundColor='';if(lenis)lenis.start();
+  if(lbFrom){try{lbFrom.focus({preventScroll:true})}catch(e){}lbFrom=null}
+  if(pop!==true){try{if(history.state&&history.state.lb)history.back()}catch(e){}}}
+/* stránka pod fotkou se nehýbe; na telefonu: tah do stran = další fotka, tah dolů = zavřít */
+lb.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+{let sx=0,sy=0,dx=0,dy=0,ax=null,on=false;const im=$('#lbImg'),gs=window.gsap;
+ lb.addEventListener('touchstart',e=>{if(e.touches.length!==1){on=false;return}on=true;ax=null;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=dy=0},{passive:true});
+ lb.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();if(!on||!gs)return;dx=e.touches[0].clientX-sx;dy=e.touches[0].clientY-sy;
+   if(!ax&&Math.hypot(dx,dy)>8)ax=Math.abs(dx)>Math.abs(dy)?'x':'y';
+   if(ax==='x')gs.set(im,{x:dx,rotation:dx*.015});
+   else if(ax==='y'&&dy>0){const k=Math.min(dy,320);gs.set(im,{y:dy,scale:1-k/1600});lb.style.backgroundColor=`rgba(6,6,6,${(.92-k/640).toFixed(3)})`}},{passive:false});
+ const end=()=>{if(!on||!gs)return;on=false;
+   if(ax==='x'&&Math.abs(dx)>56&&lbL.length>1){const d=dx<0?1:-1;gs.to(im,{x:-d*innerWidth*.7,autoAlpha:0,duration:.18,ease:'power2.in',overwrite:true,onComplete:()=>lbShow(lbI+d,d)})}
+   else if(ax==='y'&&dy>90){lbHide();setTimeout(()=>gs.set(im,{x:0,y:0,scale:1,rotation:0}),320)}
+   else{gs.to(im,{x:0,y:0,rotation:0,scale:1,duration:.35,ease:'power3.out',overwrite:true});lb.style.backgroundColor=''}};
+ lb.addEventListener('touchend',end);lb.addEventListener('touchcancel',end);
+}
 $('#gw').addEventListener('click',e=>{const t=e.target.closest('.gt');if(t)lbShow($$('#gw .gt').filter(x=>!x.hidden).indexOf(t))});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbc'))lbHide()});
 $('#lbX').onclick=lbHide;$('#lbP').onclick=()=>lbShow(lbI-1);$('#lbN').onclick=()=>lbShow(lbI+1);
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lbHide();if(e.key==='ArrowLeft')lbShow(lbI-1);if(e.key==='ArrowRight')lbShow(lbI+1)});
-$('#team').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){select(b.dataset.pick);go('sluzby')}});
-function go(id){const el=document.getElementById(id);if(!el)return;lenis?lenis.scrollTo(el,{offset:id==='sluzby'?-20:-20}):el.scrollIntoView({behavior:'smooth'})}
+[$('#team'),$('#ctaP')].forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){select(b.dataset.pick);go('sluzby')}}));
+function go(id){const el=document.getElementById(id);if(!el)return;
+  if(lenis){const y=Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-20));if(lenis.reset)lenis.reset();lenis.scrollTo(y,{force:true})}
+  else{const y=Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY-20));scrollTo(0,y);setTimeout(()=>{if(world!==null&&Math.abs(scrollY-y)>4)scrollTo(0,y)},160)}}
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-let lastY=0;addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('away',y>lastY&&y>innerHeight*.6);lastY=y},{passive:true});
-addEventListener('resize',movePill);
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('away',y>lastY&&y>innerHeight*.6);lastY=y;spy()},{passive:true});
+addEventListener('resize',()=>{movePill();spy(true)});
+
+/* ---------- vějíř v úvodu: ťuknutí na boční kartu ji otočí doprostřed, prostřední vede do galerie; na telefonu jde protáčet tahem ---------- */
+let fo=0;
+function fanSet(){const c=$$('#hPh .fc'),n=c.length;c.forEach((f,k)=>{const p=((k+fo)%n+n)%n-2;f.style.setProperty('--i',p);f.style.setProperty('--a',Math.abs(p));f.classList.toggle('r',p>0);f.dataset.p=p})}
+{const f=$('#hPh');let sx=null,sy=0,moved=false;
+ f.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c||moved)return;const p=+c.dataset.p;if(p===0||!f.classList.contains('rdy'))go('galerie');else{fo-=p;fanSet()}});
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.fc');if(c){e.preventDefault();c.click()}}});
+ f.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ f.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+   if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.2){moved=true;fo+=dx>0?1:-1;fanSet();setTimeout(()=>{moved=false},400)}},{passive:true});
+}
+
+/* ---------- kde na stránce jsem: linka nahoře, zvýrazněná položka v menu a ve spodní liště ---------- */
+const SP=['tym','sluzby','galerie','kontakt'],prog=$('#prog');let spyA=null;
+function moveDk(){const b=$('#dock button.act'),i=$('#dki');if(!b||!b.offsetWidth){i.style.opacity='0';return}i.style.opacity='1';i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
+function spy(force){if(world===null)return;let a='';for(const id of SP){if(document.getElementById(id).getBoundingClientRect().top<=innerHeight*.45)a=id}
+  if(a!==spyA||force===true){spyA=a;$$('#dock button,nav .links button').forEach(b=>b.classList.toggle('act',b.dataset.go===a));moveDk()}
+  const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max).toFixed(4):0})`}
+
+/* ---------- ceny naskáčou od nuly, tečky se dotáhnou ---------- */
+function countUp(){if(!G)return;
+  $$('#svc .pr[data-v]').forEach(e=>{const o={v:0},v=+e.dataset.v;gsap.to(o,{v,duration:.9,ease:'power2.out',onUpdate:()=>{e.textContent=fmt(Math.round(o.v))}})});
+  gsap.fromTo('#svc .ld',{scaleX:0},{scaleX:1,transformOrigin:'0 50%',duration:.8,stagger:.06,ease:'power2.out',overwrite:true})}
+
+/* ---------- animace navíc (běží uvnitř worldAnims, takže se při přepnutí Barber/Tattoo samy uklidí) ---------- */
+function extraAnims(){
+  $$('.sh h2, .igt h2').forEach(h=>{if(!h.querySelector('.ln'))h.innerHTML=`<span class="ln"><span>${h.innerHTML}</span></span>`;
+    gsap.from(h.querySelector('.ln>span'),{yPercent:120,duration:1.05,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 92%'}})});
+  gsap.to('#hPh',{yPercent:10,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.pc .win img').forEach(im=>gsap.fromTo(im,{scale:1.16},{scale:1,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'top 35%',scrub:true}}));
+  ScrollTrigger.create({trigger:'#svc',start:'top 84%',once:true,onEnter:countUp});
+  const mq=$('#mq');
+  if(mq&&mq.firstChild){const tw=gsap.to(mq,{xPercent:-50,duration:44,ease:'none',repeat:-1});tw.totalTime(44*40);
+    ScrollTrigger.create({trigger:'.mq',start:'top bottom',end:'bottom top',onUpdate:s=>{const v=s.getVelocity(),dir=v<0?-1:1;
+      gsap.killTweensOf(tw);tw.timeScale(dir*(1+Math.min(Math.abs(v)/350,6)));gsap.to(tw,{timeScale:dir,duration:.9,delay:.12,ease:'power2.out'})}})}
+  gsap.from('#igs a',{x:-18,autoAlpha:0,stagger:.05,duration:.5,ease:'power2.out',scrollTrigger:{trigger:'#igs',start:'top 94%'}});
+  gsap.from('#hrs .hr',{x:-16,autoAlpha:0,stagger:.045,duration:.5,ease:'power2.out',scrollTrigger:{trigger:'#hrs',start:'top 92%'}});
+  gsap.from('#ctaP .av',{scale:.6,autoAlpha:0,stagger:.06,duration:.55,ease:'back.out(1.7)',scrollTrigger:{trigger:'#ctaP',start:'top 94%'}});
+}
+
+/* ---------- jen počítač: tlačítka se lehce táhnou za myší, nad fotkou v galerii kolečko se znaménkem plus ---------- */
+if(HOV&&G){
+  let mb=null;
+  document.addEventListener('mousemove',e=>{const b=e.target.closest?e.target.closest('.btn'):null;
+    if(mb&&mb!==b){mb.style.translate='';mb=null}
+    if(b&&!b.closest('.bk,.pc,nav')){const r=b.getBoundingClientRect();b.style.translate=`${(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)}px ${(((e.clientY-r.top)/r.height-.5)*8).toFixed(1)}px`;mb=b}},{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>{if(mb){mb.style.translate='';mb=null}});
+  const cb=$('#cb'),cx=gsap.quickTo(cb,'x',{duration:.35,ease:'power3'}),cy=gsap.quickTo(cb,'y',{duration:.35,ease:'power3'});let first=true;
+  document.body.classList.add('cb');
+  addEventListener('mousemove',e=>{if(first){gsap.set(cb,{x:e.clientX,y:e.clientY});first=false}cx(e.clientX);cy(e.clientY);
+    cb.classList.toggle('on',!!(e.target.closest&&e.target.closest('#gw .gt'))&&!lb.classList.contains('on'))},{passive:true});
+  addEventListener('scroll',()=>cb.classList.remove('on'),{passive:true});
+}
+
 
 /* ---------- animace světa ---------- */
-function worldAnims(){
+function worldAnims(d=0){
   if(!G)return;
   ctx=gsap.context(()=>{
-    gsap.from('#hero .ch',{y:TITLE[world].h*.6,autoAlpha:0,stagger:.05,duration:.9,ease:'expo.out'});
-    gsap.from('.eyebrow, #hP, #hero .acts',{y:20,autoAlpha:0,stagger:.07,duration:.8,ease:'power3.out',delay:.25});
+    gsap.from('#hero .ch',{y:TITLE[world].h*.6,autoAlpha:0,stagger:.05,duration:.9,ease:'expo.out',delay:d});
+    gsap.from('.eyebrow, #hP, #hero .acts',{y:20,autoAlpha:0,stagger:.07,duration:.8,ease:'power3.out',delay:.25+d});
     gsap.to('#hT',{yPercent:40,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-    gsap.from('.info',{y:30,autoAlpha:0,duration:.9,ease:'power3.out',delay:.6});
+    gsap.from('.info',{y:30,autoAlpha:0,duration:.9,ease:'power3.out',delay:.6+d});
     gsap.utils.toArray('.sh').forEach(h=>gsap.from(h.children,{y:30,autoAlpha:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
-    gsap.from('.pc',{y:70,autoAlpha:0,stagger:.08,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'#team',start:'top 85%'}});
+    gsap.set('.pc',{y:60,autoAlpha:0});
+    ScrollTrigger.batch('.pc',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{y:0,autoAlpha:1,stagger:.08,duration:.9,ease:'expo.out',overwrite:true})});
     gsap.utils.toArray('.bgt').forEach(b=>gsap.fromTo(b,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:b.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
     gsap.from('#pick .chip',{y:20,autoAlpha:0,stagger:.05,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#pick',start:'top 88%'}});
     gsap.from('.menu > *',{y:40,autoAlpha:0,stagger:.12,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.menu',start:'top 85%'}});
-    gsap.from('.gt',{y:40,autoAlpha:0,scale:.94,stagger:.04,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#gw',start:'top 85%'}});
+    gsap.set('.gt',{y:40,autoAlpha:0,scale:.94});
+    ScrollTrigger.batch('.gt',{start:'top 94%',once:true,onEnter:b=>gsap.to(b,{y:0,autoAlpha:1,scale:1,stagger:.05,duration:.7,ease:'power3.out',overwrite:true})});
     gsap.fromTo('#phone',{rotateY:-24,rotateX:10,y:70},{rotateY:-8,rotateX:3,y:0,ease:'none',scrollTrigger:{trigger:'#insta',start:'top 90%',end:'center 55%',scrub:true}});
     gsap.from('.igt > *',{y:30,autoAlpha:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#insta',start:'top 80%'}});
     gsap.from('.bx',{y:50,autoAlpha:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.bento',start:'top 85%'}});
     gsap.from('#mega',{y:50,autoAlpha:0,scale:.92,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#mega',start:'top 96%'}});
+    extraAnims();
   });
   if(HOV)$$('.pc').forEach(c=>{const n=c.firstElementChild,rx=gsap.quickTo(n,'rotationX',{duration:.5,ease:'power3'}),ry=gsap.quickTo(n,'rotationY',{duration:.5,ease:'power3'});
     c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ry((x-.5)*10);rx((.5-y)*8);n.style.setProperty('--mx',x*100+'%');n.style.setProperty('--my',y*100+'%')});
@@ -558,32 +741,60 @@ function worldAnims(){
 /* ---------- úvod <-> svět ---------- */
 /* nadpis přesně na šířku stránky + rozložení vějíře */
 let fanT;
-function fitT(){const v=$('#hT svg'),tt=TITLE[world];if(!v||!tt)return;const r=v.getBoundingClientRect(),k=r.width/tt.w;if(!r.height)return;
+function fitT(){const v=$('#hT svg'),tt=TITLE[world];if(!v||!tt)return;v.style.width='';v.style.translate='';
+  let r=v.getBoundingClientRect(),k=r.width/tt.w;if(!r.height)return;
+  /* trnitý rám je širší než nápis (hlavně vpravo): na užších obrazovkách nápis zmenšit a posunout tak, aby se rám vešel celý */
+  const fw=(tt.e[1]-tt.e[0])*k,mx=innerWidth-14;
+  if(fw>mx){k*=mx/fw;v.style.width=(tt.w*k).toFixed(1)+'px';r=v.getBoundingClientRect()}
+  const fl=r.left+tt.e[0]*k,fr=r.left+tt.e[1]*k;
+  if(fl<7||fr>innerWidth-7)v.style.translate=((innerWidth-(fl+fr))/2).toFixed(1)+'px 0';
   $('#hT').style.marginTop=(-tt.e[2]-tt.h)*k*.6+'px';$('#hPh').style.marginTop=tt.h*k*.34+'px'}
 function fanIn(){const f=$('#hPh'),t=$('#hT');clearTimeout(fanT);f.classList.remove('in','rdy');t.classList.remove('in');void f.offsetWidth;f.classList.add('in');t.classList.add('in');fanT=setTimeout(()=>f.classList.add('rdy'),1300)}
 addEventListener('resize',fitT);
-function show(){start.style.visibility='hidden';main.hidden=false;nav.classList.remove('away');nav.classList.add('on');document.body.classList.remove('lock');scrollTo(0,0);if(lenis){lenis.scrollTo(0,{immediate:true});lenis.start()}fitT();fanIn();worldAnims()}
-function enter(w,fromStart){
-  world=w;render(w);setHash(w);try{localStorage.setItem('unityW',w)}catch(e){}
+let fanD,busy=false,pushed=false;
+/* d = o kolik vteřin později se rozjedou úvodní animace (když je stránka ještě schovaná za oponou) */
+function show(d){start.style.visibility='hidden';main.hidden=false;nav.classList.remove('away');nav.classList.add('on');$('#dock').classList.add('on');document.body.classList.remove('lock');scrollTo(0,0);if(lenis){lenis.scrollTo(0,{immediate:true});lenis.start()}
+  fitT();clearTimeout(fanD);if(d&&G)fanD=setTimeout(fanIn,d*1000);else fanIn();worldAnims(d||0);spy(true)}
+/* opona s logem: přejede přes obrazovku, pod ní se vymění obsah, a odjede nahoru */
+function curtain(mid){
+  if(!G){mid();return}
+  const c=$('#cur');busy=true;gsap.killTweensOf([c,'#cur svg']);
+  gsap.timeline({onComplete:()=>{busy=false}})
+    .set(c,{visibility:'visible',yPercent:101}).set('#cur svg',{autoAlpha:0,scale:.82})
+    .to(c,{yPercent:0,duration:.5,ease:'power4.inOut'})
+    .to('#cur svg',{autoAlpha:1,scale:1,duration:.4,ease:'power3.out'},.22)
+    .add(mid,'+=.12')
+    .to('#cur svg',{autoAlpha:0,scale:1.08,duration:.3,ease:'power2.in'},'+=.08')
+    .to(c,{yPercent:-101,duration:.65,ease:'power4.inOut'},'<.05')
+    .set(c,{visibility:'hidden'});
+}
+function enter(w,fromStart,d){
+  world=w;render(w);
+  if(fromStart){try{history.pushState(null,'','#'+w);pushed=true}catch(e){setHash(w)}}else setHash(w);
+  try{localStorage.setItem('unityW',w)}catch(e){}
   U.tint=w==='tattoo'?1:0;
-  if(!G||!fromStart){U.gain=.4;show();fxDraw();return}
-  gsap.timeline().to(start,{autoAlpha:0,scale:1.03,duration:.55,ease:'power2.inOut'}).to(U,{gain:.4,duration:1},0)
-    .add(()=>{show();gsap.set(start,{clearProps:'all'});start.style.visibility='hidden'});
+  if(!G||!fromStart){U.gain=.4;show(d);fxDraw();return}
+  gsap.to(U,{gain:.4,duration:1.2});
+  curtain(()=>show(.5));
 }
 function showStart(first){
   world=null;setHash('');main.hidden=true;
-  nav.classList.remove('on');document.body.classList.add('lock');lenis&&lenis.stop();
+  nav.classList.remove('on');$('#dock').classList.remove('on');$('#prog').style.transform='scaleX(0)';document.body.classList.add('lock');lenis&&lenis.stop();
   $$('.sw button').forEach(b=>b.setAttribute('aria-pressed','false'));movePill();
   start.style.visibility='visible';
   if(G&&!first)gsap.from(start,{autoAlpha:0,duration:.5});
 }
-$$('.door').forEach(h=>h.addEventListener('click',()=>enter(h.dataset.w,true)));
+$$('.door').forEach(h=>h.addEventListener('click',()=>{if(!busy)enter(h.dataset.w,true)}));
 $$('.sw button').forEach(b=>b.addEventListener('click',()=>{
-  if(b.dataset.w===world)return;const w=b.dataset.w;
+  if(b.dataset.w===world||busy)return;const w=b.dataset.w;
   if(!G){enter(w);return}
-  gsap.timeline().to('#world',{autoAlpha:0,duration:.35}).to(U,{tint:w==='tattoo'?1:0,duration:.7},0).add(()=>enter(w)).to('#world',{autoAlpha:1,duration:.35});
+  curtain(()=>enter(w,false,.5));
 }));
-$('#home').addEventListener('click',()=>showStart(false));
+/* zpět na úvod: klik na logo, nebo tlačítko / gesto Zpět na telefonu */
+function goStart(){pushed=false;if(world===null)return;if(!G){showStart(false);return}curtain(()=>showStart(false))}
+$('#home').addEventListener('click',()=>{if(busy)return;if(pushed){try{history.back();return}catch(e){}}goStart()});
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('popstate',()=>{if(lb.classList.contains('on')){lbHide(true);return}if(!location.hash.slice(1)&&world!==null)goStart()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(W[h]&&h!==world)enter(h)});
 
 const tick=()=>{const n=new Date();$('#pTime').textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
