@@ -75,6 +75,13 @@ Václavovi vadilo, že předchozí verze působí lacině / jako šablona, fotky
 - fotky: ostřejší dvojnásobné verze ve složce `assets/hd/` (jen zvětšení a doostření, nové detaily z nich nevzniknou). Zkoušel jsem i chytřejší zvětšení, rozdíl byl malý a trvalo by to 2 hodiny.
 - až Unity dodá vlastní fotky: vyměnit portréty v `assets/img/p3_*.jpg` (ideálně na výšku, aspoň 1000 px) a pozadí `bg_*.jpg`
 
+### Verze D, 2. úprava (16. 12. 2026, 21:40) – otočný volič místo pásů
+Václavovi u rozevíracích pásů vadilo: velké rozmazané fotky, otravné přepínání najetím myši a že se do pásu nevejde ceník i fotky. Pásy jsou pryč, místo nich:
+- otočný volič (kolo): malé kulaté fotky lidí na kruhu, vybraný je u červené značky (na počítači vpravo, na telefonu dole)
+- ovládání: klik na fotku, šipky, tažení myší dokola, na telefonu tah prstem do stran, na klávesnici šipky; nic se nepřepíná samo ani najetím
+- vedle kola je panel s cenami, třemi ukázkami práce a objednáním; má pevnou výšku podle nejdelšího ceníku, takže se obsah vždy vejde a stránka neskáče (kdo má kratší ceník, má větší fotky práce)
+- opraveno: otočený čtverec kola na telefonu roztahoval stránku do šířky (teď je oříznutý)
+
 Společné věci (data týmu, ceny, fotky, logo, nadpisy v trnitém rámu, ceník, zvětšení fotek, spodní lišta) jsou v `assets/core.js` a `assets/core.css`. Změna ceny nebo člověka se dělá jen tam.
 
 Texty jsou složené jen z ověřených údajů (počet lidí, adresa, ceny, Adinovo 1. místo, Luuna tetuje od 2018, Reservio u Martina). Unity by je měla potvrdit a doplnit vlastní příběh (jak dlouho fungují, čím jsou jiní).
