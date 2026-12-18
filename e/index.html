@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNITY — Barber & Tattoo, Pardubice</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11110f;color:#faf8f2;font:500 16px Manrope,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;text-align:left;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #eeff60;outline-offset:-4px}
+header,.row,.action,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{position:absolute;inset:0 0 auto;padding:24px 4vw;z-index:1;background:linear-gradient(#0009,transparent)}
+small,header,.action,.foot{font:bold 12px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.11em}
+header img{width:13vw;position:absolute;left:50%;top:20px;transform:translateX(-50%);animation:rise .75s both}
+header a:hover,.foot a:hover{color:#eeff60}
+main{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh;gap:1px;background:#888}
+.side{display:flex;flex-direction:column;justify-content:flex-end;position:relative;isolation:isolate;overflow:hidden;padding:4vw;background:#111}
+.side img,.side:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1);transition:transform 1.2s,filter .8s}
+.side:after{content:'';background:linear-gradient(transparent 25%,#0004 49%,#000e);z-index:-1}
+@media(hover:hover){.side:hover img{transform:scale(1.055);filter:grayscale(.4)}.side:hover i{transform:rotate(45deg)}}
+.copy{display:block;animation:rise .75s .2s both}
+.side:last-child .copy{animation-delay:.33s}
+@keyframes rise{from{opacity:0;translate:0 22px}}
+strong,h1,h2{display:block;font:900 14vw/.98 'Big Shoulders Display',Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:14px 0}
+.action{margin-top:24px;border-top:1px solid #fff7;padding-top:16px}
+i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#131313;background:#eeff60;font:26px Arial;transition:transform .35s}
+section{padding:30px 5vw 60px;animation:rise .5s both}
+[hidden]{display:none}
+h1{font-size:clamp(64px,9vw,160px);margin:56px 0 24px}
+h2{font-size:clamp(48px,5vw,90px)}
+.people,.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.people button{max-width:430px}
+.people img,.work img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:12px}
+.people button:hover,.back:hover{color:#eeff60}
+.people b{font-size:clamp(17px,1.5vw,27px)}
+.people small{display:block;letter-spacing:.04em;margin-top:8px;color:#ccc}
+.foot{border-top:1px solid #555;padding-top:20px;margin-top:54px}
+dialog{background:#191917;color:inherit;width:min(760px,96%);max-width:100%;max-height:92svh;padding:clamp(16px,4vw,36px);border:1px solid #555}
+dialog[open]{animation:rise .3s both}
+dialog::backdrop{background:#000c}
+body:has(dialog[open]){overflow:hidden}
+.close{font:32px Arial;width:44px;height:44px;text-align:center}
+.price{border-top:1px solid #444;padding:12px 0}
+.price b{white-space:nowrap}
+.price span{display:block;color:#bbb;font-size:13px}
+.book{background:#eeff60;color:#111;padding:16px;margin:20px 0;font-weight:700}
+.work{grid-template-columns:repeat(3,1fr);gap:6px}
+@media(max-width:760px){
+main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+header{padding:24px 5vw;font-size:10px}
+header img{width:84px;top:10px}
+.side{padding:72px 6vw 5vw}
+.side img{object-position:center 38%}
+strong{font-size:min(23vw,12svh);margin:7px 0}
+.action{margin-top:10px;padding-top:10px}
+i{width:34px;height:34px;font-size:22px}
+small,.action,.foot{font-size:10px}
+.people{grid-template-columns:1fr 1fr;gap:24px 12px}
+.foot{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#lb{display:none}
+</style>
+<body>
+<div id="home">
+<header><span>Pardubice</span><img src="../assets/img/logo.svg" alt="Unity"><a class="map">Kudy k nám ↗</a></header>
+<main>
+<a class="side" href="#barber"><img src="../assets/img/bg_barber.jpg" alt="">
+<span class="copy"><small>01 &nbsp; / &nbsp; Střihy, vousy a melíry</small><strong>Barber</strong><span class="action">Vybrat barbera <i>↗</i></span></span></a>
+<a class="side" href="#tattoo"><img src="../assets/img/bg_tattoo.jpg" alt="">
+<span class="copy"><small>02 &nbsp; / &nbsp; Od návrhu po tetování</small><strong>Tattoo</strong><span class="action">Vybrat tatéra <i>↗</i></span></span></a>
+</main></div>
+<section hidden>
+<div class="row"><a class="back" href="#home">← Zpět na výběr</a><a id="other"></a></div>
+<h1 tabindex="-1"></h1>
+<p>Prohlédni si ukázky práce, ceny a možnosti objednání.</p>
+<div class="people"></div>
+<div class="foot"><span>Unity · Pardubice</span><a class="map">Štrossova 123 · Navigovat ↗</a></div>
+</section>
+<dialog aria-labelledby="name">
+<div class="row"><small id="tag"></small><button class="close" aria-label="Zavřít">×</button></div>
+<h2 id="name"></h2>
+<div class="work"></div>
+<div id="prices"></div>
+<a class="row book" target="_blank" rel="noopener"></a>
+</dialog>
+<script src="../assets/core.js"></script>
+<script>
+const el=s=>document.querySelector(s), modal=el('dialog')
+document.querySelectorAll('.map').forEach(a=>a.href=U.NAV)
+el('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover'))modal.close()}
+function profile(person){
+ el('#name').textContent=person.name
+ el('#tag').textContent=person.tag
+ el('.work').innerHTML=U.WORK[person.w].filter(([,ig])=>ig===person.ig).slice(0,3)
+ .map(([id])=>`<img src="../assets/hd/${id}.jpg" alt="Ukázka práce – ${person.name}">`).join('')
+ el('#prices').innerHTML=person.svc.map(([title,desc,price])=>
+ `<div class="row price"><div>${title}<span>${desc}</span></div><b>${U.fmt(price)}</b></div>`).join('')
+ el('.book').href=person.book||U.ig(person.ig)
+ el('.book').textContent=person.book?'Rezervovat přes Reservio ↗':'Napsat na Instagram ↗'
+ modal.showModal()
+ modal.scrollTop=0
+}
+function route(){
+ modal.close()
+ const key=location.hash.slice(1), people=U.team.filter(p=>p.w===key)
+ el('#home').hidden=!!people.length
+ el('section').hidden=!people.length
+ if(!people.length)return
+ const barber=key==='barber'
+ el('#other').href=barber?'#tattoo':'#barber'
+ el('#other').textContent=barber?'Tattoo ↗':'Barber ↗'
+ el('h1').textContent=barber?'Vyber si barbera':'Vyber si tatéra'
+ el('.people').replaceChildren(...people.map(p=>{
+ const button=document.createElement('button')
+ button.innerHTML=`<img src="../assets/hd/${p.photo}.jpg" alt=""><b>${p.name} ↗</b><small>${p.book?'Online rezervace':'Domluva přes Instagram'}</small>`
+ button.onclick=()=>profile(p)
+ return button
+ }))
+ window.scrollTo(0,0)
+}
+window.onhashchange=route
+route()
+</script>
+</body></html>
