@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNITY — Barbershop & Tattoo Studio, Pardubice</title>
+<meta name="description" content="Střihy, vousy a tetování na jedné adrese v Pardubicích. Vyber si barbera nebo tatéra, prohlédni si práci a ceny a domluv si termín.">
+<meta name="theme-color" content="#10100f">
+<meta property="og:image" content="https://vasajanecek-tech.github.io/unity/assets/hd/b22.jpg">
+<link rel="preload" href="../assets/hd/b22.jpg" as="image">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('intro');setTimeout(()=>document.documentElement.classList.remove('intro'),2100)</script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="star" viewBox="0 0 100 100"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70" stroke="currentColor" stroke-width="15"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" class="line"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path class="line" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path class="line" d="m3 10 18-7-7 18-3-8z" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="curtain" aria-hidden="true"><svg><use href="#star"/></svg></div>
+<header>
+<a href="#uvod" class="brand" aria-label="Unity domů">UNITY<sup>✳</sup></a>
+<nav id="menu"><a href="#tym">Náš tým</a><a href="#cenik">Ceník</a><a href="#prace">Galerie</a><a href="#kontakt">Kontakt</a></nav>
+<a href="#tym" class="pill top">Rezervovat <svg class="ne"><use href="#arrow"/></svg></a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main>
+<section id="uvod">
+<div id="slides" aria-label="Ukázky práce studia"></div>
+<div class="heroCopy">
+<a class="small location" href="#kontakt"><svg><use href="#pin"/></svg>Pardubice <b></b> Štrossova 123</a>
+<h1 aria-label="Unity"><span>U</span><span>N</span><span>I</span><span>T</span><span>Y</span><svg aria-hidden="true"><use href="#star"/></svg></h1>
+<p>Barbershop <em>&</em> Tattoo Studio</p>
+<div class="actions"><a href="#tym" class="pill">Vybrat termín <svg class="ne"><use href="#arrow"/></svg></a><a class="pill ghost" href="#cenik">Prohlédnout ceník</a></div>
+</div>
+<div class="heroBottom">
+<a class="small down" href="#tym"><span><svg><use href="#arrow"/></svg></span>Objev Unity</a>
+<div class="slider"><span id="counter" class="small" aria-live="polite"></span><div id="progress"></div><span class="small" id="total"></span>
+<button class="round back" id="prev" aria-label="Předchozí snímek"><svg><use href="#arrow"/></svg></button><button class="round" id="next" aria-label="Další snímek"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<div class="ribbon" aria-hidden="true"></div>
+<section class="block" id="tym">
+<div class="label small">01 / Náš tým</div>
+<div class="heading"><h2>Vyber si <em>koho chceš.</em></h2><div class="switch"></div></div>
+<div id="people" class="people"></div>
+<div id="profile"></div>
+</section>
+<section class="block" id="cenik">
+<div class="label small">02 / Služby</div>
+<div class="heading"><h2>Ceník<em>.</em></h2><div class="switch"></div></div>
+<div class="priceLayout">
+<aside><label for="who" class="small">Ceník pro</label><div class="select"><select id="who"></select></div><div id="pricePhoto"></div></aside>
+<div id="prices"></div>
+</div>
+</section>
+<section class="block" id="prace">
+<div class="label small">03 / Galerie</div>
+<div class="heading"><h2>Naše <em>práce.</em></h2><div class="switch"></div></div>
+<div id="gallery"></div>
+<button class="pill ghost" id="more">Další ukázky <span>＋</span></button>
+</section>
+<section class="block" id="kontakt">
+<div class="label small">04 / Kontakt</div>
+<div class="heading"><h2>Kde nás <em>najdeš?</em></h2></div>
+<div class="visit">
+<div><h3>Štrossova 123<br>Pardubice</h3>
+<div id="status"></div><div id="hours"></div>
+<div class="actions"><a class="pill navlink" target="_blank" rel="noopener">Navigovat <svg><use href="#go"/></svg></a>
+<button id="copy" class="copy">Kopírovat adresu</button></div></div>
+<div id="map"><iframe title="Poloha Unity v Pardubicích" loading="lazy" src="https://www.google.com/maps?q=%C5%A0trossova%20123%2C%20Pardubice&z=16&hl=cs&output=embed"></iframe></div>
+</div>
+</section></main>
+<footer><a href="#uvod" class="brand">UNITY<sup>✳</sup></a><span>Barbershop & Tattoo Studio</span><a class="round up" href="#uvod" aria-label="Nahoru"><svg><use href="#arrow"/></svg></a></footer>
+<dialog id="viewer"><div class="viewerWrap"><button id="close" class="round" aria-label="Zavřít">×</button><img alt=""><div><button id="left" class="round back" aria-label="Předchozí"><svg><use href="#arrow"/></svg></button><span id="caption"></span><button id="right" class="round" aria-label="Další"><svg><use href="#arrow"/></svg></button></div></div></dialog>
+<script src="../assets/core.js"></script><script src="main.js"></script>
+</body></html>
