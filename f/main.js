@@ -5,8 +5,8 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const icon = (id,cl='') => '<svg aria-hidden="true" class="'+cl+'"><use href="#'+id+'"/></svg>';
 const photo = id => '../assets/hd/'+id+'.jpg';
 const pad = n => String(n).padStart(2,'0');
-const slides = ['b22','n05','z04','l07'];
-$('#slides').innerHTML = slides.map((id,i)=>'<img src="'+photo(id)+'" alt="" class="'+(!i?'active':'')+'" fetchpriority="'+(!i?'high':'low')+'">').join('');
+const slides = ['bg_shop','b22','n05','l07'];
+$('#slides').innerHTML = slides.map((id,i)=>i?'<img src="'+photo(id)+'" alt="" fetchpriority="low">':'<picture><source media="(max-width:640px)" srcset="../assets/img/shop2.jpg"><img class="active" src="../assets/img/bg_shop.jpg" alt="Studio Unity v Pardubicích" fetchpriority="high"></picture>').join('');
 $('#total').textContent = pad(slides.length);
 let slide=0;
 function changeSlide(by){
@@ -131,6 +131,19 @@ $('#copy').onclick=async e=>{
   try{await navigator.clipboard.writeText(addr);b.textContent='Zkopírováno ✓';setTimeout(()=>b.textContent='Kopírovat adresu',2300)}
   catch{window.prompt('Zkopíruj adresu',addr)}
 };
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -3% 0px'});
-all('.block .heading,.people,#profile,.visit,.priceLayout,#gallery').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+const gs=window.gsap;
+  const curtain=$('.curtain');
+  document.documentElement.classList.remove('intro');
+  if(gs && !motion.matches){
+    gs.timeline().fromTo(curtain,{display:'grid',opacity:1,yPercent:0},{yPercent:-100,duration:.65,delay:.45,ease:'power4.inOut',onComplete:()=>curtain.remove()})
+      .from('.curtain img',{scale:.6,opacity:0,duration:.5,ease:'power3.out'},0)
+      .from('h1 span',{yPercent:60,opacity:0,skewY:5,stagger:.09,duration:.8,ease:'power4.out'},.68)
+      .from('header,.location,.heroCopy .actions,.heroBottom',{y:15,opacity:0,duration:.5,stagger:.08,clearProps:'all'},.9);
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      io.unobserve(e.target);
+      gs.from(e.target,{y:32,opacity:0,duration:.72,ease:'power3.out',clearProps:'transform,opacity'});
+    }),{rootMargin:'0px 0px 45px'});
+    all('.block .heading,#people,.priceLayout,.voucher,.visit').forEach(el=>io.observe(el));
+  }else curtain.remove();
 })();
