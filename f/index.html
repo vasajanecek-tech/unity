@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://vasajanecek-tech.github.io/unity/assets/hd/b22.jpg">
 <link rel="preload" href="../assets/img/bg_shop.jpg" as="image" media="(min-width:641px)"><link rel="preload" href="../assets/img/shop2.jpg" as="image" media="(max-width:640px)">
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=24">
 <script>document.documentElement.classList.add('intro');setTimeout(()=>document.documentElement.classList.remove('intro'),2100)</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <div id="slides" aria-label="Ukázky práce studia"></div>
 <div class="heroCopy">
 <a class="small location" href="#kontakt"><svg><use href="#pin"/></svg>Pardubice <b></b> Štrossova 123</a>
-<h1 aria-label="Unity Barber a Tattoo"><span>BARBER</span><span class="second"><i>/</i>TATTOO</span></h1>
+<h1 aria-label="Unity Barber a Tattoo"><img src="lettering.svg" alt="Barber / Tattoo" width="650" height="336"></h1>
 <div class="actions"><a href="#tym" class="pill">Vybrat termín <svg class="ne"><use href="#arrow"/></svg></a><a class="pill ghost" href="#cenik">Prohlédnout ceník</a></div>
 </div>
 <div class="heroBottom">
@@ -41,7 +41,7 @@
 <button class="round back" id="prev" aria-label="Předchozí snímek"><svg><use href="#arrow"/></svg></button><button class="round" id="next" aria-label="Další snímek"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </section>
-<div class="ribbon" aria-hidden="true"></div>
+
 <section class="block" id="tym">
 <div class="label small">01 / Náš tým</div>
 <div class="heading"><h2>Vyber si <em>koho chceš.</em></h2><div class="switch"></div></div>
@@ -52,7 +52,7 @@
 <div class="label small">02 / Služby</div>
 <div class="heading"><h2>Ceník<em>.</em></h2><div class="switch"></div></div>
 <div class="priceLayout">
-<aside><label for="who" class="small">Ceník pro</label><div class="select"><select id="who"></select></div><div id="pricePhoto"></div></aside>
+<aside><div id="pick" aria-label="Vyber si z týmu"></div></aside>
 <div id="prices"></div>
 </div>
 </section>
@@ -67,7 +67,7 @@
 <div class="heading"><h2>Kde nás <em>najdeš?</em></h2></div>
 <div class="visit">
 <div><h3>Štrossova 123<br>Pardubice</h3>
-<div id="status"></div><div id="hours"></div>
+<div class="glass"><div id="status"></div><div id="hours"></div></div>
 <div class="actions"><a class="pill navlink" target="_blank" rel="noopener">Navigovat <svg><use href="#go"/></svg></a>
 <button id="copy" class="copy">Kopírovat adresu</button></div></div>
 <div id="map"><iframe title="Poloha Unity v Pardubicích" loading="lazy" src="https://www.google.com/maps?q=%C5%A0trossova%20123%2C%20Pardubice&z=16&hl=cs&output=embed"></iframe></div>
@@ -75,5 +75,5 @@
 </section></main>
 <footer><a href="#uvod" class="brand"><img src="../assets/img/logo.svg" alt="Unity"></a><span>Barbershop & Tattoo Studio</span><a class="round up" href="#uvod" aria-label="Nahoru"><svg><use href="#arrow"/></svg></a></footer>
 <dialog id="viewer"><div class="viewerWrap"><button id="close" class="round" aria-label="Zavřít">×</button><img alt=""><div><button id="left" class="round back" aria-label="Předchozí"><svg><use href="#arrow"/></svg></button><span id="caption"></span><button id="right" class="round" aria-label="Další"><svg><use href="#arrow"/></svg></button></div></div></dialog>
-<script src="../assets/core.js"></script><script src="../assets/gsap.min.js"></script><script src="main.js?v=18"></script>
+<script src="../assets/core.js"></script><script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script><script src="main.js?v=24"></script>
 </body></html>

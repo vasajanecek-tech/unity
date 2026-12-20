@@ -27,8 +27,8 @@ function swipe(el,move){
   },{passive:true});
 }
 swipe($('#uvod'),changeSlide);
-const strip=['Barbershop','Tattoo Studio','Unity','Pardubice'].map(t=>'<span>'+t+icon('star')+'</span>').join('');
-$('.ribbon').innerHTML='<div>'+strip.repeat(6)+'</div>';
+
+
 function menu(open){
   $('#burger').setAttribute('aria-expanded',String(open));
   $('#menu').classList.toggle('visible',open);
@@ -81,26 +81,26 @@ function selectPerson(p){
     b.setAttribute('aria-pressed',String(on));
     b.querySelector('.dot').textContent=on?'✓':'+';
   });
-  $('#who').value=p.id;
+  all("#pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===p.id));
   $('#profile').innerHTML='<div><b>'+p.name+' · '+p.tag+'</b><p>'+p.txt+'</p></div><div class="profileLinks"><a class="pill ghost" href="#cenik">Ceník '+icon('arrow')+'</a>'+booking(p)+'</div>';
   works=U.WORK[category].slice().sort((a,b)=>Number(b[1]===p.ig)-Number(a[1]===p.ig));
   const work=works.find(w=>w[1]===p.ig);
-  $('#pricePhoto').innerHTML='<img loading="lazy" src="'+photo(work?work[0]:p.photo)+'" alt="Práce – '+p.name+'">';
+
   $('#prices').innerHTML=p.svc.map(([name,desc,price])=>'<div class="service"><div><b>'+name+'</b>'+(desc?'<p>'+desc+'</p>':'')+'</div><strong>'+U.fmt(price)+'</strong></div>').join('')+booking(p);
   limit=5;
   $('#gallery').replaceChildren();
   gallery();
   animate($('#profile'));animate($('#prices'));
 }
-$('#who').onchange=e=>selectPerson(U.team.find(p=>p.id===e.target.value));
+
 function setCategory(w){
   category=w;
   all('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w)));
   const team=peopleFor(w);
   $('#people').innerHTML=team.map(p=>'<button class="person" data-id="'+p.id+'"><img loading="lazy" src="'+photo(p.photo)+'" alt=""><span aria-hidden="true" class="dot"></span><strong>'+p.name+'</strong></button>').join('');
   all('.person').forEach((b,i)=>b.onclick=()=>{if(team[i]!==selected)selectPerson(team[i])});
-  $('#who').innerHTML=team.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
-  selectPerson(last[w]||team[0]);
+
+  $("#pick").replaceChildren(...team.map(p=>{const b=document.createElement("button");b.dataset.id=p.id;b.innerHTML='<img alt="" src="'+photo(p.photo)+'"><span>'+p.name+'</span>'+icon("arrow");b.onclick=()=>selectPerson(p);return b}));selectPerson(last[w]||team[0]);
   animate($('#people'));animate($('#gallery'));
 }
 all('.switch').forEach(el=>{
@@ -131,19 +131,31 @@ $('#copy').onclick=async e=>{
   try{await navigator.clipboard.writeText(addr);b.textContent='Zkopírováno ✓';setTimeout(()=>b.textContent='Kopírovat adresu',2300)}
   catch{window.prompt('Zkopíruj adresu',addr)}
 };
-const gs=window.gsap;
-  const curtain=$('.curtain');
-  document.documentElement.classList.remove('intro');
-  if(gs && !motion.matches){
-    gs.timeline().fromTo(curtain,{display:'grid',opacity:1,yPercent:0},{yPercent:-100,duration:.65,delay:.45,ease:'power4.inOut',onComplete:()=>curtain.remove()})
-      .from('.curtain img',{scale:.6,opacity:0,duration:.5,ease:'power3.out'},0)
-      .from('h1 span',{yPercent:60,opacity:0,skewY:5,stagger:.09,duration:.8,ease:'power4.out'},.68)
-      .from('header,.location,.heroCopy .actions,.heroBottom',{y:15,opacity:0,duration:.5,stagger:.08,clearProps:'all'},.9);
-    const io=new IntersectionObserver(entries=>entries.forEach(e=>{
-      if(!e.isIntersecting)return;
-      io.unobserve(e.target);
-      gs.from(e.target,{y:32,opacity:0,duration:.72,ease:'power3.out',clearProps:'transform,opacity'});
-    }),{rootMargin:'0px 0px 45px'});
-    all('.block .heading,#people,.priceLayout,.voucher,.visit').forEach(el=>io.observe(el));
-  }else curtain.remove();
+const gs=window.gsap,curtain=$('.curtain');
+function ready(){document.documentElement.classList.remove('intro');curtain?.remove()}
+if(!gs||motion.matches)ready();
+else{
+  setTimeout(ready,2300);
+  if(curtain)gs.timeline({onComplete:ready})
+    .from('.curtain img',{duration:.72,scale:.64,clipPath:'inset(0 50%)',ease:'power3.out'})
+    .to('.curtain img',{duration:.35,scale:1.08,filter:'drop-shadow(0 0 15px #ffffff90)',yoyo:true,repeat:1},.42)
+    .to(curtain,{duration:.66,clipPath:'inset(0 0 100%)',ease:'power3.inOut'},1)
+    .from('.heroCopy h1,.heroCopy .actions',{y:35,opacity:0,duration:.64,stagger:.09,ease:'power3.out'},1.23);
+  if(window.ScrollTrigger){
+    gs.registerPlugin(ScrollTrigger);
+    gs.fromTo('.gift',{rotationY:-58,rotationZ:-9},{rotationY:43,rotationZ:6,ease:'none',scrollTrigger:{trigger:'.voucher',start:'top bottom',end:'bottom top',scrub:.6}});
+    gs.from('footer .brand',{yPercent:105,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 98%',toggleActions:'play none none reverse'}});
+    gs.from('#people .person',{y:42,opacity:0,stagger:.07,duration:.65,ease:'power2.out',scrollTrigger:{trigger:'#people',start:'top 92%',once:true}});
+    new ResizeObserver(()=>ScrollTrigger.refresh()).observe(document.body);
+  }
+  for(const area of [$('#gallery'),$('#people'),$('.glass')]){
+    area.addEventListener('pointermove',e=>{
+      if(e.pointerType!=='mouse')return;
+      const b=e.target.closest('button,.glass');if(!b)return;
+      const r=b.getBoundingClientRect();
+      b.style.setProperty('--x',100*(e.clientX-r.left)/r.width+'%');
+      b.style.setProperty('--y',100*(e.clientY-r.top)/r.height+'%');
+    });
+  }
+}
 })();
